@@ -49,18 +49,30 @@
   const grid = document.querySelector('.work-grid');
   if (!grid) return;
 
-  const viewButtons = document.querySelectorAll('button[data-set-view]');
-  if (viewButtons.length) {
-    for (const button of viewButtons) {
-      button.addEventListener('click', () => {
-        grid.dataset.view = button.dataset.setView;
-        for (const option of viewButtons) {
-          option.setAttribute('aria-pressed', String(option === button));
-        }
-      });
-    }
-    document.querySelector('.view-controls')?.removeAttribute('hidden');
+  let previewLink;
+
+  function clearPreview() {
+    previewLink?.removeAttribute('data-preview');
+    previewLink = undefined;
   }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.work-link');
+    if (event.pointerType !== 'touch' || !link || link === previewLink) {
+      clearPreview();
+      return;
+    }
+
+    event.preventDefault();
+    clearPreview();
+    previewLink = link;
+    previewLink.setAttribute('data-preview', '');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') clearPreview();
+  });
+  window.addEventListener('pagehide', clearPreview);
 
   const filterButtons = document.querySelectorAll('button[data-filter]');
   if (filterButtons.length) {
