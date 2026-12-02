@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "cach-dieu-khien-vu-tru",
+    "category": "film",
+    "type": "Phim ngắn",
+    "title": "Cách điều khiển vũ trụ",
+    "line": "Tình yêu và ký ức",
+    "image": "anhcuabum/media/cach-dieu-khien-vu-tru.webp",
+    "alt": "Hình ảnh giới thiệu phim ngắn Cách điều khiển vũ trụ",
+    "summary": "Một phim ngắn về tình yêu, ký ức và cách con người nhìn lại những điều tưởng đã mất.",
+    "link": "https://drive.google.com/file/d/1jnRWflypxMleKSBLiYr0AIDQGglZvdO-/view",
+    "embed": "https://drive.google.com/file/d/1jnRWflypxMleKSBLiYr0AIDQGglZvdO-/preview",
+    "linkLabel": "Xem phim trên Google Drive",
+    "credit": "Tác phẩm thực hành có phối hợp với ê-kíp quay bên ngoài.",
+    "notes": [
+      ["Điểm nhìn", "Câu hỏi mà tiền đề đặt ra là liệu việc nhớ lại một sự kiện có thay đổi ý nghĩa của nó. Có thể đọc bộ phim theo hai lớp: điều đã xảy ra và điều nhân vật hiểu về nó ở hiện tại."],
+      ["Cấu trúc phi tuyến", "Khi thứ tự kể tách khỏi thời gian của sự kiện, thông tin mới có thể khiến người xem hiểu lại một khoảnh khắc đã xem. Hãy đối chiếu thứ tự các cảnh được trình chiếu với thứ tự bạn nghĩ chúng đã xảy ra."],
+      ["Hình ảnh và ký ức", "Khi một hình ảnh gợi nhớ đến cảnh khác, hãy đặt hai cảnh cạnh nhau. So sánh điều khung hình cho thấy với phần người xem tự nối lại từ ký ức của mình về câu chuyện."]
+    ]
+  },
+  {
+    "slug": "nhip-dung-video",
+    "category": "video",
+    "type": "Video ngắn",
+    "title": "Nhịp dựng giúp video hay hơn",
+    "line": "Nhịp điệu",
+    "youtube": "EVGfn9B8QZ8",
+    "portrait": true,
+    "alt": "Ảnh bìa video Nhịp dựng giúp video hay hơn",
+    "summary": "Một nguyên lý dựng phim có thể thay đổi cách người xem cảm nhận cùng một chuỗi hình ảnh.",
+    "notes": [
+      ["Thời lượng của cú máy", "Thời lượng quyết định người xem kịp nhìn thấy gì. Cắt ngay khi thông tin đã rõ tạo cảm giác tiến về phía trước. Giữ thêm sau hành động cho người xem thời gian quan sát phản ứng hoặc nhận ra điều còn bỏ ngỏ."],
+      ["Điểm cắt", "Thử cắt cùng một chuyển động ở ba điểm: trước khi bắt đầu, giữa chuyển động và ngay sau khi kết thúc. So sánh sự liền mạch của động tác và thông tin hình ảnh ở mỗi bản."],
+      ["Phối hợp với âm thanh", "Dựng thử một bản chọn điểm cắt theo hình và một bản chọn theo âm thanh. Nghe riêng tiếng trước khi xem lại để nhận ra ở đâu âm thanh đã báo trước chuyển cảnh."]
+    ]
+  },
+  {
+    "slug": "tinh-yeu-chieu-khong-gian-thu-5",
+    "category": "project",
+    "type": "Dự án",
+    "title": "Tình yêu · Chiều không gian thứ 5",
+    "line": "Workshop điện ảnh Me.Mori",
+    "image": "assets/workshop/ty1-d.webp",
+    "alt": "Người tham gia xem phim, trước mặt là bàn có những khối gỗ",
+    "summary": "Workshop Me.Mori khám phá tình yêu qua trò chơi kể chuyện, một phim ngắn phi tuyến và phần thảo luận.",
+    "youtube": "VzakU_6aYfM",
+    "link": "https://www.youtube.com/watch?v=VzakU_6aYfM",
+    "linkLabel": "Xem video giới thiệu trên YouTube",
+    "notes": [
+      ["Từ người kể đến người xem", "Trò chơi thẻ bài đưa người tham gia vào vị trí người kiến tạo câu chuyện trước khi thưởng thức phim. Khi chuyển sang vai trò người xem, họ có thể nhận ra các giả định mà mình vừa dùng để nối những sự kiện rời rạc."],
+      ["Một phim, nhiều cách đọc", "Cách điều khiển vũ trụ là phần xem phim của workshop. Cấu trúc phi tuyến mở ra khả năng mỗi người đặt cùng một sự kiện vào một mạch giải thích riêng."],
+      ["Thảo luận bằng chi tiết", "Phần trao đổi đặt cách diễn giải của từng người bên cạnh cách đọc của cả nhóm. Một câu hỏi cụ thể là: chi tiết nào trong phim đã khiến bạn đổi ý về mối quan hệ giữa hai nhân vật?"]
+    ]
+  },
+  {
+    "slug": "khong-gian-mo-ho",
+    "category": "video",
+    "type": "Video ngắn",
+    "title": "Không gian mơ hồ là gì?",
+    "line": "Không gian và điểm nhìn",
+    "youtube": "xNeGZt4U1II",
+    "portrait": true,
+    "alt": "Ảnh bìa video Không gian mơ hồ là gì?",
+    "summary": "Một góc nhìn về cách hình ảnh dẫn dắt sự chú ý và khiến người xem tự hình dung không gian.",
+    "notes": [
+      ["Thông tin trong khung hình", "Một góc rộng dễ cho người xem biết nhân vật đang ở đâu. Khi chỉ cho thấy một phần căn phòng hoặc một vật thể, câu hỏi về phần ngoài khung hình có thể trở thành một phần của câu chuyện."],
+      ["Trình tự hé lộ", "Thử mở một cảnh bằng chi tiết trước rồi mới đến toàn cảnh. So với bản mở bằng toàn cảnh, hãy xem câu hỏi nào nảy ra trong đầu bạn trước khi vị trí của nhân vật được xác định."],
+      ["Không gian ngoài khung", "Hướng nhìn của nhân vật và tiếng động ngoài hình có thể gợi ra một địa điểm chưa được nhìn thấy. Khi xem, để ý xem bạn đã hình dung phần không gian đó từ lúc nào."]
+    ]
+  },
+  {
+    "slug": "mot-buoi-nau-an",
+    "category": "video",
+    "type": "Video ngắn",
+    "title": "Một buổi nấu ăn cũng có tâm trạng",
+    "line": "Ánh sáng và cảm xúc",
+    "youtube": "bWAwCnUUAW8",
+    "portrait": true,
+    "alt": "Ảnh bìa video Một buổi nấu ăn cũng có tâm trạng",
+    "summary": "Từ một việc thường ngày, tìm hiểu cách quay để tạo cảm giác suy tư.",
+    "notes": [
+      ["Ánh sáng như điểm nhấn", "Hướng ánh sáng quyết định chi tiết được chú ý trước. Thử đặt nguồn sáng lệch bên rồi quan sát vùng sáng trên bàn tay, nguyên liệu và mặt bàn. Mỗi lựa chọn đưa mắt người xem đến một điểm khác nhau."],
+      ["Nhịp của thao tác", "Việc rửa, cắt và nấu tự tạo ra nhiều nhịp nhỏ. Giữ thêm khoảnh khắc giữa hai thao tác là một cách để người xem cảm thấy có thời gian ở lại cùng hành động."],
+      ["Lớp âm thanh đời thường", "So sánh một bản chỉ giữ tiếng dao, nước và bếp với bản có nhạc. Để ý xem âm thanh nào làm căn bếp có vẻ gần gũi hơn và khoảng lặng nào giúp tạo cảm giác suy tư."]
+    ]
+  },
+  {
+    "slug": "khoi-hinh-ke-chuyen",
+    "category": "project",
+    "type": "Dự án",
+    "title": "Khối hình của những câu chuyện",
+    "line": "Workshop kể chuyện Me.Mori",
+    "image": "assets/workshop/kh2-d.webp",
+    "alt": "Nhóm người tham gia trò chuyện quanh bàn có các khối gỗ nhiều màu",
+    "summary": "Tư liệu workshop Me.Mori về cách kể một câu chuyện bằng thẻ bài, khối gỗ và cách sắp đặt.",
+    "youtube": "dzLtrYGiey8",
+    "portrait": true,
+    "notes": [
+      ["Từ thẻ bài đến hình ảnh", "Các thẻ gợi ý bối cảnh, sự kiện, nhân vật, cảm xúc và đồ vật. Khi chuyển câu chuyện sang khối gỗ, người kể phải chọn thông tin nào thể hiện được bằng vị trí, tỷ lệ và màu sắc."],
+      ["Đổi vị trí, đổi quan hệ", "Đưa một khối ra xa phần còn lại rồi so sánh với khi đặt nó ở giữa nhóm. Bố cục mới có thể gợi cảm giác bị tách ra, được chú ý hoặc dẫn dắt, ngay cả khi các khối giữ nguyên hình dạng."],
+      ["Giới hạn của một khung ảnh", "Khi chụp lại cách sắp đặt, góc nhìn cố định quyết định khối nào che khuất khối nào. So sánh ảnh chụp thấp và ảnh nhìn từ trên xuống để xem cách mỗi góc phân bố sự chú ý."]
+    ]
+  }
+]
