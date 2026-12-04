@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1918">
   <meta name="description" content="Một góc rừng đêm yên tĩnh để bắt đầu cuộc trò chuyện cùng Me.Mori.">
-  <title>Mình là Bọ — Me.Mori Class</title>
+  <title>Bọ đây — Me.Mori Class</title>
   <link rel="canonical" href="https://moriclass.com/">
-  <meta property="og:title" content="Mình là Bọ — Me.Mori Class">
+  <meta property="og:title" content="Bọ đây — Me.Mori Class">
   <meta property="og:description" content="Một góc rừng đêm yên tĩnh để bắt đầu cuộc trò chuyện cùng Me.Mori.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moriclass.com/">
@@ -228,6 +228,8 @@
     .bo-art { position:absolute; inset:0; transform-origin:50% 94%; }
     /* Bọ nghỉ = chính diện (assets/bo/pose-*.webp, 232x276, chân ở 96,4% chiều cao); đáy chân đặt đúng chỗ tiếp đất cũ (97,7% khung 214x213). Không dùng dáng ngang. */
     .bo-idle { position:absolute; left:0; top:-17.3%; width:100%; aspect-ratio:232 / 276; transform-origin:50% 96%; -webkit-mask-image:linear-gradient(#000 92.5%,#0000 96.8%); mask-image:linear-gradient(#000 92.5%,#0000 96.8%); animation:bo-breathe 4.6s ease-in-out infinite; }
+    .bo-static { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:fill; }
+    .bo-static[hidden] { display:none; }
     .beetle-head.is-flying .bo-idle { visibility:hidden; }
     .beetle-head.is-talking .bo-idle { animation:bo-talk .44s ease-in-out infinite; }
     .bo-fly { position:absolute; left:50%; bottom:-3%; width:161%; aspect-ratio:408 / 280; overflow:hidden; translate:-50% 0; display:none; }
@@ -337,6 +339,17 @@
       <div class="loader-track" aria-hidden="true"><span></span></div>
     </div>
   </div>
+  <script>
+    // Start before external scripts: a failed library must not trap visitors behind the loader.
+    setTimeout(function () {
+      var loader = document.querySelector('.loader');
+      if (!loader || loader.classList.contains('is-done')) return;
+      loader.classList.add('is-done');
+      var bar = document.querySelector('.load-bar');
+      if (bar) bar.classList.add('is-done');
+    }, 12000);
+  </script>
+  <noscript><style>.loader, .load-bar { display: none; }</style></noscript>
   <main class="scene" aria-label="Me.Mori Class — cuộc trò chuyện bên rừng">
     <img class="artwork" src="assets/paper/forest2/composite.webp" alt="Bọ cánh cứng nhỏ bên hồ trong khu rừng đêm, dưới ánh trăng." fetchpriority="high">
     <div class="forest-paper" aria-hidden="true"></div>
@@ -346,7 +359,7 @@
     <div class="cursor-aura" aria-hidden="true"></div>
     <div class="wind-layer" aria-hidden="true"></div>
     <div class="wind-front" aria-hidden="true"></div>
-    <h1 class="hero-copy hero-title"><span class="copy-base">Mình là Bọ.</span></h1>
+    <h1 class="hero-copy hero-title"><span class="copy-base">Bọ đây.</span></h1>
     <p class="hero-copy hero-question"><span class="copy-base">Bạn đang tò mò điều gì?</span></p>
     <div class="fireflies" aria-hidden="true">
       <i class="firefly" style="--x:19%;--y:34%;--size:4px;--duration:5.4s;--delay:-2s"></i>
@@ -357,7 +370,7 @@
       <i class="firefly" style="--x:81%;--y:77%;--size:3px;--duration:5.8s;--delay:-2.5s"></i>
     </div>
     <div class="water-glimmer" aria-hidden="true"></div>
-    <div class="beetle-head" aria-hidden="true"><i class="bo-shadow"></i><div class="bo-art"><div class="bo-idle" data-pose="rest"></div><div class="bo-fly"><img width="2448" height="280" alt="" decoding="async"></div></div></div>
+    <div class="beetle-head" aria-hidden="true"><i class="bo-shadow"></i><div class="bo-art"><div class="bo-idle" data-pose="rest"><img class="bo-static" src="assets/bo/pose-rest.webp" width="232" height="276" alt="" decoding="async"></div><div class="bo-fly"><img width="2448" height="280" alt="" decoding="async"></div></div></div>
 
     <div class="brand-mark" aria-label="Me.Mori Class"><span class="brand-label"><span>Me.Mori</span><small>CLASS</small></span></div>
     <form class="question-form" aria-label="Hỏi Me.Mori" lang="vi">
@@ -381,7 +394,11 @@
   <script src="assets/paper/paper-scene.js"></script>
   <script src="assets/content-loader.js"></script>
   <script src="assets/bo-idle.js"></script>
-  <script>MemoriContent.prefetch("bo");MemoriContent.prefetch("bo-replies",8000);MemoriContent.prefetch("bo-faq",8000);</script>
+  <script>
+    if (window.MemoriContent) {
+      MemoriContent.prefetch("bo"); MemoriContent.prefetch("bo-replies", 8000); MemoriContent.prefetch("bo-faq", 8000);
+    }
+  </script>
   <script src="assets/bo-matcher.js"></script>
   <script src="assets/bo-ai.js"></script>
   <script src="assets/bo-replies.js"></script>
@@ -559,6 +576,16 @@
       const dialogue = document.querySelector('.dialogue');
       const windLayer = document.querySelector('.wind-layer');
       const beetleHead = document.querySelector('.beetle-head');
+      // The base pose keeps Bọ visible if the optional pose-animation file fails.
+      const idleLibrary = window.BoIdle || {
+        create: () => ({ look: () => {} }),
+        mount: () => {},
+        preload: () => Promise.resolve()
+      };
+      if (window.BoIdle) {
+        const stillBo = beetleHead.querySelector('.bo-static');
+        if (stillBo) stillBo.hidden = true;
+      }
       const brand = document.querySelector('.brand-mark');
       const heroTitle = document.querySelector('.hero-title');
       const heroQuestion = document.querySelector('.hero-question');
@@ -775,10 +802,10 @@
       // ---- Bọ: idle sprite + flight sprite sheet (assets/bo). Flies in and lands on load, takes off before leaving for another page. ----
       const bo = (() => {
         const art = beetleHead.querySelector('.bo-art'), idle = beetleHead.querySelector('.bo-idle');
-        const idleCtl = BoIdle.create({ every: [6, 14], profile: 'gentle' }); BoIdle.mount(idle, idleCtl); window.boIdleCtl = idleCtl;
+        const idleCtl = idleLibrary.create({ every: [6, 14], profile: 'gentle' }); idleLibrary.mount(idle, idleCtl); window.boIdleCtl = idleCtl;
         const fly = beetleHead.querySelector('.bo-fly'), flyImg = fly.querySelector('img');
         const decoded = img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
-        const idleReady = BoIdle.preload();   // cả bộ tư thế được tải + giải mã cùng bộ tải trang
+        const idleReady = idleLibrary.preload();   // cả bộ tư thế được tải + giải mã cùng bộ tải trang
         let flyOK = false;
         const flyReady = new Promise(resolve => {
           flyImg.addEventListener('load', () => decoded(flyImg).then(() => { flyOK = true; resolve(); }), { once: true });
@@ -1183,7 +1210,7 @@
         // AI-trước (khi ai.enabled): AI đọc ngữ cảnh/ý định. AI lỗi/timeout/hết lượt thì dùng từ khóa, rồi câu dự phòng.
         let found = null, wait = null;
         if (typeof BoAI !== 'undefined') {
-          BoAI.configure(typeof BO_AI !== 'undefined' ? BO_AI : null, MemoriContent.url);
+          BoAI.configure(typeof BO_AI !== 'undefined' ? BO_AI : null, window.MemoriContent && MemoriContent.url);
           if (BoAI.canAsk(question)) {
             wait = addWait();
             const res = await BoAI.route(question, isKnownId);

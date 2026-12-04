@@ -23,7 +23,7 @@
   var TEXT = {
     widgetLabel: 'Trò chuyện với Bọ',
     widgetTitle: 'Bọ',
-    widgetGreeting: 'Mình là Bọ đây. Bạn muốn hỏi về lớp, lộ trình hay cách đăng ký nào?',
+    widgetGreeting: 'Bọ đây! Bạn muốn hỏi về lớp, lộ trình hay cách đăng ký?',
     widgetSend: 'Gửi',
     widgetClose: 'Đóng khung chat',
     emptyPrompt: 'Bạn hãy nhập câu hỏi vào khung rồi gửi nhé.',
@@ -34,7 +34,9 @@
   var repliesById = Object.create(null);
   /* Thư viện nhỏ dự phòng khi không tải được bo-replies.json. */
   var DEFAULT_REPLIES = [
-    { id: 'w_register', keys: ['đăng ký', 'dang ky', 'ghi danh', 'học phí', 'hoc phi'], reply: 'Bạn đăng ký lớp F2 ở trang Đăng ký nhé.', link: { href: 'dangky.html', label: 'Đăng ký lớp' } },
+    { id: 'w_price', keys: ['học phí', 'giá', 'bao nhiêu tiền', 'ưu đãi', 'ưu đãi 800.000đ', 'ưu đãi 800k', 'khuyến mãi'], reply: 'Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên.' },
+    { id: 'w_trial', keys: ['học thử', 'hoc thu', 'buổi trải nghiệm', 'buoi trai nghiem', 'học miễn phí', 'hoc mien phi'], reply: 'Lớp F2 không có buổi học thử bạn nhé.' },
+    { id: 'w_register', keys: ['đăng ký', 'dang ky', 'ghi danh'], reply: 'Bạn đăng ký lớp F2 ở trang Đăng ký nhé.', link: { href: 'dangky.html', label: 'Đăng ký lớp' } },
     { id: 'w_roadmap', keys: ['lộ trình', 'lo trinh', 'roadmap', 'chapter'], reply: 'Lộ trình lớp F2 có 4 chapter, mỗi chapter có video và kịch bản.', link: { href: 'roadmap.html', label: 'Xem lộ trình' } },
     { id: 'w_community', keys: ['cộng đồng', 'cong dong', 'thành viên'], reply: 'Mời bạn ghé không gian Cộng đồng ME.MORI.', link: { href: 'community.html', label: 'Vào Cộng đồng' } },
     { id: 'w_gallery', keys: ['gallery', 'thư viện ảnh', 'tác phẩm', 'xem ảnh'], reply: 'Bạn xem ảnh tác phẩm ở Gallery nhé.', link: { href: 'gallery.html', label: 'Mở Gallery' } },

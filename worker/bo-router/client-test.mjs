@@ -113,10 +113,14 @@ test('FAQ ưu tiên hơn nhóm cũ ở dự phòng từ khóa; nhóm cũ không 
   const idx = BoMatcher.buildAll(FAQS, REPLIES);
   for (const [q, id] of [['học phí', 'price'], ['giá', 'price'], ['ưu đãi', 'discount'], ['hoàn tiền', 'refund'], ['địa chỉ', 'location'], ['lịch học', 'schedule']]) {
     const m = idx.find(q); assert.equal(m.entry.id, id, q);
-    assert.ok(!/chưa (thấy|có thông tin)/.test(m.entry.reply) || ['refund', 'schedule', 'location'].includes(id), q);
+    assert.ok(!/^(?:(?:Bọ|Mình) )?chưa (thấy|có thông tin)/i.test(m.entry.reply) || ['refund', 'schedule', 'location'].includes(id), q);
   }
-  assert.match(idx.find('học phí').entry.reply, /2\.400\.000đ/);
+  const price = idx.find('học phí').entry.reply;
+  assert.match(price, /học phí gốc[^.]+1\.500\.000đ/i);
+  assert.match(price, /800\.000đ dành cho những bạn đăng ký đầu tiên/);
+  assert.doesNotMatch(price, /2\.400\.000đ/);
   assert.equal(idx.find('học phí bao nhiêu').entry.id, 'faq-23');   // câu hỏi cụ thể: FAQ thắng nhóm cũ
+  assert.equal(idx.find('Ưu đãi 800.000đ dành cho ai?').entry.id, 'faq-24');
 });
 test('AI không có câu sẵn nhưng tự trả lời -> {ok:true,id:null,answer}; câu hợp lệ mới được nhận', async () => {
   const fn = body => JSON.stringify(body.messages[0].content).includes('DỮ KIỆN ĐÃ XÁC NHẬN') ? { json: openaiReply('{"kind":"answer","answer":"Lớp có tối đa 6 bạn và học trực tiếp nhé."}') } : { json: openaiReply('{"id":"none"}') };

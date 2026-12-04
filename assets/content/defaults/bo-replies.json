@@ -73,11 +73,7 @@
         "hook video",
         "video ngan la gi"
       ],
-      "reply": "Workshop \"Storytelling cho video ngắn\" dạy bạn xây cấu trúc câu chuyện, mở đầu cuốn hút và thông điệp dễ nhớ.",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
+      "reply": "Workshop \"Storytelling cho video ngắn\" dạy bạn xây cấu trúc câu chuyện, mở đầu cuốn hút và thông điệp dễ nhớ."
     },
     {
       "id": "course_cinematic",
@@ -98,37 +94,7 @@
         "chuyen dong camera",
         "khung hinh dep"
       ],
-      "reply": "Workshop \"Tư duy hình ảnh cinematic\" rèn bố cục, ánh sáng, chuyển động máy và nhịp cảm xúc cho khung hình của bạn.",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
-    },
-    {
-      "id": "course_editing",
-      "keys": [
-        "quay dựng cho creator",
-        "quay dựng",
-        "quay dung",
-        "dựng phim",
-        "dung phim",
-        "edit",
-        "footage",
-        "hậu kỳ",
-        "hau ky",
-        "quay va dung",
-        "dung video",
-        "hau ki video",
-        "edit video",
-        "cat ghep video",
-        "lam video tu footage",
-        "quay dung creator"
-      ],
-      "reply": "Workshop \"Quay dựng cho creator\" giúp bạn biến footage thô thành sản phẩm hoàn chỉnh, rõ nhịp và rõ ý.",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
+      "reply": "Workshop \"Tư duy hình ảnh cinematic\" rèn bố cục, ánh sáng, chuyển động máy và nhịp cảm xúc cho khung hình của bạn."
     },
     {
       "id": "register",
@@ -232,11 +198,7 @@
         "chi phi hoc",
         "phi tham gia"
       ],
-      "reply": "Học phí gốc của khóa bốn buổi là 2.400.000đ. MoriClass cũng đã thông tin về mức ưu đãi 1.500.000đ dành cho người đăng ký sớm/giữ chỗ sớm. Điều kiện áp dụng cho đợt lớp bạn quan tâm cần được xác nhận trước khi bạn thanh toán nhé.",
-      "link": {
-        "href": "home-backup.html#contact",
-        "label": "Liên hệ"
-      }
+      "reply": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên."
     },
     {
       "id": "schedule",
@@ -259,7 +221,7 @@
         "thoi gian hoc",
         "ngay bat dau"
       ],
-      "reply": "Mình chưa có lịch khai giảng đã được xác nhận để báo bạn chính xác. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ, MoriClass sẽ cập nhật lịch ngay khi chốt nhé.",
+      "reply": "Bọ chưa có lịch khai giảng chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Hỏi lịch"
@@ -336,11 +298,7 @@
         "khoa hoc nao",
         "me mori day gi"
       ],
-      "reply": "Hiện có 3 workshop: Storytelling cho video ngắn, Tư duy hình ảnh cinematic và Quay dựng cho creator. Lớp nào cũng ngắn gọn, áp dụng được ngay.",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
+      "reply": "Hiện có 2 workshop: Storytelling cho video ngắn và Tư duy hình ảnh cinematic. Cả hai đều ngắn gọn, áp dụng được ngay."
     },
     {
       "id": "what_learn",
@@ -362,7 +320,7 @@
         "sau lop biet lam gi",
         "chuong trinh hoc gi"
       ],
-      "reply": "MoriClass mong bạn hiểu mình hơn, tự tin hơn và có thêm góc nhìn để đưa ra những quyết định sáng suốt. Lớp không hứa tìm sẵn câu trả lời cho cuộc đời bạn; tụi mình tạo ra một không gian để bạn tự khám phá qua trải nghiệm, quan sát và đối thoại.",
+      "reply": "MoriClass tạo không gian để bạn hiểu mình hơn, tự tin hơn và tự tìm câu trả lời qua trải nghiệm, quan sát và đối thoại. Lớp không hứa giải quyết mọi vấn đề sau bốn buổi.",
       "link": {
         "href": "home-backup.html#features",
         "label": "Xem nội dung"
@@ -443,7 +401,7 @@
         "nhan nhan xet",
         "duoc gop y khong"
       ],
-      "reply": "Cốt lõi là trải nghiệm và quan sát. Mình chơi, hành động, hợp tác, rồi thử quan sát xem trong lúc đó mình đang nghĩ gì, cảm thấy gì. Người dẫn chủ yếu đặt câu hỏi và cùng mọi người trò chuyện, thay vì giảng bài liên tục.",
+      "reply": "Cốt lõi là trải nghiệm và quan sát. Bọ cùng bạn chơi, hành động, hợp tác và quan sát suy nghĩ, cảm xúc trong lúc trải nghiệm. Người dẫn chủ yếu đặt câu hỏi và cùng mọi người trò chuyện, thay vì giảng bài liên tục.",
       "link": {
         "href": "home-backup.html#features",
         "label": "Thực hành thật"
@@ -723,7 +681,7 @@
         "may quay nao",
         "thiet bi hoc"
       ],
-      "reply": "Bạn không nhất thiết cần có nền tảng quay dựng trước, nhưng danh sách thiết bị cần mang sẽ phụ thuộc hoạt động của khóa cụ thể. Mình xin kiểm tra với người phụ trách trước khi hướng dẫn bạn chuẩn bị nhé.",
+      "reply": "Bạn không cần biết quay dựng trước. Thiết bị cần mang tùy hoạt động; bạn có thể hỏi MoriClass để biết chi tiết nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -770,7 +728,7 @@
         "hoan hoc phi",
         "chinh sach bao luu"
       ],
-      "reply": "Các điều kiện hủy, hoàn học phí, bảo lưu và học bù cần được xác nhận cho từng khóa trước khi thanh toán. MoriClass sẽ gửi bạn chính sách rõ ràng để bạn cân nhắc, chứ mình không tự hứa quyền hoàn/học bù khi chưa có quy định nhé.",
+      "reply": "Điều kiện hủy, hoàn phí, bảo lưu và học bù cần được xác nhận cho khóa này. MoriClass sẽ gửi bạn chính sách rõ ràng trước khi thanh toán nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -796,7 +754,7 @@
         "tuoi nao hoc duoc",
         "lop toi da may nguoi"
       ],
-      "reply": "Mỗi lớp có tối đa sáu học viên. Lớp mở cho cả người trẻ lẫn người trưởng thành; độ tuổi tối thiểu của khóa hiện tại mình chưa có xác nhận chính thức, mình sẽ nhờ người phụ trách xác nhận nhé.",
+      "reply": "Mỗi lớp tối đa sáu học viên, dành cho cả người trẻ và người trưởng thành. Bọ chưa có thông tin chính thức về độ tuổi tối thiểu; bạn có thể hỏi MoriClass nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -845,7 +803,7 @@
         "ten cua ban",
         "ban lam duoc gi"
       ],
-      "reply": "Mình là Bọ, chú bọ nhỏ trên trang ME.MORI Class. Bọ chuyên chỉ đường và trả lời các câu hỏi về lớp học."
+      "reply": "Bọ là bạn đồng hành trên trang ME.MORI Class, giúp bạn tìm đường và giải đáp về lớp học."
     },
     {
       "id": "intro",
@@ -917,11 +875,7 @@
         "ke chuyen di",
         "tam su voi bo"
       ],
-      "reply": "Bọ nhỏ xíu nhưng mê điện ảnh lắm, chỗ nào có ánh sáng đẹp là Bọ bay tới liền. Bạn muốn Bọ chỉ workshop nào không?",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
+      "reply": "Bọ nhỏ xíu nhưng mê điện ảnh lắm, chỗ nào có ánh sáng đẹp là Bọ bay tới liền. Bạn muốn Bọ chỉ workshop nào không?"
     },
     {
       "id": "thanks",
@@ -979,11 +933,7 @@
         "co giup duoc khong",
         "huong dan hoi dap"
       ],
-      "reply": "Bạn có thể hỏi Bọ về các workshop, nội dung học, cách đăng ký hoặc liên hệ nhé.",
-      "link": {
-        "href": "home-backup.html#courses",
-        "label": "Xem workshop"
-      }
+      "reply": "Bạn có thể hỏi Bọ về các workshop, nội dung học, cách đăng ký hoặc liên hệ nhé."
     },
     {
       "id": "greeting",
@@ -1043,12 +993,10 @@
     },
     {
       "id": "trial_class",
-      "description": "Hỏi có học thử, dự thính hay buổi trải nghiệm miễn phí không (KHÔNG phải hỏi học phí hay lịch khai giảng).",
+      "description": "Hỏi có buổi học thử hay học trước rồi thanh toán sau không.",
       "keys": [
         "buổi trải nghiệm",
         "buoi trai nghiem",
-        "dự thính",
-        "du thinh",
         "thử một buổi",
         "thu mot buoi",
         "học miễn phí",
@@ -1066,7 +1014,7 @@
         "có buổi thử",
         "co buoi thu"
       ],
-      "reply": "Trước đây MoriClass từng có hình thức trải nghiệm buổi đầu rồi mới quyết định đóng học phí nếu học tiếp. Hiện lớp đang hoàn thiện lại cách đăng ký để giữ sự ổn định cho nhóm sáu người trong trọn bốn buổi. Mình sẽ nhờ người phụ trách xác nhận quyền dừng và chi phí cụ thể của đợt này trước khi bạn đăng ký nhé.",
+      "reply": "Lớp F2 không có buổi học thử bạn nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1115,7 +1063,7 @@
         "đồ án cuối khóa",
         "do an cuoi khoa"
       ],
-      "reply": "MoriClass có hướng thực hành kể chuyện bằng hình ảnh và video, và một tài liệu chương trình trước đây từng đặt mục tiêu video cá nhân ngắn. Tuy nhiên nội dung được điều chỉnh theo nhóm và khả năng thực hành, nên mình không muốn hứa ai cũng có một sản phẩm giống nhau. Mình có thể chuyển câu hỏi để người dẫn giải thích đầu ra cụ thể của khóa bạn định đăng ký.",
+      "reply": "Khóa có thực hành kể chuyện bằng hình ảnh và video. Sản phẩm cuối tùy nhóm; bạn có thể hỏi MoriClass về đầu ra cụ thể nhé.",
       "link": {
         "href": "roadmap.html",
         "label": "Lộ trình lớp F2"
@@ -1166,7 +1114,7 @@
         "chinh sach bao mat",
         "an toàn thông tin"
       ],
-      "reply": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên mình chưa dám hứa bảo mật tuyệt đối. Mình sẽ nhờ người phụ trách xác nhận rõ trước khi bạn quyết định nhé.",
+      "reply": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên Bọ chưa thể hứa bảo mật tuyệt đối. MoriClass sẽ xác nhận rõ trước khi bạn quyết định nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1251,7 +1199,7 @@
         "học phí trả góp",
         "hoc phi tra gop"
       ],
-      "reply": "Lịch thanh toán và khả năng chia đợt đang được thống nhất cho khóa mới. Mình không muốn báo nhầm chính sách; cho mình ghi nhận nhu cầu của bạn để người phụ trách phản hồi chính xác nhé.",
+      "reply": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1263,6 +1211,9 @@
       "keys": [
         "ưu đãi",
         "uu dai",
+        "ưu đãi 800.000đ",
+        "ưu đãi 800k",
+        "ưu đãi dành cho ai",
         "giảm giá",
         "giam gia",
         "khuyến mãi",
@@ -1285,7 +1236,7 @@
         "có học bổng không",
         "co hoc bong khong"
       ],
-      "reply": "Mức 1.500.000đ đang được dành cho nhóm đăng ký sớm hoặc giữ chỗ sớm. Tuy nhiên số suất, hạn áp dụng và cách xác nhận ưu đãi chưa được công bố chính thức, nên mình cần kiểm tra đúng đợt lớp của bạn trước khi xác nhận giá cuối cùng.",
+      "reply": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bọ chưa có thông tin về thời hạn ưu đãi.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1311,7 +1262,7 @@
         "nộp tiền",
         "nop tien"
       ],
-      "reply": "Lịch thanh toán và khả năng chia đợt đang được thống nhất cho khóa mới. Mình không muốn báo nhầm chính sách; cho mình ghi nhận nhu cầu của bạn để người phụ trách phản hồi chính xác nhé.",
+      "reply": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"

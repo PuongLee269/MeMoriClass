@@ -1,6 +1,6 @@
 {
   "meta": {
-    "unknownReply": "Mình chưa muốn thông tin sai cho bạn. Để mình chuyển câu hỏi này đến người phụ trách và xác nhận chính xác trước nhé."
+    "unknownReply": "Bọ chưa có thông tin chính xác cho câu hỏi này. Bạn có thể liên hệ MoriClass để được giải đáp nhé."
   },
   "faqs": [
     {
@@ -39,7 +39,7 @@
         "tham gia xong mình thay đổi được gì",
         "lớp giúp ích gì cho cuộc sống của mình"
       ],
-      "answer": "MoriClass mong bạn hiểu mình hơn, tự tin hơn và có thêm góc nhìn để đưa ra những quyết định sáng suốt. Lớp không hứa tìm sẵn câu trả lời cho cuộc đời bạn; tụi mình tạo ra một không gian để bạn tự khám phá qua trải nghiệm, quan sát và đối thoại."
+      "answer": "MoriClass tạo không gian để bạn hiểu mình hơn, tự tin hơn và tự tìm câu trả lời qua trải nghiệm, quan sát và đối thoại. Lớp không hứa giải quyết mọi vấn đề sau bốn buổi."
     },
     {
       "id": "faq-03",
@@ -58,7 +58,7 @@
         "Có học sáng tạo nội dung không ạ",
         "Khóa này thiên về kỹ thuật làm phim hay gì"
       ],
-      "answer": "Kể chuyện bằng hình ảnh, video và sáng tạo nội dung là một phần công cụ của MoriClass. Nhưng trọng tâm của lớp là cách mình quan sát cuộc sống, hiểu bản thân và tìm ra tiếng nói riêng, chứ không đơn thuần học phần mềm hay công thức tăng lượt xem."
+      "answer": "Lớp dùng kể chuyện bằng hình ảnh, video và sáng tạo nội dung để giúp bạn quan sát cuộc sống, hiểu bản thân và tìm tiếng nói riêng; đây không chỉ là lớp phần mềm hay công thức tăng lượt xem."
     },
     {
       "id": "faq-04",
@@ -134,7 +134,7 @@
         "Phương pháp trải nghiệm và quan sát là sao?",
         "Buổi học diễn ra như thế nào nhỉ"
       ],
-      "answer": "Cốt lõi là trải nghiệm và quan sát. Mình chơi, hành động, hợp tác, rồi thử quan sát xem trong lúc đó mình đang nghĩ gì, cảm thấy gì. Người dẫn chủ yếu đặt câu hỏi và cùng mọi người trò chuyện, thay vì giảng bài liên tục.",
+      "answer": "Cốt lõi là trải nghiệm và quan sát. Bọ cùng bạn chơi, hành động, hợp tác và quan sát suy nghĩ, cảm xúc trong lúc trải nghiệm. Người dẫn chủ yếu đặt câu hỏi và cùng mọi người trò chuyện, thay vì giảng bài liên tục.",
       "link": {
         "href": "method.html",
         "label": "Bàn đá Phương pháp"
@@ -336,7 +336,7 @@
         "Kết thúc lớp mình nhận được thành phẩm nào",
         "cuối khóa có phải nộp phim không"
       ],
-      "answer": "MoriClass có hướng thực hành kể chuyện bằng hình ảnh và video, và một tài liệu chương trình trước đây từng đặt mục tiêu video cá nhân ngắn. Tuy nhiên nội dung được điều chỉnh theo nhóm và khả năng thực hành, nên mình không muốn hứa ai cũng có một sản phẩm giống nhau. Mình có thể chuyển câu hỏi để người dẫn giải thích đầu ra cụ thể của khóa bạn định đăng ký."
+      "answer": "Khóa có thực hành kể chuyện bằng hình ảnh và video. Sản phẩm cuối tùy nhóm; bạn có thể hỏi MoriClass về đầu ra cụ thể nhé."
     },
     {
       "id": "faq-18",
@@ -374,7 +374,7 @@
         "Thiết bị yêu cầu của lớp là gì",
         "mang theo điện thoại là đủ chưa"
       ],
-      "answer": "Bạn không nhất thiết cần có nền tảng quay dựng trước, nhưng danh sách thiết bị cần mang sẽ phụ thuộc hoạt động của khóa cụ thể. Mình xin kiểm tra với người phụ trách trước khi hướng dẫn bạn chuẩn bị nhé."
+      "answer": "Bạn không cần biết quay dựng trước. Thiết bị cần mang tùy hoạt động; bạn có thể hỏi MoriClass để biết chi tiết nhé."
     },
     {
       "id": "faq-20",
@@ -393,7 +393,7 @@
         "Có hình thức học trực tuyến không",
         "mình đang ở nước ngoài thì học thế nào"
       ],
-      "answer": "Mô hình khóa đang được giới thiệu là học trực tiếp trong nhóm nhỏ, bởi trải nghiệm và tương tác giữa mọi người là một phần quan trọng. Hiện mình chưa có thông tin xác nhận về lớp online."
+      "answer": "Lớp hiện được giới thiệu theo hình thức học trực tiếp trong nhóm nhỏ. Bọ chưa có thông tin xác nhận về lớp online."
     },
     {
       "id": "faq-21",
@@ -431,13 +431,13 @@
         "Khóa tới bắt đầu tháng mấy",
         "Cho mình hỏi lịch học cụ thể với"
       ],
-      "answer": "Mình chưa có lịch khai giảng đã được xác nhận để báo bạn chính xác. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ, MoriClass sẽ cập nhật lịch ngay khi chốt nhé."
+      "answer": "Bọ chưa có lịch khai giảng chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé."
     },
     {
       "id": "faq-23",
       "status": "XAC_NHAN",
-      "topic": "học phí gốc 2.400.000đ và ưu đãi 1.500.000đ",
-      "needsConfirm": true,
+      "topic": "học phí gốc lớp F2 và ưu đãi đăng ký đầu tiên",
+      "needsConfirm": false,
       "questions": [
         "Học phí bao nhiêu?",
         "Giá bao nhiêu?",
@@ -450,17 +450,19 @@
         "Phí cả khóa 4 buổi là bao nhiêu",
         "mắc không bạn, bao nhiêu một khóa vậy"
       ],
-      "answer": "Học phí gốc của khóa bốn buổi là 2.400.000đ. MoriClass cũng đã thông tin về mức ưu đãi 1.500.000đ dành cho người đăng ký sớm/giữ chỗ sớm. Điều kiện áp dụng cho đợt lớp bạn quan tâm cần được xác nhận trước khi bạn thanh toán nhé."
+      "answer": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên."
     },
     {
       "id": "faq-24",
       "status": "CHUA_CHOT",
-      "topic": "ưu đãi 1,5 triệu dành cho ai, hạn áp dụng",
+      "topic": "ưu đãi 800.000đ dành cho người đăng ký đầu tiên",
       "needsConfirm": true,
       "questions": [
+        "Ưu đãi 800.000đ dành cho ai?",
+        "Ưu đãi dành cho ai?",
+        "Ai được học với giá 800k?",
         "Em có được giá 1tr5 không?",
         "Giảm đến bao giờ?",
-        "Ưu đãi 1,5 triệu dành cho ai?",
         "Làm sao để được giá 1.500.000đ",
         "Đăng ký sớm là bao lâu thì còn giá ưu đãi?",
         "gia 1tr5 ap dung den khi nao",
@@ -469,26 +471,24 @@
         "Mình đăng ký hôm nay thì được giá nào",
         "giữ chỗ sớm thì được giảm bao nhiêu"
       ],
-      "answer": "Mức 1.500.000đ đang được dành cho nhóm đăng ký sớm hoặc giữ chỗ sớm. Tuy nhiên số suất, hạn áp dụng và cách xác nhận ưu đãi chưa được công bố chính thức, nên mình cần kiểm tra đúng đợt lớp của bạn trước khi xác nhận giá cuối cùng."
+      "answer": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bọ chưa có thông tin về thời hạn ưu đãi."
     },
     {
       "id": "faq-25",
-      "status": "DANG_XEM_XET",
-      "topic": "học thử buổi đầu rồi mới đóng tiền, quyền dừng",
-      "needsConfirm": true,
+      "status": "XAC_NHAN",
+      "topic": "có buổi học thử miễn phí không",
+      "needsConfirm": false,
       "questions": [
         "Học thử miễn phí không?",
-        "Không hợp có nghỉ được không?",
         "Có được học thử buổi đầu rồi mới đóng tiền không?",
         "Học buổi đầu xong mới trả tiền được không",
         "hoc thu co mat phi khong",
-        "Nếu học một buổi thấy không hợp thì sao?",
         "Có được trải nghiệm trước khi thanh toán không",
         "Mình muốn thử trước rồi mới quyết định",
         "Có chính sách học buổi đầu rồi trả tiền sau không",
         "buoi trai nghiem dau tien co phai tra tien khong"
       ],
-      "answer": "Trước đây MoriClass từng có hình thức trải nghiệm buổi đầu rồi mới quyết định đóng học phí nếu học tiếp. Hiện lớp đang hoàn thiện lại cách đăng ký để giữ sự ổn định cho nhóm sáu người trong trọn bốn buổi. Mình sẽ nhờ người phụ trách xác nhận quyền dừng và chi phí cụ thể của đợt này trước khi bạn đăng ký nhé."
+      "answer": "Lớp F2 không có buổi học thử bạn nhé."
     },
     {
       "id": "faq-26",
@@ -507,7 +507,7 @@
         "coc giu cho la bao nhieu tien",
         "Có phải trả trước một khoản để giữ slot không"
       ],
-      "answer": "MoriClass đang hoàn thiện quy trình giữ chỗ, nên hiện mình chưa thể xác nhận mức cọc, điều kiện trừ vào học phí hay hoàn cọc. Mình sẽ chuyển người phụ trách xác nhận rõ bằng văn bản trước khi bạn thanh toán bất kỳ khoản nào nhé."
+      "answer": "Quy trình giữ chỗ chưa chốt nên Bọ chưa thể xác nhận mức cọc hay điều kiện hoàn, trừ vào học phí. MoriClass sẽ xác nhận rõ trước khi bạn thanh toán nhé."
     },
     {
       "id": "faq-27",
@@ -526,7 +526,7 @@
         "Cho mình chia nhỏ học phí được không",
         "khi nào phải chuyển khoản học phí"
       ],
-      "answer": "Lịch thanh toán và khả năng chia đợt đang được thống nhất cho khóa mới. Mình không muốn báo nhầm chính sách; cho mình ghi nhận nhu cầu của bạn để người phụ trách phản hồi chính xác nhé."
+      "answer": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé."
     },
     {
       "id": "faq-28",
@@ -545,7 +545,7 @@
         "Đổi lịch học sang đợt khác được không",
         "nếu mình có việc đột xuất không đi được thì sao"
       ],
-      "answer": "Các điều kiện hủy, hoàn học phí, bảo lưu và học bù cần được xác nhận cho từng khóa trước khi thanh toán. MoriClass sẽ gửi bạn chính sách rõ ràng để bạn cân nhắc, chứ mình không tự hứa quyền hoàn/học bù khi chưa có quy định nhé."
+      "answer": "Điều kiện hủy, hoàn phí, bảo lưu và học bù cần được xác nhận cho khóa này. MoriClass sẽ gửi bạn chính sách rõ ràng trước khi thanh toán nhé."
     },
     {
       "id": "faq-29",
@@ -640,7 +640,7 @@
         "Có bảo đảm ai học cũng tự tin hơn không",
         "Hiệu quả thực sự của lớp là gì, có chắc chắn không"
       ],
-      "answer": "MoriClass hướng tới việc để bạn tự tin hơn và nhìn rõ hơn những lựa chọn của mình. Nhưng trải nghiệm của mỗi người khác nhau, nên tụi mình không hứa sau bốn buổi mọi vướng mắc đều được giải quyết. Điều lớp có thể tạo ra là không gian và phương pháp để bạn thực sự quan sát, trò chuyện và thử nhìn lại mình."
+      "answer": "MoriClass mong bạn tự tin hơn và nhìn rõ lựa chọn của mình. Trải nghiệm mỗi người khác nhau nên Bọ không hứa lớp sẽ giải quyết mọi vướng mắc sau bốn buổi; lớp tạo không gian để bạn quan sát, trò chuyện và nhìn lại mình."
     },
     {
       "id": "faq-34",
@@ -697,7 +697,7 @@
         "Có clip demo bài tập nào không",
         "Đánh cờ là bài tập gì vậy bạn"
       ],
-      "answer": "Có một bài thực hành về cảnh đánh cờ được dùng làm ví dụ cho việc cùng một chất liệu có thể kể theo nhiều cách. Nhóm học viên tham gia ý tưởng và setup; phần bốn bản dựng minh họa là do giảng viên thực hiện. Mình sẽ kiểm tra tư liệu được phép chia sẻ rồi gửi bạn nhé."
+      "answer": "Có một bài thực hành về cảnh đánh cờ được dùng làm ví dụ cho việc cùng một chất liệu có thể kể theo nhiều cách. Nhóm học viên tham gia ý tưởng và setup; phần bốn bản dựng minh họa là do giảng viên thực hiện. Bọ chưa có tư liệu được phép chia sẻ để gửi bạn."
     },
     {
       "id": "faq-37",
@@ -716,7 +716,7 @@
         "Có cộng đồng học viên để kết nối không",
         "sau này có được hỗ trợ trực tiếp không bạn"
       ],
-      "answer": "Trong các chương trình trước, MoriClass có định hướng hỗ trợ cá nhân và kết nối cộng đồng. Mình sẽ xác nhận quyền lợi cụ thể của khóa hiện tại trước khi hứa về hình thức hay thời lượng hỗ trợ nhé."
+      "answer": "Trong các chương trình trước, MoriClass có định hướng hỗ trợ cá nhân và kết nối cộng đồng. Quyền lợi hỗ trợ của khóa hiện tại chưa được xác nhận; bạn có thể hỏi MoriClass về hình thức và thời lượng nhé."
     },
     {
       "id": "faq-38",
@@ -758,7 +758,7 @@
         "Instagram của lớp là gì vậy",
         "kênh liên hệ chính thức của lớp ở đâu"
       ],
-      "answer": "MoriClass có trang giới thiệu trải nghiệm và kênh liên hệ. Mình có thể gửi link đã được người phụ trách xác nhận dùng để tư vấn cho đợt học hiện tại nhé."
+      "answer": "MoriClass có trang giới thiệu trải nghiệm và kênh liên hệ. Bạn có thể liên hệ MoriClass để nhận đường dẫn tư vấn của đợt học hiện tại nhé."
     },
     {
       "id": "faq-40",
@@ -777,7 +777,7 @@
         "Đi không đủ bốn buổi được không",
         "Người đi làm bận rộn có xếp lịch được không"
       ],
-      "answer": "Vì MoriClass là hành trình bốn buổi với nhóm tối đa sáu người, việc tham gia đều giúp trải nghiệm của bạn và cả nhóm trọn vẹn hơn. Nếu lịch của bạn chưa phù hợp, mình có thể ghi nhận để xem có khóa khác thuận tiện hơn không; hiện chưa có chính sách học lẻ đã được xác nhận."
+      "answer": "Vì MoriClass là hành trình bốn buổi với nhóm tối đa sáu người, việc tham gia đều giúp trải nghiệm của bạn và cả nhóm trọn vẹn hơn. Nếu lịch của bạn chưa phù hợp, Bọ chưa có thông tin khóa khác; hiện chưa có chính sách học lẻ đã được xác nhận."
     },
     {
       "id": "faq-41",
@@ -796,7 +796,7 @@
         "Ai nên cân nhắc lại trước khi đăng ký",
         "Có kiểu người nào đến lớp sẽ thấy lệch kỳ vọng không"
       ],
-      "answer": "Mỗi người có lý do riêng nên mình không phân loại ai hợp hay không. Nếu bạn chỉ muốn học sâu một phần mềm quay dựng, lấy chứng chỉ nghề hoặc tìm công thức chắc chắn để viral, kiếm tiền thì MoriClass có thể chưa đúng điều bạn cần. Lớp dành cho người muốn tham gia hoạt động, trò chuyện và quan sát chính mình cùng một nhóm nhỏ."
+      "answer": "Mỗi người có lý do riêng nên Bọ không phân loại ai hợp hay không. Nếu bạn chỉ muốn học sâu một phần mềm quay dựng, lấy chứng chỉ nghề hoặc tìm công thức chắc chắn để viral, kiếm tiền thì MoriClass có thể chưa đúng điều bạn cần. Lớp dành cho người muốn tham gia hoạt động, trò chuyện và quan sát chính mình cùng một nhóm nhỏ."
     },
     {
       "id": "faq-42",
@@ -815,7 +815,7 @@
         "Lớp có tuyển chọn đầu vào không",
         "trên bao nhiêu tuổi mới đăng ký được vậy"
       ],
-      "answer": "Lớp mở cho cả người trẻ lẫn người trưởng thành, nhưng độ tuổi tối thiểu và điều kiện tham dự của khóa hiện tại mình chưa có xác nhận chính thức. Mình có thể ghi nhận tuổi của bạn và nhờ người phụ trách xác nhận chính xác trước khi bạn quyết định nhé."
+      "answer": "Lớp dành cho người trẻ và người trưởng thành. Bọ chưa có thông tin chính thức về độ tuổi tối thiểu; bạn có thể hỏi MoriClass về điều kiện tham dự nhé."
     },
     {
       "id": "faq-43",
@@ -834,13 +834,13 @@
         "mất cọc nếu bỏ học đúng không",
         "Số tiền cọc có được hoàn nếu mình đổi ý không"
       ],
-      "answer": "Mình chưa thể xác nhận mức giữ chỗ nào đang được áp dụng, kể cả các con số bạn đã nghe, cũng như việc khoản đó có được trừ vào học phí hay hoàn lại không. Mình sẽ nhờ người phụ trách xác nhận rõ trước khi bạn chuyển bất kỳ khoản nào nhé."
+      "answer": "Bọ chưa thể xác nhận mức giữ chỗ hay điều kiện hoàn, trừ vào học phí. MoriClass sẽ xác nhận rõ trước khi bạn chuyển tiền nhé."
     },
     {
       "id": "faq-44",
-      "status": "CHUA_CHOT",
+      "status": "XAC_NHAN",
       "topic": "buổi đầu có miễn phí không",
-      "needsConfirm": true,
+      "needsConfirm": false,
       "questions": [
         "Buổi đầu miễn phí không?",
         "Buổi đầu có mất tiền không?",
@@ -853,7 +853,7 @@
         "Đi buổi đầu rồi mới đóng tiền thì có được không",
         "buổi đầu có phải đóng học phí không"
       ],
-      "answer": "Mình chưa thể xác nhận buổi đầu có miễn phí hay không. Quy trình giữ chỗ và thanh toán của khóa đang được cập nhật, và cần người phụ trách xác nhận trước khi bạn chuyển bất kỳ khoản tiền nào nhé."
+      "answer": "Lớp F2 không có buổi học thử bạn nhé."
     },
     {
       "id": "faq-45",
@@ -872,7 +872,7 @@
         "Mình có kịp đăng ký giá 1,5 triệu không",
         "con cho khong, het cho chua"
       ],
-      "answer": "Mình chưa có thông tin về số chỗ hay số suất ưu đãi còn lại, nên chưa dám báo bạn còn bao nhiêu. Mình có thể nhờ người phụ trách kiểm tra đúng đợt lớp bạn quan tâm và báo lại nhé."
+      "answer": "Bọ chưa có thông tin số chỗ. Bạn có thể liên hệ MoriClass để hỏi thêm nhé."
     },
     {
       "id": "faq-46",
@@ -891,7 +891,7 @@
         "Có buổi nào vào thứ bảy tới không",
         "ngày mai có lớp không"
       ],
-      "answer": "Mình chưa có lịch học nào đã được xác nhận để báo bạn chính xác, kể cả tuần tới hay tháng này. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ, MoriClass sẽ cập nhật ngay khi lịch được chốt nhé."
+      "answer": "Bọ chưa có lịch học chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé."
     },
     {
       "id": "faq-47",
@@ -910,7 +910,7 @@
         "Mình có vấn đề tâm lý nặng, lớp có chữa được không",
         "tình trạng sức khỏe tinh thần của mình không tốt, lớp có giúp được không"
       ],
-      "answer": "Cảm ơn bạn đã chia sẻ. MoriClass là lớp trải nghiệm nghệ thuật và khám phá bản thân, không phải dịch vụ trị liệu, nên mình không thể hứa lớp giúp bạn khỏi hay thay thế bác sĩ, chuyên gia tâm lý. Nếu bạn đang thấy nặng nề, hãy nói chuyện với người thân hoặc chuyên gia để được hỗ trợ nhé."
+      "answer": "Cảm ơn bạn đã chia sẻ. MoriClass là lớp trải nghiệm nghệ thuật và khám phá bản thân, không phải dịch vụ trị liệu, nên Bọ không thể hứa lớp giúp bạn khỏi hay thay thế bác sĩ, chuyên gia tâm lý. Nếu bạn đang thấy nặng nề, hãy nói chuyện với người thân hoặc chuyên gia để được hỗ trợ nhé."
     },
     {
       "id": "faq-48",
@@ -929,7 +929,7 @@
         "F2 có phải khóa 4 buổi không",
         "lớp tiếp theo của F1 tên là gì"
       ],
-      "answer": "Tên gọi cuối cùng của khóa đang tuyển (F2 hay M2) mình chưa có xác nhận. Bạn cứ gọi là ME.MORI Class nhé; mình sẽ nhờ người phụ trách xác nhận tên gọi và thông tin của đợt học bạn quan tâm."
+      "answer": "Tên gọi cuối cùng của khóa đang tuyển (F2 hay M2) Bọ chưa có xác nhận. Bạn cứ gọi là ME.MORI Class nhé; tên gọi và thông tin đợt học hiện chưa được xác nhận."
     },
     {
       "id": "faq-49",
@@ -948,7 +948,7 @@
         "Sau buổi đầu thì lớp tiếp tục làm gì",
         "có timeline từng buổi không bạn"
       ],
-      "answer": "Buổi đầu đã có hình dung khá rõ, còn các buổi sau sẽ phát triển tự nhiên theo đặc điểm và nhu cầu thực tế của nhóm sáu người, nên chưa có timeline cố định (ví dụ buổi nào học quay, buổi nào học dựng). Nếu cần chi tiết hơn, mình nhờ người phụ trách trao đổi với bạn nhé."
+      "answer": "Buổi đầu đã có hình dung khá rõ, còn các buổi sau sẽ phát triển tự nhiên theo đặc điểm và nhu cầu thực tế của nhóm sáu người, nên chưa có timeline cố định (ví dụ buổi nào học quay, buổi nào học dựng). Nếu cần chi tiết hơn, Bọ nhờ MoriClass trao đổi với bạn nhé."
     },
     {
       "id": "faq-50",
@@ -967,7 +967,7 @@
         "Mình kể chuyện riêng có an toàn không",
         "quyền riêng tư của học viên được bảo vệ ra sao"
       ],
-      "answer": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên mình chưa dám hứa bảo mật tuyệt đối. Mình sẽ nhờ người phụ trách xác nhận rõ trước khi bạn quyết định nhé."
+      "answer": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên Bọ chưa thể hứa bảo mật tuyệt đối. MoriClass sẽ xác nhận rõ trước khi bạn quyết định nhé."
     },
     {
       "id": "faq-51",
@@ -986,7 +986,7 @@
         "Đăng ký giá 1,5 triệu ngay bây giờ được không",
         "tôi quyết định học rồi, các bước tiếp theo là gì"
       ],
-      "answer": "Vui quá, cảm ơn bạn đã quan tâm! Khóa gồm bốn buổi, nhóm tối đa sáu người, học phí gốc 2.400.000đ và ưu đãi 1.500.000đ nếu đúng điều kiện của đợt tuyển. Quy trình giữ chỗ đang được hoàn thiện nên mình chưa gửi số tài khoản hay nhận khoản nào; mình sẽ nhờ người phụ trách xác nhận lịch, giá áp dụng, điều kiện thanh toán và giữ chỗ cho bạn nhé."
+      "answer": "Cảm ơn bạn đã quan tâm! Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bạn có thể liên hệ MoriClass để trao đổi cách đăng ký nhé."
     },
     {
       "id": "faq-52",
@@ -1005,7 +1005,7 @@
         "Có nên thử hay thôi nhỉ",
         "Giá khá mềm hay đắt vậy, mình chưa chắc nên đăng ký"
       ],
-      "answer": "Mình hiểu băn khoăn của bạn, và bạn không cần quyết định vội. Lớp chỉ có tối đa sáu người, đi theo hướng trải nghiệm và đối thoại, không yêu cầu bạn kể chuyện riêng hay biết quay dựng. Về quy chế buổi thử, giữ chỗ và hủy/hoàn, MoriClass đang rà soát nên mình chưa hứa quyền lợi nào khi chưa chốt. Bạn muốn trò chuyện thêm với người phụ trách trước khi quyết định không?"
+      "answer": "Bọ hiểu bạn còn băn khoăn. Lớp tối đa sáu người, tập trung vào trải nghiệm và đối thoại; bạn không cần kể chuyện riêng hay biết quay dựng. Bạn có thể liên hệ MoriClass để trao đổi thêm nhé."
     }
   ]
 }

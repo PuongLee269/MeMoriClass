@@ -22,9 +22,9 @@ export const FAQS = [
   ["faq-20","học online hay trực tiếp","Có lớp online không?","Tôi ở xa học được không?"],
   ["faq-21","địa điểm học, địa chỉ, Hà Nội","Địa chỉ ở đâu?","Có học ở Hà Nội không?"],
   ["faq-22","ngày khai giảng, lịch học, thứ mấy","Khi nào khai giảng?","Lịch lớp mới?"],
-  ["faq-23","học phí gốc 2.400.000đ và ưu đãi 1.500.000đ","Học phí bao nhiêu?","Giá bao nhiêu?"],
-  ["faq-24","ưu đãi 1,5 triệu dành cho ai, hạn áp dụng","Em có được giá 1tr5 không?","Giảm đến bao giờ?"],
-  ["faq-25","học thử buổi đầu rồi mới đóng tiền, quyền dừng","Học thử miễn phí không?","Không hợp có nghỉ được không?"],
+  ["faq-23","học phí gốc lớp F2 và ưu đãi đăng ký đầu tiên","Học phí bao nhiêu?","Giá bao nhiêu?"],
+  ["faq-24","ưu đãi 800.000đ dành cho người đăng ký đầu tiên","Ưu đãi 800.000đ dành cho ai?","Ưu đãi dành cho ai?"],
+  ["faq-25","có buổi học thử miễn phí không","Học thử miễn phí không?","Có được học thử buổi đầu rồi mới đóng tiền không?"],
   ["faq-26","đặt cọc giữ chỗ, mức cọc, hoàn cọc","Có đặt cọc không?","Cọc bao nhiêu?"],
   ["faq-27","thời điểm đóng tiền, chia đợt, trả góp","Đóng tiền lúc nào?","Có chia hai đợt hay trả góp không?"],
   ["faq-28","hủy lớp, hoàn tiền, bảo lưu, học bù","Đóng rồi muốn nghỉ?","Bận một buổi học bù?"],
@@ -58,10 +58,9 @@ export const NAV = [
   ["tour_yes","Tuyệt! Bạn bấm vào tấm bản đồ này, Bọ dẫn bạn đi một vòng nhé. | co a, co chu, co nha, co nhe"],
   ["course_short_video","Workshop \"Storytelling cho video ngắn\" dạy bạn xây cấu trúc câu chuyện, mở đầu cuốn hút... | storytelling cho video ngan, video ngan, cau truc cau chuyen, mo dau cuon hut"],
   ["course_cinematic","Workshop \"Tư duy hình ảnh cinematic\" rèn bố cục, ánh sáng, chuyển động máy và nhịp cảm... | tu duy hinh anh cinematic, tu duy hinh anh, cinematic, bo cuc"],
-  ["course_editing","Workshop \"Quay dựng cho creator\" giúp bạn biến footage thô thành sản phẩm hoàn chỉnh, rõ... | quay dung cho creator, quay dung, dung phim, edit"],
   ["roadmap","Bọ có một cuộn giấy Lộ trình lớp F2: mỗi chapter là một chặng với video giới thiệu kèm... | lo trinh, lo trinh hoc, chapter, chuong"],
   ["contact","Bạn có thể viết cho ME.MORI qua hello@memori.class, hoặc tìm trang Instagram và Facebook... | lien he, email, mail, instagram"],
-  ["workshops","Hiện có 3 workshop: Storytelling cho video ngắn, Tư duy hình ảnh cinematic và Quay dựng... | workshop, khoa hoc, lop hoc, co lop nao"],
+  ["workshops","Hiện có 2 workshop: Storytelling cho video ngắn và Tư duy hình ảnh cinematic. Cả hai đều... | workshop, khoa hoc, lop hoc, co lop nao"],
   ["sitemap","Bọ giữ một tấm bản đồ của cả trang: Lớp F2, Cộng đồng, Gallery, Lộ trình... Bạn muốn Bọ... | ban do, sitemap, site map, so do"],
   ["khampha","Bọ có một thành phố nhỏ trên mây: lò gốm, studio ảnh, ngôi nhà mặt trời, sân khấu và lớp... | kham pha, kham pha tac pham, lo gom, san khau"],
   ["lopf1","Lớp F1 là một cuốn sách kỳ diệu: bạn kéo sang trái hoặc phải để lật qua từng hình và... | lop f1, sach anh, cuon sach, keo sach"],
@@ -70,7 +69,7 @@ export const NAV = [
   ["storytelling","ME.MORI giúp bạn biết mình muốn kể gì, vì sao câu chuyện đáng xem và nên thể hiện nó thế... | ke chuyen, storytelling, cau chuyen, nghe thuat ke chuyen"],
   ["certificate","Trang chưa nhắc tới chứng chỉ. Bạn hỏi thêm qua hello@memori.class để chắc chắn nhé. | chung chi, chung nhan, bang cap, certificate"],
   ["ai_tools","Trang chưa nhắc tới AI hay phần mềm cụ thể. Workshop tập trung vào tư duy hình ảnh và kỹ... | phan mem, premiere, capcut, cong cu"],
-  ["who_bo","Mình là Bọ, chú bọ nhỏ trên trang ME.MORI Class. Bọ chuyên chỉ đường và trả lời các câu... | bo la ai, ban la ai, con bo, ten gi"],
+  ["who_bo","Bọ là bạn đồng hành trên trang ME.MORI Class, giúp bạn tìm đường và giải đáp về lớp học. | bo la ai, ban la ai, con bo, ten gi"],
   ["intro","Bạn xem video giới thiệu Me.Mori ở trang Giới thiệu nhé. Xem xong Bọ sẽ đưa bạn sang bản... | gioi thieu, gioi thieu me.mori, ve mori, ve me.mori"],
   ["fun","Bọ nhỏ xíu nhưng mê điện ảnh lắm, chỗ nào có ánh sáng đẹp là Bọ bay tới liền. Bạn muốn Bọ... | ke chuyen cuoi, dua, vui, hai"],
   ["thanks","Không có chi nha bạn! Cần gì cứ hỏi Bọ tiếp nhé. | cam on, thanks, thank, biet on"],
@@ -99,5 +98,5 @@ export const NAV = [
   ["compliment","Khen Bọ hoặc khen trang web dễ thương, đẹp, hay. | bo de thuong, bo gioi qua, trang dep qua, ban gioi qua"],
   ["sorry","Người dùng xin lỗi Bọ, hoặc nói đã làm phiền, hỏi nhiều. | xin loi, lam phien, sorry, hoi nhieu qua"]
 ];
-export const UNKNOWN_REPLY = "Mình chưa muốn thông tin sai cho bạn. Để mình chuyển câu hỏi này đến người phụ trách và xác nhận chính xác trước nhé.";
+export const UNKNOWN_REPLY = "Bọ chưa có thông tin chính xác cho câu hỏi này. Bạn có thể liên hệ MoriClass để được giải đáp nhé.";
 export const FAQ_OVERLAP = ["register","registration_page","price","discount","schedule","duration","location","refund","installment","payment_method","trial_class","after_register","age_size","equipment","teachers","what_is","what_learn","beginner","practice","final_project","privacy_info","works","method"];
