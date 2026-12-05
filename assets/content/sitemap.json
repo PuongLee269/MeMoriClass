@@ -26,8 +26,8 @@
     {
       "id": 2,
       "name": "Workshop",
-      "href": "workshop.html",
-      "tip": "Xem chương trình workshop điện ảnh",
+      "href": "https://moriclass.com/workshops/",
+      "tip": "Xem danh sách workshop",
       "lines": [
         "Workshop"
       ],
