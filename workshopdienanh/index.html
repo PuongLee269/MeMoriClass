@@ -722,9 +722,70 @@
       .journey-media-side img { height: auto; aspect-ratio: 16 / 10; }
     }
 
+    #hook .storyboard-layout {
+      display: grid;
+      grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr);
+      align-items: start;
+      gap: clamp(24px, 4vw, 58px);
+      margin-bottom: clamp(30px, 5vw, 62px);
+    }
+    #hook .storyboard-strip {
+      display: grid;
+      gap: 1px;
+      margin: 0;
+      padding: 1px;
+      list-style: none;
+      background: #3c3730;
+      min-width: 0;
+    }
+    #hook .storyboard-frame {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      aspect-ratio: 16 / 9;
+      background: #ece5d8;
+      color: #62584d;
+      font: 500 14px/1 "Noto Sans Mono", "Courier New", monospace;
+      letter-spacing: .08em;
+    }
+    #hook .storyboard-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #231f1b;
+    }
+    #hook .storyboard-frame [hidden] { display: none; }
+    #hook .storyboard-script { min-width: 0; }
+    #hook .storyboard-script h2,
+    #hook .storyboard-script .section-copy {
+      font-family: "Noto Sans Mono", "Courier New", ui-monospace, monospace;
+      overflow-wrap: anywhere;
+    }
+    #hook .storyboard-script h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.5rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -.035em;
+    }
+    #hook .storyboard-script .section-copy {
+      max-width: 65ch;
+      margin: 0 0 1em;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.7;
+    }
+    #hook .storyboard-script .section-copy:last-child { margin-bottom: 0; }
+    @media (max-width: 720px) {
+      #hook .storyboard-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      #hook .storyboard-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
   </style>
   <script src="/assets/content-loader.js" data-root-content defer></script>
-  <script src="/assets/workshop-cinema-content.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="/assets/workshop-cinema-content.js?v=storyboard-1" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -761,20 +822,28 @@
 
     <section class="light" id="hook">
       <div class="container">
-        <div class="section-heading">
-          <h2 data-workshop-content="introHeading">Cô ấy cười. Bạn có tin cô ấy ổn không?</h2>
-          <p class="section-copy" data-workshop-content="introExample">
-            Một người phụ nữ mỉm cười. Máy quay hạ xuống: dưới gầm bàn, bàn tay cô đang run. Nụ cười vẫn thế, nhưng ta bắt đầu tự hỏi: Chuyện gì vừa xảy ra? Và cô đang cố giấu điều gì?
-          </p>
-          <p class="section-copy" data-workshop-content="introMeaning">
-            Đó là sức mạnh của hình ảnh, một trong những ngôn ngữ kể chuyện mạnh nhất của điện ảnh. Chỉ cần đổi chỗ đặt máy, ta có thể thay đổi điều người xem biết, điều họ nghi ngờ, và điều họ muốn biết tiếp.
-          </p>
-          <p class="section-copy" data-workshop-content="introActivity">
-            Trong workshop, bạn sẽ thử làm đạo diễn: rút thẻ để tạo một tình huống bất ngờ, rồi kể lại bằng <strong>ba khung hình, không lời thoại</strong>. Khi người khác nhìn ba khung hình ấy và kể lại điều họ hiểu, bạn sẽ thấy góc máy của mình đã kể được gì, ngay cả khi bạn chưa giải thích một lời.
-          </p>
-          <p class="section-copy" data-workshop-content="introWelcome">
-            Bạn không cần biết quay phim hay vẽ đẹp. Chỉ cần thử nhìn cùng một chuyện từ một chỗ khác.
-          </p>
+        <div class="storyboard-layout">
+          <ol class="storyboard-strip" aria-label="Storyboard mẫu">
+            <li class="storyboard-frame" data-storyboard-frame="storyboard1">
+              <span>01</span>
+              <img hidden decoding="async" alt="Storyboard: khung 1">
+            </li>
+            <li class="storyboard-frame" data-storyboard-frame="storyboard2">
+              <span>02</span>
+              <img hidden decoding="async" alt="Storyboard: khung 2">
+            </li>
+            <li class="storyboard-frame" data-storyboard-frame="storyboard3">
+              <span>03</span>
+              <img hidden decoding="async" alt="Storyboard: khung 3">
+            </li>
+          </ol>
+          <div class="storyboard-script">
+            <h2 data-workshop-content="introHeading">Quả bom dưới gầm bàn</h2>
+            <p class="section-copy" data-workshop-content="introExample">Trong một căn phòng rộng, thoáng, sáng đẹp. Có một cô gái đang mỉm cười trò chuyện với một gã đàn ông. Khung cảnh tươi sáng, không ý yên bình. Camera đưa xuống dưới gầm bàn thấy một quả bom nhỏ đang nhấp nháy.</p>
+            <p class="section-copy" data-workshop-content="introMeaning">Không phải hình đẹp, không phải chiều sâu, cũng không phải là vài kiểu chiếu sáng quen thuộc. Khung hình điện ảnh là cách một câu chuyện được kể tạo ra một cảm xúc nhất định.</p>
+            <p class="section-copy" data-workshop-content="introActivity">Trong workshop, bạn sẽ được trải nghiệm trò chơi thử làm đạo diễn, tự tạo câu chuyện theo bất cứ cách nào bạn muốn. Nhưng cái hay ở chỗ câu chuyện không chỉ của riêng bạn, câu chuyện được xây dựng bởi mọi thứ bao gồm cả may mắn và được vận hành bởi những khung hình mà chúng ta tự tạo ra.</p>
+            <p class="section-copy" data-workshop-content="introWelcome">Bạn không cần biết quay phim hay vẽ đẹp. Chỉ cần mang đến một bộ óc sáng tạo, không đóng khung.</p>
+          </div>
         </div>
         <div class="cards">
           <article class="card">
