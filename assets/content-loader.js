@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
   if (g.MemoriContent) return;
-  var BASE = 'assets/content/';
+  var BASE = document.currentScript && document.currentScript.hasAttribute('data-root-content') ? '/assets/content/' : 'assets/content/';
   var YT = /^[A-Za-z0-9_-]{11}$/, VM = /^\d{6,12}$/;
   var BAD = { '__proto__': 1, 'constructor': 1, 'prototype': 1 };
   var CTRL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g;

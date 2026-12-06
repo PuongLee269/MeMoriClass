@@ -445,6 +445,35 @@ var DOCS = [
       } }
     ] },
 
+  { id: 'workshop-cinema-page', group: 'Các trang', tab: 'Workshop điện ảnh', file: 'assets/content/workshop-cinema-page.json', page: 'workshopdienanh/', preview: ['workshop-cinema-page'],
+    note: 'Sửa nội dung trang Khám phá khung hình điện ảnh. Xem thử chỉ hiện trên trình duyệt này; bấm Lưu để cập nhật website.',
+    sections: [
+      { title: 'Phần mở đầu', fields: {
+        eyebrow: T('Nhãn workshop', { req: 1, max: 100 }),
+        title: T('Tiêu đề chính', { req: 1, max: 100 }),
+        lead: S.area('Lời mở đầu', { req: 1, max: 500 }),
+        introHeading: T('Tiêu đề phần giới thiệu', { req: 1, max: 120 }),
+        introExample: S.area('Đoạn 1 · Ví dụ mở đầu', { req: 1, max: 1000 }),
+        introMeaning: S.area('Đoạn 2 · Ý nghĩa của khung hình', { req: 1, max: 1000 }),
+        introActivity: S.area('Đoạn 3 · Trải nghiệm trong workshop', { req: 1, max: 1000 }),
+        introWelcome: S.area('Đoạn 4 · Lời mời', { req: 1, max: 1000 })
+      } },
+      { title: 'Lộ trình workshop', fields: {
+        journeyHeading: T('Tiêu đề phần lộ trình', { req: 1, max: 120 }),
+        journeyLead: S.area('Giới thiệu lộ trình', { req: 1, max: 750 }),
+        chapter1Title: T('Tên Chapter 1', { req: 1, max: 140 }),
+        chapter1Body: S.area('Nội dung Chapter 1', { req: 1, max: 1500 }),
+        chapter2Title: T('Tên Chapter 2', { req: 1, max: 140 }),
+        chapter2Body: S.area('Nội dung Chapter 2', { req: 1, max: 1500 }),
+        chapter3Title: T('Tên Chapter 3', { req: 1, max: 140 }),
+        chapter3Body: S.area('Nội dung Chapter 3', { req: 1, max: 1500 }),
+        practice: S.area('Bài thực hành cuối buổi', { req: 1, max: 1000 })
+      } },
+      { title: 'Thông tin vé', fields: {
+        ticketHeading: T('Tiêu đề mục vé', { req: 1, max: 100 }),
+        ticketBody: S.area('Thông tin lịch, địa điểm, giá vé hoặc tình trạng đăng ký', { req: 1, max: 1500 })
+      } }
+    ] },
   { id: 'sitemap', group: 'Các trang', tab: 'Bản đồ trang', file: 'assets/content/sitemap.json', page: 'sitemap.html', preview: ['sitemap', 'site'],
     note: 'Chín viên đá có vị trí và hình cố định; ở đây sửa tên, gợi ý, đường dẫn và dòng chữ viết trên đá.',
     sections: [

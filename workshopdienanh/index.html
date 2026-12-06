@@ -723,6 +723,8 @@
     }
 
   </style>
+  <script src="/assets/content-loader.js" data-root-content defer></script>
+  <script src="/assets/workshop-cinema-content.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -742,9 +744,9 @@
   <main id="top">
     <section class="container hero">
       <div>
-        <div class="eyebrow">Workshop · Các góc quay trong điện ảnh</div>
-        <h1>Khám phá khung hình điện ảnh</h1>
-        <p class="hero-text">
+        <div class="eyebrow" data-workshop-content="eyebrow">Workshop · Các góc quay trong điện ảnh</div>
+        <h1 data-workshop-content="title">Khám phá khung hình điện ảnh</h1>
+        <p class="hero-text" data-workshop-content="lead">
           Một khung hình điện ảnh không chỉ là hình ảnh. Nó còn gợi ra cả một câu chuyện trước và sau khoảnh khắc ấy.
         </p>
         <div class="hero-actions">
@@ -760,17 +762,17 @@
     <section class="light" id="hook">
       <div class="container">
         <div class="section-heading">
-          <h2>Cô ấy cười. Bạn có tin cô ấy ổn không?</h2>
-          <p class="section-copy">
+          <h2 data-workshop-content="introHeading">Cô ấy cười. Bạn có tin cô ấy ổn không?</h2>
+          <p class="section-copy" data-workshop-content="introExample">
             Một người phụ nữ mỉm cười. Máy quay hạ xuống: dưới gầm bàn, bàn tay cô đang run. Nụ cười vẫn thế, nhưng ta bắt đầu tự hỏi: Chuyện gì vừa xảy ra? Và cô đang cố giấu điều gì?
           </p>
-          <p class="section-copy">
+          <p class="section-copy" data-workshop-content="introMeaning">
             Đó là sức mạnh của hình ảnh, một trong những ngôn ngữ kể chuyện mạnh nhất của điện ảnh. Chỉ cần đổi chỗ đặt máy, ta có thể thay đổi điều người xem biết, điều họ nghi ngờ, và điều họ muốn biết tiếp.
           </p>
-          <p class="section-copy">
+          <p class="section-copy" data-workshop-content="introActivity">
             Trong workshop, bạn sẽ thử làm đạo diễn: rút thẻ để tạo một tình huống bất ngờ, rồi kể lại bằng <strong>ba khung hình, không lời thoại</strong>. Khi người khác nhìn ba khung hình ấy và kể lại điều họ hiểu, bạn sẽ thấy góc máy của mình đã kể được gì, ngay cả khi bạn chưa giải thích một lời.
           </p>
-          <p class="section-copy">
+          <p class="section-copy" data-workshop-content="introWelcome">
             Bạn không cần biết quay phim hay vẽ đẹp. Chỉ cần thử nhìn cùng một chuyện từ một chỗ khác.
           </p>
         </div>
@@ -797,8 +799,8 @@
     <section class="dark" id="journey">
       <div class="container">
         <div class="section-heading">
-          <h2>Ba Chapter của workshop</h2>
-          <p class="section-copy">
+          <h2 data-workshop-content="journeyHeading">Ba Chapter của workshop</h2>
+          <p class="section-copy" data-workshop-content="journeyLead">
             Bắt đầu với những mảnh ký ức, thử đọc một khung hình đứng riêng, rồi xem ý nghĩa của nó thay đổi thế nào khi đặt lại vào bộ phim.
           </p>
         </div>
@@ -807,9 +809,9 @@
           <div class="journey-row">
             <div class="journey-text-side">
               <div class="journey-badge">Chapter 1</div>
-              <h3>Hành trình của những mảnh ký ức</h3>
+              <h3 data-workshop-content="chapter1Title">Hành trình của những mảnh ký ức</h3>
               <div class="journey-editable-area">
-                <p>Mỗi một thẻ bài đại diện cho một mảnh Ký Ức, mỗi người chơi sẽ có những mảnh ký ức khác nhau. Điều gì sảy ra khi mảnh ký ức của bạn nhưng người khác sẽ kể chuyện?</p>
+                <p data-workshop-content="chapter1Body">Mỗi một thẻ bài đại diện cho một mảnh Ký Ức, mỗi người chơi sẽ có những mảnh ký ức khác nhau. Điều gì sảy ra khi mảnh ký ức của bạn nhưng người khác sẽ kể chuyện?</p>
               </div>
               <div class="visual-note"></div>
             </div>
@@ -821,9 +823,9 @@
           <div class="journey-row">
             <div class="journey-text-side">
               <div class="journey-badge">Chapter 2</div>
-              <h3>Khung hình kể chuyện gì?</h3>
+              <h3 data-workshop-content="chapter2Title">Khung hình kể chuyện gì?</h3>
               <div class="journey-editable-area">
-                <p>Màn này chúng ta sẽ học cách kể chuyện thông qua những hình ảnh phim điện ảnh kinh điển. Bức ảnh đó nói gì? Liệu nhìn vào một hình bạn đoán được bao nhiêu % câu chuyện?</p>
+                <p data-workshop-content="chapter2Body">Màn này chúng ta sẽ học cách kể chuyện thông qua những hình ảnh phim điện ảnh kinh điển. Bức ảnh đó nói gì? Liệu nhìn vào một hình bạn đoán được bao nhiêu % câu chuyện?</p>
               </div>
               <div class="visual-note"></div>
             </div>
@@ -835,9 +837,9 @@
           <div class="journey-row">
             <div class="journey-text-side">
               <div class="journey-badge">Chapter 3</div>
-              <h3>Xem trích đoạn phim và phân tích hình ảnh trong phim</h3>
+              <h3 data-workshop-content="chapter3Title">Xem trích đoạn phim và phân tích hình ảnh trong phim</h3>
               <div class="journey-editable-area">
-                <p>Bạn có thể xem hết một cảnh mà vẫn bỏ lỡ những gì đạo diễn gửi gắm trong khung hình. Cùng xem một trích đoạn và thử tìm những chi tiết làm thay đổi cách bạn hiểu cảnh đó.</p>
+                <p data-workshop-content="chapter3Body">Bạn có thể xem hết một cảnh mà vẫn bỏ lỡ những gì đạo diễn gửi gắm trong khung hình. Cùng xem một trích đoạn và thử tìm những chi tiết làm thay đổi cách bạn hiểu cảnh đó.</p>
               </div>
               <div class="visual-note"></div>
             </div>
@@ -846,7 +848,7 @@
             </div>
           </div>
         </div>
-        <p class="section-copy"><strong>Bài thực hành:</strong> Cuối buổi, bạn quay lại tình huống từ những thẻ bài và thử kể bằng ba khung hình không lời. Cả nhóm kể lại điều họ hiểu trước khi bạn bật mí ý đồ của mình.</p>
+        <p class="section-copy" data-workshop-content="practice"><strong>Bài thực hành:</strong> Cuối buổi, bạn quay lại tình huống từ những thẻ bài và thử kể bằng ba khung hình không lời. Cả nhóm kể lại điều họ hiểu trước khi bạn bật mí ý đồ của mình.</p>
       </div>
     </section>
 
@@ -895,8 +897,8 @@
     <section class="ticket" id="ticket">
       <div class="container">
         <div class="section-heading">
-          <h2>Thông tin vé</h2>
-          <p class="section-copy">Workshop chưa mở đăng ký. Lịch tổ chức và giá vé sẽ được công bố tại đây.</p>
+          <h2 data-workshop-content="ticketHeading">Thông tin vé</h2>
+          <p class="section-copy" data-workshop-content="ticketBody">Workshop chưa mở đăng ký. Lịch tổ chức và giá vé sẽ được công bố tại đây.</p>
         </div>
       </div>
     </section>
