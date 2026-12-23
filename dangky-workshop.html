@@ -141,10 +141,15 @@ function loadConfig(){
   config=c;return c;
  });
 }
+/* Dữ liệu công khai lần trước: hiện ngay trong lúc chờ Apps Script trả lời (thường vài giây). */
+var CACHE='memori-workshops';
+function cached(){
+ try{var c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.workshops)?c:null;}catch(e){return null;}
+}
 function loadData(){
  return loadConfig().then(function(c){return timedFetch(c.endpoint+'?view=workshops',{cache:'no-store'});})
   .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
-  .then(function(d){if(!d||d.ok!==true||!Array.isArray(d.workshops))throw new Error('data');bank=d.bank||null;return d.workshops;});
+  .then(function(d){if(!d||d.ok!==true||!Array.isArray(d.workshops))throw new Error('data');bank=d.bank||null;try{localStorage.setItem(CACHE,JSON.stringify({workshops:d.workshops,bank:bank}));}catch(e){}return d.workshops;});
 }
 /* Apps Script replies cannot be read in no-cors mode: success means the request left without a network error. */
 function post(body){
@@ -190,9 +195,19 @@ function render(list){
  var seats=el('p');seats.id='seats';info.append(seats);
  form.hidden=false;showSlots(current);showSeats(current);
 }
+/* Vẽ lại bằng dữ liệu mới mà không làm mất ca đã chọn; đang gửi hoặc đã gửi thì để yên. */
+function refresh(list){
+ if(busy||order)return;
+ var picked=[].map.call(document.querySelectorAll('#slot-list input:checked'),function(i){return i.value;});
+ form.hidden=true;render(list);
+ [].forEach.call(document.querySelectorAll('#slot-list input'),function(i){i.checked=picked.indexOf(i.value)>=0;});
+}
 function start(){
- info.textContent='';msg.textContent='';info.append(el('p','Đang tải…'));
- loadData().then(render,function(){
+ var old=cached();
+ info.textContent='';msg.textContent='';
+ if(old){bank=old.bank;render(old.workshops);}else info.append(el('p','Đang tải…'));
+ loadData().then(old?refresh:render,function(){
+  if(old)return;
   info.textContent='';
   var b=el('button','Thử lại');b.type='button';b.onclick=start;info.append(b);
   fail('Không tải được. Liên hệ:');
