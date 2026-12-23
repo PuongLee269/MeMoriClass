@@ -35,8 +35,10 @@ textarea{resize:vertical}
 .msg a{color:inherit}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
-button{min-height:52px;border:1px solid var(--accent);border-radius:28px;padding:8px 16px;cursor:pointer;background:transparent;color:var(--accent);font:700 16px/1.2 var(--sans)}
-button.go{background:var(--accent);color:#fff}
+button{min-height:52px;border:1px solid #171513;border-radius:28px;padding:8px 16px;cursor:pointer;background:transparent;color:#171513;font:700 16px/1.2 var(--sans)}
+button.go{border-color:#efc45b;background:#efc45b;color:#171412}
+#advise,#consult{border-color:#171513;color:#171513}
+.second{margin-top:10px}
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #8a321a;outline-offset:3px}
 dl{margin:16px 0 18px}
@@ -72,7 +74,7 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
   </form>
-  <div id="pay" hidden><img class="qr" loading="lazy" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><dl id="bank"></dl><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button></div>
+  <div id="pay" hidden><img class="qr" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><dl id="bank"></dl><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button><button type="button" class="full second" id="advise">Cần tư vấn</button></div>
   <div class="help" id="help" hidden><a href="https://www.facebook.com/phuonglhdp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.05V12h3.05V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.52c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg>Liên hệ hỗ trợ</a><span>SĐT: <a href="tel:0967947833">0967947833</a></span></div>
   <p class="msg" id="msg" role="alert"></p>
  </div>
@@ -144,7 +146,7 @@ function loadData(){
 }
 /* Apps Script replies cannot be read in no-cors mode: success means the request left without a network error. */
 function post(body){
- return timedFetch(config.endpoint,{method:'POST',mode:'no-cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ return timedFetch(config.endpoint,{method:'POST',mode:'no-cors',redirect:'follow',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
 }
 function fail(text){
  msg.textContent=text;
@@ -256,31 +258,46 @@ function showPayment(){
  });
  $('pay').hidden=false;window.scrollTo(0,0);
 }
+/* Hiện trang tiếp theo ngay, gửi phía sau. Gửi lỗi thì quay lại form, giữ nguyên thông tin đã điền. */
+var sent=null;
+function undo(text){
+ order=null;$('pay').hidden=true;$('help').hidden=true;
+ refresh((cached()||{workshops:SNAPSHOT}).workshops);
+ fail(text);
+}
 form.addEventListener('submit',function(e){
- e.preventDefault();if(busy)return;
+ e.preventDefault();if(order)return;
  var intent=e.submitter&&e.submitter.value==='register'?'register':'consult',data=check(intent);
  if(!data)return;
- lock(true);msg.textContent='';
- /* Re-read first: the reply to POST is opaque, so "full" and "closed" are checked here. */
+ if(intent==='register'&&current.remaining===0){fail('Workshop đã hết chỗ.');return;}
+ order=data;
+ sent=post(data);
+ sent.catch(function(){if(order===data)undo('Chưa gửi được. Bạn thử lại hoặc liên hệ:');});
+ if(intent==='register')showPayment();else done('Cảm ơn bạn!',true);
+ /* Phản hồi của POST không đọc được, nên đọc lại để biết workshop còn mở và còn chỗ, và lấy tài khoản mới nhất. */
  loadData().then(function(list){
+  if(order!==data)return;
   var fresh=list.filter(function(w){return w.code===code;})[0];
   if(!fresh){done('Workshop này hiện không mở đăng ký.');return;}
-  current=fresh;showSeats(current);
-  if(intent==='register'&&current.remaining===0){fail('Workshop đã hết chỗ.');return;}
-  return post(data).then(function(){
-   order=data;
-   if(intent==='register')showPayment();else done('Cảm ơn bạn!',true);
-  });
- }).catch(function(){fail('Chưa gửi được. Bạn thử lại hoặc liên hệ:');}).finally(function(){lock(false);});
+  current=fresh;
+  if(intent==='register'&&!$('pay').hidden)showPayment();
+ },function(){});
 });
 form.addEventListener('input',function(e){
  var note=$('e-'+e.target.name);if(note){note.textContent='';e.target.setAttribute('aria-invalid','false');}
 });
+function follow(body,thanks){
+ var data=order;
+ done(thanks.text,thanks.more);$('help').hidden=false;
+ sent.then(function(){return post(body);}).catch(function(){if(order===data)fail('Chưa gửi được. Bạn liên hệ giúp:');});
+}
 $('paid').addEventListener('click',function(){
- if(busy)return;lock(true);msg.textContent='';
- post({action:'paid',phone:order.phone,workshop:order.workshop,website:''}).then(function(){
-  done('Cảm ơn bạn!',true);
- },function(){fail('Chưa gửi được. Bạn thử lại hoặc liên hệ:');}).finally(function(){lock(false);});
+ follow({action:'paid',phone:order.phone,workshop:order.workshop,website:''},{text:'Cảm ơn bạn!',more:true});
+});
+$('advise').addEventListener('click',function(){
+ var body={};Object.keys(order).forEach(function(k){body[k]=order[k];});
+ body.intent='consult';body.message='Cần tư vấn thêm';
+ follow(body,{text:'Cảm ơn bạn đã quan tâm tới Workshop bên mình, bên mình sẽ liên hệ qua Zalo hoặc gọi điện theo thông tin bạn gửi để tư vấn bạn nhé.'});
 });
 start();
 })();
