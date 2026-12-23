@@ -58,6 +58,14 @@ dt{grid-column:1;font-size:13px;color:var(--gold)}
 dd{grid-column:1;margin:0;font:500 19px/1.35 var(--sans);color:var(--ink-hi);user-select:all;-webkit-user-select:all}
 dd+button{grid-column:2;grid-row:1/3;min-height:44px;font-size:14px}
 .full{width:100%}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend,label.slot{font:italic 400 17px/1.3 var(--hand);color:var(--gold)}
+legend{padding:0;margin-bottom:4px}
+label.slot{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font:400 17px/1.35 var(--sans);color:var(--ink-hi)}
+.slot input{flex:none;width:22px;height:22px;accent-color:#ffb94d}
+.note{display:block;font-size:14px}
+footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;text-shadow:0 1px 3px #000}
+.support a{color:inherit;white-space:nowrap}
 .qr{display:block;width:min(260px,100%);height:auto;margin:16px auto 0;padding:10px;background:#fff;border-radius:12px}
 </style>
 </head>
@@ -69,15 +77,17 @@ dd+button{grid-column:2;grid-row:1/3;min-height:44px;font-size:14px}
   <div id="info" aria-live="polite"></div>
   <form id="form" novalidate hidden>
    <div><label for="name">Họ tên *</label><input id="name" name="name" autocomplete="name" maxlength="100" required><span class="err" id="e-name"></span></div>
-   <div><label for="phone">Điện thoại *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required><span class="err" id="e-phone"></span></div>
+   <div><label for="phone">Số điện thoại (Zalo) *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-note" required><span class="note" id="phone-note">Bên mình sẽ gửi tài liệu học và thông tin xác nhận đăng ký qua Zalo</span><span class="err" id="e-phone"></span></div>
    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"><span class="err" id="e-email"></span></div>
-   <div><label for="message">Lời nhắn</label><textarea id="message" name="message" rows="3" maxlength="1000"></textarea></div>
+   <fieldset id="slots" aria-describedby="slot-note" hidden><legend>Ca tham dự *</legend><span class="note" id="slot-note">Có thể chọn nhiều ca để bên mình linh hoạt sắp xếp khi một ca đã đủ người.</span><div id="slot-list"></div><span class="err" id="e-ca"></span></fieldset>
+   <div><label for="message">Lời nhắn</label><textarea id="message" name="message" rows="3" maxlength="1000"></textarea><span class="err" id="e-message"></span></div>
    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
   </form>
   <div id="pay" hidden><img class="qr" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><dl id="bank"></dl><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button></div>
   <p class="msg" id="msg" role="alert"></p>
  </div>
+ <footer>CÔNG TY CỔ PHẦN TRUYỀN THÔNG KMMFILM<br>Số 41, ngách 14/31, ngõ 14, phố Pháo Đài Láng, Phường Láng, Hà Nội<br>MST 0108788996</footer>
 </main>
 <script>
 (function(){
@@ -85,6 +95,32 @@ dd+button{grid-column:2;grid-row:1/3;min-height:44px;font-size:14px}
 var MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,code=new URLSearchParams(location.search).get('w');
 var $=function(id){return document.getElementById(id);},form=$('form'),info=$('info'),msg=$('msg');
 var config=null,current=null,bank=null,order=null,busy=false;
+var MESSAGE_MAX=1000,SUPPORT=['0967947833','0365338353'];
+/* Lịch gồm các mục ngăn bằng "; "; mục gộp nhiều buổi hoặc nhiều thứ được tách thành từng ca. */
+function slotsOf(schedule){
+ var out=[];
+ String(schedule||'').split('; ').forEach(function(item){
+  var m=/^(Chiều, tối|Chiều|Tối) ((?:Thứ [2-7]|Chủ nhật)(?:, (?:Thứ [2-7]|Chủ nhật))*)$/.exec(item);
+  var parts=!m?[item]:[].concat.apply([],m[2].split(', ').map(function(day){
+   return (m[1]==='Chiều, tối'?['Chiều','Tối']:[m[1]]).map(function(part){return part+' '+day;});
+  }));
+  parts.forEach(function(x){if(x&&out.indexOf(x)<0)out.push(x);});
+ });
+ return out;
+}
+function showSlots(w){
+ var list=slotsOf(w.schedule),box=$('slot-list');
+ box.textContent='';
+ $('slots').hidden=list.length<2;
+ if(list.length<2)return;
+ list.forEach(function(x){
+  var label=el('label',null,'slot'),input=el('input');input.type='checkbox';input.name='ca';input.value=x;
+  label.append(input,x);box.append(label);
+ });
+}
+function transferNote(o){
+ return [o.name,o.phone,o.workshop].join(' - ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D').replace(/\s+/g,' ').toUpperCase();
+}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
 function money(n){return Number(n).toLocaleString('vi-VN')+'đ';}
 function hasPrice(w){return typeof w.price==='number'&&w.price>0;}
@@ -146,7 +182,7 @@ function render(list){
  if(hasPrice(current))info.append(el('p',money(current.price),'price'));
  if(current.description)info.append(el('p',current.description,'desc'));
  var seats=el('p');seats.id='seats';info.append(seats);
- form.hidden=false;showSeats(current);
+ form.hidden=false;showSlots(current);showSeats(current);
 }
 function start(){
  info.textContent='';msg.textContent='';info.append(el('p','Đang tải…'));
@@ -158,23 +194,35 @@ function start(){
 }
 function check(intent){
  var f=form.elements,v={name:f.name.value.trim(),phone:f.phone.value.trim().replace(/[\s()+.\-\u2010-\u2015]/g,''),email:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value.trim()};
+ var picked=Array.from(form.querySelectorAll('input[name=ca]:checked'),function(x){return x.value;});
+ var needSlot=!$('slots').hidden&&!picked.length;
+ if(picked.length)v.message='Ca tham dự: '+picked.join('; ')+(v.message?'\n'+v.message:'');
  var errors={
   name:v.name?'':'Vui lòng nhập thông tin này.',
   phone:/^\d{9,11}$/.test(v.phone)?'':'Số điện thoại chưa đúng.',
-  email:!v.email?(intent==='register'?'Vui lòng nhập email.':''):MAIL.test(v.email)?'':'Email chưa đúng.'
+  email:!v.email?(intent==='register'?'Vui lòng nhập email.':''):MAIL.test(v.email)?'':'Email chưa đúng.',
+  message:v.message.length>MESSAGE_MAX?'Lời nhắn dài quá, bạn rút ngắn giúp nhé.':''
  },first=null;
+ $('e-ca').textContent=needSlot?'Vui lòng chọn ít nhất một ca.':'';
  Object.keys(errors).forEach(function(k){
   $('e-'+k).textContent=errors[k];f[k].setAttribute('aria-invalid',errors[k]?'true':'false');
   if(errors[k]&&!first)first=f[k];
  });
+ if(needSlot&&(!first||first===f.message))first=form.querySelector('input[name=ca]');
  if(first){first.focus();return null;}
  v.workshop=code;v.intent=intent;v.preferredContact='zalo';
  return v;
 }
 function lock(on){busy=on;$('consult').disabled=on;$('register').disabled=on||!!(current&&current.remaining===0);$('paid').disabled=on;}
-function done(text){
+function done(text,thanks){
  form.hidden=true;$('pay').hidden=true;msg.textContent='';
- info.textContent='';var p=el('p',text);p.tabIndex=-1;info.append(p);p.focus();
+ info.textContent='';var p=el('p',text);p.tabIndex=-1;info.append(p);
+ if(thanks){
+  var help=el('p','Liên hệ hỗ trợ Zalo ','support');
+  SUPPORT.forEach(function(n,i){var a=el('a',n);a.href='https://zalo.me/'+n;a.target='_blank';a.rel='noopener';if(i)help.append(' ; ');help.append(a);});
+  info.append(el('p','Chúng mình sẽ chủ động liên hệ qua Zalo hoặc Mail để xác nhận đặt chỗ.'),help);
+ }
+ p.focus();
 }
 function copy(text,button){
  function ok(){button.textContent='Đã chép';setTimeout(function(){button.textContent='Chép';},2000);}
@@ -185,11 +233,11 @@ function copy(text,button){
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,old);else old();
 }
 function showPayment(){
- if(!hasPrice(current)){done('Cảm ơn bạn! ME.MORI sẽ liên hệ gửi thông tin chuyển khoản.');return;}
+ if(!hasPrice(current)){done('Cảm ơn bạn!',true);return;}
  form.hidden=true;info.textContent='';msg.textContent='';
  var dl=$('bank');dl.textContent='';
  var account=bank&&bank.name&&bank.account&&bank.holder?[['Ngân hàng',bank.name],['Số tài khoản',bank.account,bank.account],['Chủ tài khoản',bank.holder]]:[];
- [['Số tiền',money(current.price),String(current.price)]].concat(account,[['Nội dung chuyển khoản',order.workshop+' '+order.phone,order.workshop+' '+order.phone]]).forEach(function(row){
+ [['Số tiền',money(current.price),String(current.price)]].concat(account,[['Nội dung chuyển khoản',transferNote(order),transferNote(order)]]).forEach(function(row){
   var box=el('div'),dt=el('dt',row[0]);box.append(dt,el('dd',row[1]));
   if(row[2]){var b=el('button','Chép');b.type='button';b.setAttribute('aria-label','Chép '+row[0].toLowerCase());b.onclick=function(){copy(row[2],b);};box.append(b);}
   dl.append(box);
@@ -209,7 +257,7 @@ form.addEventListener('submit',function(e){
   if(intent==='register'&&current.remaining===0){fail('Workshop đã hết chỗ.');return;}
   return post(data).then(function(){
    order=data;
-   if(intent==='register')showPayment();else done('Cảm ơn bạn! ME.MORI sẽ liên hệ bạn sớm.');
+   if(intent==='register')showPayment();else done('Cảm ơn bạn!',true);
   });
  }).catch(function(){fail('Chưa gửi được. Bạn thử lại hoặc liên hệ:');}).finally(function(){lock(false);});
 });
@@ -219,7 +267,7 @@ form.addEventListener('input',function(e){
 $('paid').addEventListener('click',function(){
  if(busy)return;lock(true);msg.textContent='';
  post({action:'paid',phone:order.phone,workshop:order.workshop,website:''}).then(function(){
-  done('Cảm ơn bạn! Thư xác nhận sẽ được gửi tới email của bạn sau khi ME.MORI kiểm tra chuyển khoản.');
+  done('Cảm ơn bạn!',true);
  },function(){fail('Chưa gửi được. Bạn thử lại hoặc liên hệ:');}).finally(function(){lock(false);});
 });
 start();

@@ -144,7 +144,7 @@ function regPaid_(data) {
   if (notice&&regEmail_(config.email)) {
     try {
       MailApp.sendEmail({to:config.email,subject:'Khách báo đã chuyển khoản: '+notice.name.replace(/[\r\n]/g,' ')+' - '+notice.code,
-        body:['ID: '+notice.id,'Họ tên: '+notice.name,'Số điện thoại: '+notice.phone,'Email: '+notice.email,'Số tiền: '+regMoney_(notice.amount),'Nội dung chuyển khoản: '+notice.code+' '+notice.phone,'Hãy kiểm tra tài khoản ngân hàng trước khi gửi thư xác nhận.'].join('\n')});
+        body:['ID: '+notice.id,'Họ tên: '+notice.name,'Số điện thoại: '+notice.phone,'Email: '+notice.email,'Số tiền: '+regMoney_(notice.amount),'Nội dung chuyển khoản: '+regTransferNote_(notice.name,notice.phone,notice.code),'Hãy kiểm tra tài khoản ngân hàng trước khi gửi thư xác nhận.'].join('\n')});
     } catch (_) { console.error('Payment notification email failed'); }
   }
   return done;
@@ -221,6 +221,10 @@ function regLocationHeader_(sheet) {
   var column=sheet.getRange(1,8,Math.max(1,sheet.getLastRow()),1).getValues();
   if (column.every(function(row){return row[0]==='';})) sheet.getRange(1,8).setValues([[REG_LOCATION]]);
 }
+// Must match transferNote() in dangky-workshop.html.
+function regTransferNote_(name,phone,code) {
+  return [name,phone,code].join(' - ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D').replace(/\s+/g,' ').toUpperCase();
+}
 function regValidate_(data) {
   var out={},keys=['name','phone','email','workshop','preferredContact','message','website','intent'];
   for(var i=0;i<keys.length;i++){var k=keys[i];if(data[k]!==undefined&&typeof data[k]!=='string')return null;out[k]=(data[k]||'').trim();}
@@ -265,7 +269,7 @@ function regNotify_(config,record) {
   var body=['ID: '+record.id,'Họ tên: '+v.name,'Số điện thoại: '+v.phone,'Email: '+(v.email||'(không có)'),(intent?'Workshop: ':'Lớp: ')+label+' ('+v.workshop+')','Liên hệ qua: '+contact,'Lời nhắn: '+(v.message||'(không có)'),'Giờ đăng ký: '+record.createdAt,(config.app?'Mở trong app quản lý: ':'Mở Trang tính: ')+link].join('\n');
   if (intent) {
     var lines=['Yêu cầu: '+intent];
-    if (v.intent==='register') lines.push('Số tiền: '+regMoney_(record.amount),'Nội dung chuyển khoản: '+v.workshop+' '+v.phone);
+    if (v.intent==='register') lines.push('Số tiền: '+regMoney_(record.amount),'Nội dung chuyển khoản: '+regTransferNote_(v.name,v.phone,v.workshop));
     if (record.full) lines.push('LƯU Ý: workshop đã đủ chỗ, cần liên hệ khách.');
     body=lines.join('\n')+'\n'+body;
   }
