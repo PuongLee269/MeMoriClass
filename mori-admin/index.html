@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c65519">
+<title>MORI Admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f3f1ed;color:#1c1b1f;font:600 18px/1.4 system-ui,sans-serif}
+img{width:96px;height:96px;border-radius:22px}
+a,button{box-sizing:border-box;width:min(280px,80vw);padding:14px;border-radius:12px;border:1px solid #c65519;font:600 17px/1.2 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button{background:#c65519;color:#fff}
+a{color:#c65519}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<div>MORI Admin</div>
+<button id="install" type="button" hidden>Cài ứng dụng</button>
+<a id="open" href="https://script.google.com/a/macros/moriclass.com/s/AKfycbwAKD46n_lazaZUMXbIrQh4XADHBvcOwd2c3MGAN8_3ZO3tI5s8zPnVDo98lwtsq9whWw/exec">Mở app</a>
+<script>
+(function () {
+  'use strict';
+  var open = document.getElementById('open'), button = document.getElementById('install'), prompt = null;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { location.href = open.href; return; }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; button.hidden = false; });
+  button.addEventListener('click', function () { if (!prompt) return; prompt.prompt(); prompt = null; button.hidden = true; });
+  window.addEventListener('appinstalled', function () { button.hidden = true; });
+})();
+</script>
+</body>
+</html>
