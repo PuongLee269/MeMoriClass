@@ -35,7 +35,7 @@ Form hiện có họ tên, điện thoại, email tùy chọn và lớp F2 cố 
 
 | Tab | Nội dung |
 | --- | --- |
-| `Workshop` | Hàng 1: `code \| title \| schedule \| price \| capacity \| open \| description` |
+| `Workshop` | Hàng 1: `code \| title \| schedule \| price \| capacity \| open \| description`, thêm H `location` (tùy chọn) |
 | `CaiDat` | Cột A: `bank_name`, `bank_account`, `bank_holder`; cột B: giá trị (định dạng văn bản) |
 | `DangKy` | A–M như cũ, thêm N `intent` (`consult`/`register`), O `amount`, P `paidClaimedAt` |
 
@@ -63,7 +63,7 @@ Form hiện có họ tên, điện thoại, email tùy chọn và lớp F2 cố 
 
 `node --test --test-isolation=none integrations/registration/test.mjs`
 
-17 kiểm thử local đạt, gồm các trường hợp Workshop và header/13 cột, ID tăng, múi giờ +07, chuỗi điện thoại giữ số 0, giữ nguyên dòng/cột app quản lý, chống trùng, bot/đầu vào sai, chống công thức, email lỗi vẫn giữ dòng, giới hạn cấu hình và gửi no-cors. Đây là mô phỏng dịch vụ Google; không thay thế kiểm tra trên Trang tính thật.
+Các kiểm thử local đạt, gồm các trường hợp Workshop và header/13 cột, ID tăng, múi giờ +07, chuỗi điện thoại giữ số 0, giữ nguyên dòng/cột app quản lý, chống trùng, bot/đầu vào sai, chống công thức, email lỗi vẫn giữ dòng, giới hạn cấu hình và gửi no-cors. Đây là mô phỏng dịch vụ Google; không thay thế kiểm tra trên Trang tính thật.
 
 Trình duyệt không đọc được phản hồi Apps Script trong chế độ no-cors. Thông báo “Đã gửi” chỉ xác nhận request đã được gửi mà không có lỗi mạng, không bảo đảm Apps Script đã ghi dòng hoặc email đã tới. Phải kiểm tra Trang tính và hộp thư sau khi triển khai thật. Không tự retry POST vì có thể đã lưu dù mất phản hồi.
 

@@ -34,6 +34,7 @@ p{margin:0 0 8px}
 .desc{white-space:pre-line}
 .list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .list a{display:block;padding:14px 16px;border:1px solid rgba(255,214,150,.45);border-radius:10px;background:rgba(20,8,0,.28);color:inherit;text-decoration:none}
+.list span{display:block}
 .list strong{display:block;font:500 19px/1.4 var(--sans);color:var(--ink-hi)}
 .list b{font-weight:500;color:var(--gold)}
 form{display:grid;gap:14px;margin-top:18px}
@@ -127,8 +128,9 @@ function render(list){
    var li=el('li'),a=el('a');a.href='?w='+encodeURIComponent(w.code);
    a.append(el('strong',w.title));
    if(w.schedule)a.append(el('span',w.schedule));
-   if(hasPrice(w))a.append(el('br'),el('b',money(w.price)));
-   if(w.remaining===0)a.append(el('br'),el('span','Đã hết chỗ'));
+   if(w.location)a.append(el('span',w.location));
+   if(hasPrice(w))a.append(el('b',money(w.price)));
+   if(w.remaining===0)a.append(el('span','Đã hết chỗ'));
    li.append(a);ul.append(li);
   });
   info.append(ul);return;
@@ -140,6 +142,7 @@ function render(list){
  }
  $('title').textContent=current.title;document.title=current.title+' | Me.Mori Class';
  if(current.schedule)info.append(el('p',current.schedule));
+ if(current.location)info.append(el('p',current.location));
  if(hasPrice(current))info.append(el('p',money(current.price),'price'));
  if(current.description)info.append(el('p',current.description,'desc'));
  var seats=el('p');seats.id='seats';info.append(seats);

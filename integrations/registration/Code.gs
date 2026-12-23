@@ -5,6 +5,7 @@ var REG_CLASSES = {F2: 'Lớp F2'};
 // Columns N-P of DangKy, used only by the workshop form. A-M stay unchanged.
 var REG_EXTRA = ['intent','amount','paidClaimedAt'];
 var REG_WORKSHOP_HEADERS = ['code','title','schedule','price','capacity','open','description'];
+var REG_LOCATION = 'location'; // cột H, tùy chọn
 var REG_BANK_KEYS = ['bank_name','bank_account','bank_holder'];
 var REG_INTENTS = {consult: 'Tư vấn', register: 'Đăng ký ngay'};
 
@@ -151,12 +152,12 @@ function regPaid_(data) {
 function regWorkshops_(spreadsheet) {
   var sheet=spreadsheet.getSheetByName('Workshop');
   if (!sheet||sheet.getLastRow()<2) return [];
-  var range=sheet.getRange(1,1,sheet.getLastRow(),7),values=range.getValues(),shown=range.getDisplayValues();
+  var range=sheet.getRange(1,1,sheet.getLastRow(),sheet.getMaxColumns()>7?8:7),values=range.getValues(),shown=range.getDisplayValues();
   if (REG_WORKSHOP_HEADERS.some(function(h,i){return String(values[0][i]).trim()!==h;})) throw new Error('Unexpected workshop headers');
-  var seen={};
+  var hasLocation=String(values[0][7]).trim()===REG_LOCATION,seen={};
   return values.slice(1).map(function(row,n){
     var text=shown[n+1].map(function(v){return String(v).trim();});
-    return {code:text[0],title:text[1]||text[0],schedule:text[2],price:regNumber_(row[3]),capacity:regNumber_(row[4]),open:text[5].toLowerCase()==='yes',description:text[6]};
+    return {code:text[0],title:text[1]||text[0],schedule:text[2],price:regNumber_(row[3]),capacity:regNumber_(row[4]),open:text[5].toLowerCase()==='yes',description:text[6],location:hasLocation?text[7]:''};
   }).filter(function(w){
     if (!/^[A-Za-z0-9_-]{1,20}$/.test(w.code)||seen['$'+w.code]) return false;
     seen['$'+w.code]=true;return true;
@@ -194,7 +195,7 @@ function regPublicWorkshops_() {
       regCheckHeader_(sheet);
       rows=sheet.getRange(2,1,sheet.getLastRow()-1,13).getValues();
     }
-    return {ok:true,workshops:open.map(function(w){return {code:w.code,title:w.title,schedule:w.schedule,price:w.price,description:w.description,remaining:regRemaining_(w,rows)};}),bank:regBank_(spreadsheet)};
+    return {ok:true,workshops:open.map(function(w){return {code:w.code,title:w.title,schedule:w.schedule,price:w.price,description:w.description,location:w.location,remaining:regRemaining_(w,rows)};}),bank:regBank_(spreadsheet)};
   } catch (_) { return {ok:false}; }
 }
 // Run by hand once from the Apps Script editor. Only fills what is missing.
@@ -205,6 +206,7 @@ function setupWorkshop() {
   try {
     var workshop=spreadsheet.getSheetByName('Workshop')||spreadsheet.insertSheet('Workshop');
     if (workshop.getLastRow()===0) workshop.getRange(1,1,1,7).setValues([REG_WORKSHOP_HEADERS]);
+    regLocationHeader_(workshop);
     var settings=spreadsheet.getSheetByName('CaiDat')||spreadsheet.insertSheet('CaiDat');
     if (settings.getLastRow()===0) {
       settings.getRange(1,2,settings.getMaxRows(),1).setNumberFormat('@');
@@ -212,6 +214,12 @@ function setupWorkshop() {
     }
     regExtraHeader_(regSheet_(spreadsheet));
   } finally { lock.releaseLock(); }
+}
+// Adds the H header only when the whole column is still empty.
+function regLocationHeader_(sheet) {
+  if (sheet.getMaxColumns()<8) sheet.insertColumnsAfter(sheet.getMaxColumns(),8-sheet.getMaxColumns());
+  var column=sheet.getRange(1,8,Math.max(1,sheet.getLastRow()),1).getValues();
+  if (column.every(function(row){return row[0]==='';})) sheet.getRange(1,8).setValues([[REG_LOCATION]]);
 }
 function regValidate_(data) {
   var out={},keys=['name','phone','email','workshop','preferredContact','message','website','intent'];

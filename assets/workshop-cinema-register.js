@@ -11,7 +11,7 @@
     .then(function (d) {
       var w = d && d.ok && d.workshops.filter(function (x) { return x.code === CODE; })[0];
       if (!w) return;
-      var facts = [w.schedule, typeof w.price === 'number' && w.price > 0 ? w.price.toLocaleString('vi-VN') + 'đ' : '', w.remaining === 0 ? 'Đã hết chỗ' : ''].filter(Boolean);
+      var facts = [w.schedule, w.location, typeof w.price === 'number' && w.price > 0 ? w.price.toLocaleString('vi-VN') + 'đ' : '', w.remaining === 0 ? 'Đã hết chỗ' : ''].filter(Boolean);
       box.querySelector('p').textContent = facts.join(' · ');
       box.hidden = false;
       var note = document.querySelector('[data-workshop-content="ticketBody"]');

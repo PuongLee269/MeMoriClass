@@ -28,6 +28,7 @@
     .label { font-size: .875rem; color: #704020; font-weight: 700; }
     h2 { font-size: clamp(1.35rem, 3.3vw, 1.85rem); line-height: 1.25; margin: 8px 0 10px; }
     .summary { margin: 0 0 18px; color: #4d4035; }
+    .facts { margin: 0 0 18px; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
     .action { margin-top: auto; font-weight: 700; color: #783a22; }
     @media (max-width: 640px) { ul { grid-template-columns: 1fr; gap: 16px; } }
   </style>
@@ -39,7 +40,7 @@
     <p class="intro">Thử một cách mới để xem phim, đọc khung hình và kể chuyện.</p>
     <ul aria-label="Các workshop của Me.Mori Class">
       <li>
-        <a class="card" href="/workshopdienanh/">
+        <a class="card" id="cinema-card" href="/workshopdienanh/">
           <img src="/assets/workshop/cinema/film-still.webp" alt="">
           <div class="copy">
             <span class="label">Kể chuyện bằng hình ảnh</span>
@@ -49,7 +50,7 @@
           </div>
         </a>
       </li>
-      <li>
+      <li id="closed-workshop">
         <a class="card" href="/workshop.html">
           <img src="/assets/workshop/ty1-d.webp" alt="">
           <div class="copy">
@@ -62,5 +63,37 @@
       </li>
     </ul>
   </main>
+  <script>
+  (function () {
+    'use strict';
+    /* Bổ sung lịch, địa điểm, giá của workshop đang mở. Lỗi mạng thì trang giữ nguyên. */
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+    function facts(w) {
+      return [w.schedule, w.location, typeof w.price === 'number' && w.price > 0 ? w.price.toLocaleString('vi-VN') + 'đ' : '', w.remaining === 0 ? 'Đã hết chỗ' : ''].filter(Boolean).join('\n');
+    }
+    fetch('/assets/content/registration.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) { return fetch(c.endpoint + '?view=workshops', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok !== true || !Array.isArray(d.workshops)) return;
+        var closed = document.getElementById('closed-workshop');
+        d.workshops.forEach(function (w) {
+          if (w.code === 'DIENANH') {
+            var card = document.getElementById('cinema-card'), text = facts(w);
+            if (text) card.querySelector('.copy').insertBefore(el('p', text, 'facts'), card.querySelector('.action'));
+            return;
+          }
+          var li = el('li'), a = el('a', '', 'card'), copy = el('div', '', 'copy');
+          a.href = '/dangky-workshop.html?w=' + encodeURIComponent(w.code);
+          copy.append(el('h2', w.title), el('p', facts(w), 'facts'), el('span', 'Đăng ký →', 'action'));
+          a.append(copy);
+          li.append(a);
+          closed.parentNode.insertBefore(li, closed);
+        });
+      })
+      .catch(function () { /* Giữ nguyên trang. */ });
+  })();
+  </script>
 </body>
 </html>
