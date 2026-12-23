@@ -56,6 +56,9 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
 .support a{color:inherit;white-space:nowrap}
 .qr{display:block;width:min(260px,100%);height:auto;margin:16px auto 0;padding:10px;border:1px solid var(--line);background:#fff;border-radius:12px}
 .dl{display:flex;align-items:center;justify-content:center;width:min(260px,100%);min-height:48px;margin:10px auto 0;border:1px solid #171513;border-radius:28px;color:#171513;font-weight:700;text-decoration:none}
+.bill{width:100%;margin-bottom:10px;cursor:pointer}
+.bill:focus-within{outline:3px solid #efc45b}
+[hidden]{display:none!important}
 .help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
 .help a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit}
 </style>
@@ -75,7 +78,7 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
   </form>
-  <div id="pay" hidden><img class="qr" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><a class="dl" href="assets/qr-chuyen-khoan.png" download="QR-chuyen-khoan-MeMori.png">Tải ảnh QR</a><dl id="bank"></dl><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button><button type="button" class="full second" id="advise">Cần tư vấn</button></div>
+  <div id="pay" hidden><img class="qr" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><a class="dl" href="assets/qr-chuyen-khoan.png" download="QR-chuyen-khoan-MeMori.png">Tải ảnh QR</a><dl id="bank"></dl><label class="dl bill">Gắn ảnh bill<input type="file" id="bill" accept="image/*" class="hp"></label><img id="bill-view" class="qr" alt="Ảnh bill đã gắn" hidden><p class="msg" id="e-bill" role="alert"></p><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button><button type="button" class="full second" id="advise">Cần tư vấn</button></div>
   <div class="help" id="help" hidden><a href="https://www.facebook.com/phuonglhdp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.05V12h3.05V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.52c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg>Liên hệ hỗ trợ</a><span>SĐT: <a href="tel:0967947833">0967947833</a></span></div>
   <p class="msg" id="msg" role="alert"></p>
  </div>
@@ -147,7 +150,7 @@ function loadData(){
 }
 /* Apps Script replies cannot be read in no-cors mode: success means the request left without a network error. */
 function post(body){
- return timedFetch(config.endpoint,{method:'POST',mode:'no-cors',redirect:'follow',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ return timedFetch(config.endpoint,{method:'POST',mode:'no-cors',redirect:'follow',keepalive:!body.bill,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
 }
 function fail(text){
  msg.textContent=text;
@@ -262,7 +265,7 @@ function showPayment(){
 /* Hiện trang tiếp theo ngay, gửi phía sau. Gửi lỗi thì quay lại form, giữ nguyên thông tin đã điền. */
 var sent=null;
 function undo(text){
- order=null;$('pay').hidden=true;$('help').hidden=true;
+ order=null;clearBill();$('pay').hidden=true;$('help').hidden=true;
  refresh((cached()||{workshops:SNAPSHOT}).workshops);
  fail(text);
 }
@@ -292,14 +295,41 @@ function follow(body,thanks){
  done(thanks.text,thanks.more);$('help').hidden=false;
  sent.then(function(){return post(body);}).catch(function(){if(order===data)fail('Chưa gửi được. Bạn liên hệ giúp:');});
 }
+/* Thu nhỏ ảnh bill trước khi gửi: JPEG, cạnh dài tối đa 1280px. */
+var bill='';
+function clearBill(){bill='';$('bill').value='';$('bill-view').hidden=true;$('bill-view').removeAttribute('src');$('e-bill').textContent='';}
+$('bill').addEventListener('change',function(){
+ var file=this.files&&this.files[0];clearBill();if(!file)return;
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){
+  var k=Math.min(1,1280/Math.max(img.width,img.height)),c=el('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  var data=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);
+  bill=data.split(',')[1];$('bill-view').src=data;$('bill-view').hidden=false;
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);$('e-bill').textContent='Không đọc được ảnh, bạn chọn ảnh khác nhé.';};
+ img.src=url;
+});
 $('paid').addEventListener('click',function(){
- follow({action:'paid',phone:order.phone,workshop:order.workshop,website:''},{text:'Cảm ơn bạn!',more:true});
+ if(!bill){$('e-bill').textContent='Bạn gắn ảnh bill chuyển khoản giúp nhé.';return;}
+ follow({action:'paid',phone:order.phone,workshop:order.workshop,website:'',bill:bill},{text:'Cảm ơn bạn!',more:true});
 });
 $('advise').addEventListener('click',function(){
  var body={};Object.keys(order).forEach(function(k){body[k]=order[k];});
  body.intent='consult';body.message='Cần tư vấn thêm';
  follow(body,{text:'Cảm ơn bạn đã quan tâm tới Workshop bên mình, bên mình sẽ liên hệ qua Zalo hoặc gọi điện theo thông tin bạn gửi để tư vấn bạn nhé.'});
 });
+/* Số chỗ còn lại tự cập nhật khi trang đang mở; không đụng tới những gì khách đang điền. */
+function updateSeats(){
+ if(!code||order||busy||document.hidden||!current)return;
+ loadData().then(function(list){
+  var fresh=list.filter(function(w){return w.code===code;})[0];
+  if(fresh&&!order){current=fresh;showSeats(fresh);}
+ },function(){});
+}
+setInterval(updateSeats,30000);
+document.addEventListener('visibilitychange',updateSeats);
 start();
 })();
 </script>

@@ -7,6 +7,8 @@ var REG_EXTRA = ['intent','amount','paidClaimedAt'];
 var REG_WORKSHOP_HEADERS = ['code','title','schedule','price','capacity','open','description'];
 var REG_LOCATION = 'location'; // cột H, tùy chọn
 var REG_BANK_KEYS = ['bank_name','bank_account','bank_holder'];
+// Lớn hơn 12000 chỉ dành cho yêu cầu 'paid' kèm ảnh bill.
+var REG_BODY_MAX = 1500000;
 var REG_INTENTS = {consult: 'Tư vấn', register: 'Đăng ký ngay'};
 
 function doGet(e) {
@@ -33,9 +35,10 @@ function doGet(e) {
 }
 function doPost(e) {
   try {
-    if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > 12000) return regReply_({ok:false,error:'invalid_request'});
+    if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > REG_BODY_MAX) return regReply_({ok:false,error:'invalid_request'});
     var data; try { data=JSON.parse(e.postData.contents); } catch (_) { return regReply_({ok:false,error:'invalid_json'}); }
     if (!data || typeof data!=='object' || Array.isArray(data)) return regReply_({ok:false,error:'invalid_request'});
+    if (data.action!=='paid' && e.postData.contents.length>12000) return regReply_({ok:false,error:'invalid_request'});
     if (typeof data.website==='string' && data.website.trim()) return regReply_({ok:true});
     if (data.action==='paid') return regPaid_(data);
     var value=regValidate_(data);
@@ -53,7 +56,7 @@ function doPost(e) {
       }
       var sheet=regSheet_(spreadsheet);
       if (value.intent) regExtraHeader_(sheet);
-      var count=sheet.getLastRow(),rows=count>1?sheet.getRange(2,1,count-1,13).getValues():[];
+      var count=sheet.getLastRow(),rows=count>1?regRows_(sheet,count):[];
       var now=new Date(),max=Number(props.getProperty('LAST_REGISTRATION_ID')||0)||0,duplicate=-1;
       for(var i=0;i<rows.length;i++) {
         var match=/^DK(\d+)$/.exec(String(rows[i][0]));if(match)max=Math.max(max,Number(match[1]));
@@ -114,6 +117,8 @@ function regPaid_(data) {
   if (typeof data.phone!=='string'||typeof data.workshop!=='string') return done;
   var phone=regPhone_(data.phone),code=data.workshop.trim();
   if (!/^[0-9]{9,11}$/.test(phone)||!/^[A-Za-z0-9_-]{1,20}$/.test(code)) return done;
+  // Phải có ảnh bill (JPEG base64): báo đã chuyển khoản sẽ giữ một chỗ.
+  if (typeof data.bill!=='string'||!/^\/9j\/[A-Za-z0-9+\/]+={0,2}$/.test(data.bill)) return done;
   var props=PropertiesService.getScriptProperties();
   var config={sheet:props.getProperty('SPREADSHEET_ID'),email:(props.getProperty('EMAIL_CHU_SITE')||'').trim()};
   if (!config.sheet) return done;
@@ -143,7 +148,7 @@ function regPaid_(data) {
   } finally { lock.releaseLock(); }
   if (notice&&regEmail_(config.email)) {
     try {
-      MailApp.sendEmail({to:config.email,subject:'Khách báo đã chuyển khoản: '+notice.name.replace(/[\r\n]/g,' ')+' - '+notice.code,
+      MailApp.sendEmail({to:config.email,attachments:[Utilities.newBlob(Utilities.base64Decode(data.bill),'image/jpeg','bill-'+notice.id+'.jpg')],subject:'Khách báo đã chuyển khoản: '+notice.name.replace(/[\r\n]/g,' ')+' - '+notice.code,
         body:['ID: '+notice.id,'Họ tên: '+notice.name,'Số điện thoại: '+notice.phone,'Email: '+notice.email,'Số tiền: '+regMoney_(notice.amount),'Nội dung chuyển khoản: '+regTransferNote_(notice.name,notice.phone,notice.code),'Hãy kiểm tra tài khoản ngân hàng trước khi gửi thư xác nhận.'].join('\n')});
     } catch (_) { console.error('Payment notification email failed'); }
   }
@@ -172,11 +177,16 @@ function regNumber_(value) {
 }
 function regRemaining_(workshop,rows) {
   if (workshop.capacity===null) return null;
-  var confirmed=rows.filter(function(row){
+  // Một chỗ được giữ khi đã xác nhận, hoặc khách đăng ký đã gửi bill và chưa bị hủy.
+  var taken=rows.filter(function(row){
     var name=String(row[2]).trim();
-    return name&&name.indexOf('[KIỂM TRA HỆ THỐNG]')!==0&&regCell_(row[5])===workshop.code&&row[8]==='confirmed';
+    return name&&name.indexOf('[KIỂM TRA HỆ THỐNG]')!==0&&regCell_(row[5])===workshop.code&&
+      (row[8]==='confirmed'||row[13]==='register'&&!!row[15]&&row[8]!=='cancelled');
   }).length;
-  return Math.max(0,workshop.capacity-confirmed);
+  return Math.max(0,workshop.capacity-taken);
+}
+function regRows_(sheet,count) {
+  return sheet.getRange(2,1,count-1,Math.min(16,sheet.getMaxColumns())).getValues();
 }
 function regBank_(spreadsheet) {
   var sheet=spreadsheet.getSheetByName('CaiDat');
@@ -193,7 +203,7 @@ function regPublicWorkshops_() {
     var sheet=spreadsheet.getSheetByName('DangKy'),rows=[];
     if (open.length&&sheet&&sheet.getLastRow()>1) {
       regCheckHeader_(sheet);
-      rows=sheet.getRange(2,1,sheet.getLastRow()-1,13).getValues();
+      rows=regRows_(sheet,sheet.getLastRow());
     }
     return {ok:true,workshops:open.map(function(w){return {code:w.code,title:w.title,schedule:w.schedule,price:w.price,description:w.description,location:w.location,remaining:regRemaining_(w,rows)};}),bank:regBank_(spreadsheet)};
   } catch (_) { return {ok:false}; }
