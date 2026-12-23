@@ -53,6 +53,8 @@ label.slot{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;fon
 footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:var(--soft)}
 .support a{color:inherit;white-space:nowrap}
 .qr{display:block;width:min(260px,100%);height:auto;margin:16px auto 0;padding:10px;border:1px solid var(--line);background:#fff;border-radius:12px}
+.help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.help a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit}
 </style>
 </head>
 <body>
@@ -71,6 +73,7 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
    <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
   </form>
   <div id="pay" hidden><img class="qr" loading="lazy" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><dl id="bank"></dl><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button></div>
+  <div class="help" id="help" hidden><a href="https://www.facebook.com/phuonglhdp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.05V12h3.05V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.52c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg>Liên hệ hỗ trợ</a><span>SĐT: <a href="tel:0967947833">0967947833</a></span></div>
   <p class="msg" id="msg" role="alert"></p>
  </div>
  <footer>CÔNG TY CỔ PHẦN TRUYỀN THÔNG KMMFILM<br>Số 41, ngách 14/31, ngõ 14, phố Pháo Đài Láng, Phường Láng, Hà Nội<br>MST 0108788996</footer>
@@ -81,7 +84,7 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
 var MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,code=new URLSearchParams(location.search).get('w');
 var $=function(id){return document.getElementById(id);},form=$('form'),info=$('info'),msg=$('msg');
 var config=null,current=null,bank=null,order=null,busy=false;
-var MESSAGE_MAX=1000,SUPPORT=['0967947833','0365338353'];
+var MESSAGE_MAX=1000;
 /* Lời giới thiệu dùng khi ô Mô tả trong app còn trống. */
 var INTRO={DIENANH:[
  '"Một khung hình điện ảnh không chỉ là hình ảnh. Nó còn gợi ra cả một câu chuyện trước và sau khoảnh khắc ấy."',
@@ -225,11 +228,10 @@ function check(intent){
 function lock(on){busy=on;$('consult').disabled=on;$('register').disabled=on||!!(current&&current.remaining===0);$('paid').disabled=on;}
 function done(text,thanks){
  form.hidden=true;$('pay').hidden=true;msg.textContent='';
+ $('help').hidden=!thanks;
  info.textContent='';var p=el('p',text);p.tabIndex=-1;info.append(p);
  if(thanks){
-  var help=el('p','Liên hệ hỗ trợ Zalo ','support');
-  SUPPORT.forEach(function(n,i){var a=el('a',n);a.href='https://zalo.me/'+n;a.target='_blank';a.rel='noopener';if(i)help.append(' ; ');help.append(a);});
-  info.append(el('p','Chúng mình sẽ chủ động liên hệ qua Zalo hoặc Mail để xác nhận đặt chỗ.'),help);
+  info.append(el('p','Chúng mình sẽ chủ động liên hệ qua Zalo hoặc Mail để xác nhận đặt chỗ.'));
  }
  p.focus();
 }
@@ -243,6 +245,7 @@ function copy(text,button){
 }
 function showPayment(){
  if(!hasPrice(current)){done('Cảm ơn bạn!',true);return;}
+ $('title').textContent='Các bạn chuyển khoản qua STK này nhé:';$('help').hidden=false;
  form.hidden=true;info.textContent='';msg.textContent='';
  var dl=$('bank');dl.textContent='';
  var account=bank&&bank.name&&bank.account&&bank.holder?[['Ngân hàng',bank.name],['Số tài khoản',bank.account,bank.account],['Chủ tài khoản',bank.holder]]:[];
