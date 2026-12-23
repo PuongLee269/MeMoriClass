@@ -29,11 +29,41 @@ Form hiện có họ tên, điện thoại, email tùy chọn và lớp F2 cố 
 5. Điền endpoint vào cấu hình website. Email dự phòng phải là địa chỉ được phép hiển thị công khai; không đưa email cá nhân vào repo nếu chưa được chủ site đồng ý. Chỉ đẩy website sau khi chủ site đồng ý.
 6. Khi đổi mã script: Quản lý tùy chọn triển khai → Sửa → Phiên bản mới → Triển khai; URL `/exec` cũ giữ nguyên.
 
+## Nhiều Workshop (`dangky-workshop.html`)
+
+`workshop.html` là trang giới thiệu đã xuất bản, nên form đăng ký nằm ở `dangky-workshop.html`: không tham số thì liệt kê workshop đang mở, `?w=<code>` mở đúng một workshop.
+
+| Tab | Nội dung |
+| --- | --- |
+| `Workshop` | Hàng 1: `code \| title \| schedule \| price \| capacity \| open \| description` |
+| `CaiDat` | Cột A: `bank_name`, `bank_account`, `bank_holder`; cột B: giá trị (định dạng văn bản) |
+| `DangKy` | A–M như cũ, thêm N `intent` (`consult`/`register`), O `amount`, P `paidClaimedAt` |
+
+### Cài lần đầu
+
+1. Dán `Code.gs` mới vào Apps Script, lưu, chọn hàm `setupWorkshop` và bấm Chạy một lần. Hàm chỉ tạo tab và tiêu đề còn thiếu, không ghi đè.
+2. Điền ba giá trị ngân hàng vào cột B của `CaiDat`. Thiếu một giá trị thì trang không hiện thông tin chuyển khoản.
+3. Quản lý triển khai → Sửa → Phiên bản mới → Triển khai. URL `/exec` giữ nguyên. Triển khai script trước, đăng trang sau.
+
+### Thêm workshop mới
+
+1. Thêm một dòng vào tab `Workshop`: `code` không trùng (1–20 ký tự `A-Z a-z 0-9 _ -`, ví dụ `ws01`), `price` là số VND (`990000` hoặc `990.000`), `capacity` để trống nếu không giới hạn, `open` = `yes`.
+2. Gửi khách đường dẫn `https://moriclass.com/dangky-workshop.html?w=ws01`. Không cần sửa website hay triển khai lại.
+3. Ngừng nhận: đổi `open` thành giá trị khác `yes`. Không đổi `code` của workshop đã có người đăng ký.
+
+### Cách xử lý
+
+- "Đăng ký ngay" bắt buộc email; số tiền lấy từ tab `Workshop`. Khách chuyển khoản với nội dung `<code> <sdt>`.
+- "Tôi đã chuyển khoản" chỉ ghi giờ vào cột P và email báo chủ lớp. Phải tự kiểm tra ngân hàng, rồi đổi `status` thành `confirmed` và gửi thư xác nhận.
+- Số chỗ còn lại = `capacity` trừ số dòng `confirmed`. Nếu hết chỗ đúng lúc gửi, yêu cầu vẫn được lưu và email ghi "hết chỗ".
+- Gửi lại cùng số và workshop trong 10 phút không thêm dòng; "Tư vấn" rồi "Đăng ký ngay" sẽ nâng chính dòng đó.
+- Trang gửi `no-cors` nên không đọc được phản hồi: cần gửi thử thật và kiểm tra Trang tính sau khi triển khai.
+
 ## Kiểm thử
 
 `node --test --test-isolation=none integrations/registration/test.mjs`
 
-9 kiểm thử local đạt: header/13 cột, ID tăng, múi giờ +07, chuỗi điện thoại giữ số 0, giữ nguyên dòng/cột app quản lý, chống trùng, bot/đầu vào sai, chống công thức, email lỗi vẫn giữ dòng, giới hạn cấu hình và gửi no-cors. Đây là mô phỏng dịch vụ Google; không thay thế kiểm tra trên Trang tính thật.
+17 kiểm thử local đạt, gồm các trường hợp Workshop và header/13 cột, ID tăng, múi giờ +07, chuỗi điện thoại giữ số 0, giữ nguyên dòng/cột app quản lý, chống trùng, bot/đầu vào sai, chống công thức, email lỗi vẫn giữ dòng, giới hạn cấu hình và gửi no-cors. Đây là mô phỏng dịch vụ Google; không thay thế kiểm tra trên Trang tính thật.
 
 Trình duyệt không đọc được phản hồi Apps Script trong chế độ no-cors. Thông báo “Đã gửi” chỉ xác nhận request đã được gửi mà không có lỗi mạng, không bảo đảm Apps Script đã ghi dòng hoặc email đã tới. Phải kiểm tra Trang tính và hộp thư sau khi triển khai thật. Không tự retry POST vì có thể đã lưu dù mất phản hồi.
 
