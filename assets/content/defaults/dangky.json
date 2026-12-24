@@ -2,7 +2,7 @@
   "pageTitle": "Đăng ký lớp F2",
   "loaderText": "Bọ đang trải tờ giấy đăng ký…",
   "srTitle": "Đăng ký lớp F2",
-  "srText": "Học phí ưu đãi 1.500.000đ, giá gốc 2.400.000đ. Số lượng có hạn.",
+  "srText": "Học phí 800.000đ. Số lượng có hạn.",
   "enrolledLabel": "Số chỗ đã xác nhận",
   "seatWord": "chỗ",
   "hint": "",
@@ -58,7 +58,88 @@
     "thanksText": "Đã gửi, ME.MORI sẽ liên hệ bạn sớm"
   },
   "fullLabel": "Đã hết chỗ",
+  "info": {
+    "intro": {
+      "title": "Giới thiệu",
+      "text": "Lớp F2: khám phá bản thân và thế giới qua nghệ thuật kể chuyện. Bốn buổi, mỗi buổi ba giờ, tối đa sáu người, học trực tiếp."
+    },
+    "audience": {
+      "title": "Dành cho ai",
+      "text": "Người trẻ và người trưởng thành, nhất là những ai đang muốn hiểu mình hơn, thử một trải nghiệm khác thường hoặc tìm thêm góc nhìn về con đường mình đang đi. Không cần biết quay dựng chuyên nghiệp trước."
+    },
+    "sessions": {
+      "title": "Nội dung 4 buổi",
+      "items": [
+        {
+          "label": "Buổi 1",
+          "value": "Từ người xa lạ thành người đồng hành",
+          "text": "Làm quen và kết nối qua kể chuyện nhập vai."
+        },
+        {
+          "label": "Buổi 2",
+          "value": "Vẽ ra câu chuyện, kể bằng những bức ảnh",
+          "text": "Biến một ý niệm trừu tượng thành hình ảnh, sinh vật hoặc đồ vật có cá tính."
+        },
+        {
+          "label": "Buổi 3",
+          "value": "Quay phim, dựng phim, kế hoạch video",
+          "text": "Quay phim, ngôn ngữ hình ảnh, dựng phim và đăng tải."
+        },
+        {
+          "label": "Buổi 4",
+          "value": "Xem tác phẩm, trao đổi, khép lớp",
+          "text": "Mỗi người chọn hình thức sáng tạo phù hợp nhất."
+        }
+      ]
+    },
+    "method": {
+      "title": "Cách học",
+      "items": [
+        {
+          "label": "Học qua chơi và trải nghiệm",
+          "value": "Mỗi buổi bắt đầu bằng trò chơi, thử thách hoặc một tình huống bất ngờ."
+        },
+        {
+          "label": "Sáng tạo, thử nghiệm và phản hồi",
+          "value": "Liên tục tạo sản phẩm, cho người khác trải nghiệm và nhận phản hồi."
+        },
+        {
+          "label": "Tự do lựa chọn, học phi tuyến",
+          "value": "Tự chọn nội dung, cách thực hiện và tốc độ học."
+        }
+      ]
+    },
+    "title": "Thông tin lớp",
+    "items": [
+      {
+        "label": "Thời lượng",
+        "value": "4 buổi, mỗi buổi 3 giờ"
+      },
+      {
+        "label": "Sĩ số",
+        "value": "Tối đa 6 học viên"
+      },
+      {
+        "label": "Hình thức",
+        "value": "Học trực tiếp"
+      },
+      {
+        "label": "Địa chỉ",
+        "value": "44 Triều Khúc, Thanh Xuân, Hà Nội"
+      },
+      {
+        "label": "Học phí",
+        "value": "800.000đ"
+      }
+    ]
+  },
   "seats": {
     "capacity": 6
+  },
+  "paper": {
+    "lines": [
+      "4 buổi · mỗi buổi 3 giờ · tối đa 6 học viên",
+      "44 Triều Khúc, Thanh Xuân, Hà Nội"
+    ]
   }
 }
