@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
 header{border-bottom:1px solid var(--line)}
 header div{width:min(560px,calc(100% - 28px));min-height:60px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-header a{min-height:44px;display:flex;align-items:center;color:inherit;font-weight:800;text-decoration:none}
+header a,header .brand{min-height:44px;display:flex;align-items:center;color:inherit;font-weight:800;text-decoration:none}
 #back{color:var(--accent);font-weight:700}
 main{width:min(588px,100%);margin:0 auto;padding:24px 14px calc(32px + env(safe-area-inset-bottom,0px))}
 .card{padding:clamp(18px,4vw,27px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
@@ -64,7 +64,7 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
 </style>
 </head>
 <body>
-<header><div><a href="/">Me.Mori Class</a><a id="back" href="workshops/">← Workshop</a></div></header>
+<header><div><span class="brand">Me.Mori Class</span><a id="back" href="workshops/">← Workshop</a></div></header>
 <main>
  <div class="card">
   <h1 id="title">Đăng ký Workshop</h1>

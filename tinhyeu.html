@@ -593,7 +593,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.35fr repeat(3, 1fr);
+      grid-template-columns: 1.35fr repeat(2, 1fr);
       gap: 30px;
     }
 
@@ -689,9 +689,8 @@
         <a href="#journey">Lộ trình</a>
         <a href="#audience">Dành cho ai</a>
       </div>
-      <a class="brand" href="index.html">Me.mori Class</a>
+      <span class="brand">Me.mori Class</span>
       <div class="nav-actions">
-        <a href="sitemap.html">Bản đồ trang</a>
         <a class="pill" href="#ticket">Thông tin vé</a>
       </div>
     </nav>
@@ -872,7 +871,6 @@
     <section class="cta">
       <div class="container cta-row">
         <h2>Sẵn sàng xem lại tình yêu bằng một ngôn ngữ khác?</h2>
-        <a class="pill" href="index.html">Về Me.Mori Class</a>
       </div>
     </section>
   </main>
@@ -886,17 +884,8 @@
       <div>
         <h3>Workshop</h3>
         <ul>
-          <li>Điện ảnh</li>
-          <li>Tâm lý học</li>
-          <li>Khoa học thần kinh</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Cộng đồng</h3>
-        <ul>
-          <li>Mori Class</li>
-          <li>Deep talk</li>
-          <li>Movie night</li>
+          <li><a href="/workshopdienanh/" style="color:inherit;text-decoration:underline">Khám phá khung hình điện ảnh</a></li>
+          <li><a href="/tinhyeu.html" style="color:inherit;text-decoration:underline">Tình yêu: Sức mạnh từ chiều không gian thứ 5</a></li>
         </ul>
       </div>
       <div>
@@ -979,8 +968,7 @@
         finalCtaText: ".cta .pill",
         footerDescription: "footer .footer-grid > div:first-child p",
         footerCol1Title: "footer .footer-grid > div:nth-child(2) h3",
-        footerCol2Title: "footer .footer-grid > div:nth-child(3) h3",
-        footerCol3Title: "footer .footer-grid > div:nth-child(4) h3"
+        footerCol3Title: "footer .footer-grid > div:nth-child(3) h3"
       };
 
       Object.entries(textTargets).forEach(([key, selector]) => {
@@ -1017,9 +1005,7 @@
           link.setAttribute("rel", "noopener");
         });
       }
-      setFooterItems(2, settings.footerCol1Items);
-      setFooterItems(3, settings.footerCol2Items);
-      setFooterItems(4, settings.footerCol3Items);
+      setFooterItems(3, settings.footerCol3Items);
 
       function setFooterItems(columnIndex, value) {
         if (!value) return;
