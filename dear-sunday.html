@@ -77,6 +77,23 @@ figure{margin:0}
 @media (max-width:720px){h1 span+span{padding-left:0}.row,.row.rev,.row.tall{grid-template-columns:1fr}.row.rev>.tile,.row.tall.rev>.tile{order:0}}
 .topback{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700}
 .topback+h1{padding-top:clamp(16px,4vw,44px)}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:14px 40px;align-items:end;margin-bottom:22px}
+.intro p{margin:0;color:var(--soft);font-size:16px}
+.idea{padding-top:clamp(60px,7vw,100px)}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shot{display:block;overflow:hidden;border-radius:clamp(14px,2vw,24px);background:#d8d2c7;aspect-ratio:4/3}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.04)}
+.tall .shot{aspect-ratio:3/4}
+.mosaic:not(.row3) .shot:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative}
+.mosaic:not(.row3) .shot:first-child img{position:absolute;inset:0}
+.row3{grid-template-columns:repeat(3,1fr)}.row3 .shot{aspect-ratio:3/4}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,9,8,.96);color:#fff}
+dialog img{position:absolute;inset:60px 12px;width:calc(100% - 24px);height:calc(100% - 120px);object-fit:contain}
+dialog button{position:absolute;z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 24px/1 var(--sans);cursor:pointer}
+.x{top:max(8px,env(safe-area-inset-top,0px));right:10px}
+.prev,.next{bottom:max(8px,env(safe-area-inset-bottom,0px))}.prev{left:calc(50% - 60px)}.next{left:calc(50% + 12px)}
+@media (max-width:720px){.intro{grid-template-columns:1fr}.mosaic{grid-template-columns:1fr 1fr}.mosaic:not(.row3) .shot:first-child{grid-row:auto;aspect-ratio:4/3}.mosaic.tall .shot:first-child{aspect-ratio:4/5}.row3{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -91,19 +108,102 @@ figure{margin:0}
 <h1>Dear Sunday</h1>
 <p class="sub lead">Dear Sunday - Là một dự án Private Stay ở Hà Nội.</p>
 <figure class="tile wide"><img src="assets/explore/dear-sunday/phong-khach.webp" alt="Phòng khách của Dear Sunday"></figure>
-<section class="row"><figure class="tile"><img src="assets/explore/dear-sunday/phong-ngu.webp" alt="Giường ngủ dưới những bức tranh" loading="lazy"></figure><div><h2>Câu chuyện của Sunday</h2><p>Dear Sunday là một không gian có linh hồn 4 tuổi, mãi mới được hình thành chỉ để là nơi lắng nghe những câu chuyện của những vị khách xa lạ...</p></div></section>
-<section class="row rev"><figure class="tile"><img src="assets/explore/dear-sunday/bep.webp" alt="Góc bếp gạch vàng" loading="lazy"></figure><div><h2>Buổi sáng ở bếp</h2><p>Gạch vàng, tủ gỗ sáng màu và vài chậu cây bên bồn rửa. Căn bếp nhỏ đủ cho một người pha cà phê, hay hai người cùng nấu một bữa tối.</p></div></section>
-<section class="row tall"><figure class="tile"><img src="assets/explore/dear-sunday/coc.webp" alt="Cốc treo trên giá" loading="lazy"></figure><figure class="tile"><img src="assets/explore/dear-sunday/den.webp" alt="Đèn hoa bên gối tựa" loading="lazy"></figure></section>
-<section class="row"><figure class="tile"><img src="assets/explore/dear-sunday/tu-lanh.webp" alt="Tủ lạnh dán đầy nam châm" loading="lazy"></figure><div><h2>Những thứ nhỏ</h2><p>Nam châm trên cánh tủ, chiếc cốc treo ngược, con hổ nằm trên thảm cỏ. Mỗi món đồ như một câu mở lời.</p></div></section>
-<section class="row rev"><figure class="tile"><img src="assets/explore/dear-sunday/tham-ho.webp" alt="Thảm hình hổ" loading="lazy"></figure><div><h2>Phòng khách</h2><p>Sofa phủ vải, bàn thấp, cây xanh cạnh cửa sổ lớn. Chỗ để ngồi bệt xuống và nói chuyện thật lâu.</p></div></section>
-<section class="row"><figure class="tile"><img src="assets/explore/dear-sunday/tranh.webp" alt="Những bức tranh phong cảnh trên tường" loading="lazy"></figure><div><h2>Bức tường có mây</h2><p>Trời xanh, đồi cỏ, hoàng hôn. Những bức tranh treo phía trên giường để trước khi ngủ vẫn còn một nơi để nhìn đến.</p></div></section>
-<section class="row rev"><figure class="tile"><img src="assets/explore/dear-sunday/guong.webp" alt="Gương tròn và đèn ngôi sao" loading="lazy"></figure><div><h2>Trong gương</h2><p>Chiếc gương tròn giữ lại một góc phòng, ngọn đèn vàng và ngôi sao giấy màu xanh đêm.</p></div></section>
-<section class="row"><figure class="tile"><img src="assets/explore/dear-sunday/buoi-toi.webp" alt="Phòng ngủ buổi tối với đèn vàng" loading="lazy"></figure><div><h2>Khi trời tối</h2><p>Đèn vàng bật lên, gối quả chuối nằm sẵn trên giường. Sunday chậm lại.</p></div></section>
-<section class="row rev"><figure class="tile"><img src="assets/explore/dear-sunday/huong.webp" alt="Làn khói hương trong bóng tối" loading="lazy"></figure><div><h2>Ở lại một chút</h2><p>Một nén hương, một khoảng lặng, và chỗ cho câu chuyện của bạn.</p></div></section>
+<section class="idea">
+<div class="intro"><h2>Câu chuyện của Sunday</h2><p>Dear Sunday là một không gian có linh hồn 4 tuổi, mãi mới được hình thành chỉ để là nơi lắng nghe những câu chuyện của những vị khách xa lạ...</p></div>
+<div class="mosaic tall">
+<a class="shot" href="assets/explore/dear-sunday/ds-047.webp"><img src="assets/explore/dear-sunday/ds-047-s.webp" width="507" height="900" alt="Không gian Dear Sunday" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-063.webp"><img src="assets/explore/dear-sunday/ds-063-s.webp" width="507" height="900" alt="Không gian Dear Sunday" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-071.webp"><img src="assets/explore/dear-sunday/ds-071-s.webp" width="507" height="900" alt="Không gian Dear Sunday" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-085.webp"><img src="assets/explore/dear-sunday/ds-085-s.webp" width="507" height="900" alt="Không gian Dear Sunday" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-025.webp"><img src="assets/explore/dear-sunday/ds-025-s.webp" width="507" height="900" alt="Không gian Dear Sunday" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Buổi sáng ở bếp</h2><p>Gạch vàng, tủ gỗ sáng màu và vài chậu cây bên bồn rửa. Căn bếp nhỏ đủ cho một người pha cà phê, hay hai người cùng nấu một bữa tối.</p></div>
+<div class="mosaic flat">
+<a class="shot" href="assets/explore/dear-sunday/ds-003.webp"><img src="assets/explore/dear-sunday/ds-003-s.webp" width="900" height="507" alt="Góc bếp" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-001.webp"><img src="assets/explore/dear-sunday/ds-001-s.webp" width="900" height="507" alt="Góc bếp" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-006.webp"><img src="assets/explore/dear-sunday/ds-006-s.webp" width="900" height="507" alt="Góc bếp" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-015.webp"><img src="assets/explore/dear-sunday/ds-015-s.webp" width="900" height="507" alt="Góc bếp" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-007.webp"><img src="assets/explore/dear-sunday/ds-007-s.webp" width="900" height="507" alt="Góc bếp" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Phòng khách</h2><p>Sofa phủ vải, bàn thấp, cây xanh cạnh cửa sổ lớn. Chỗ để ngồi bệt xuống và nói chuyện thật lâu.</p></div>
+<div class="mosaic flat">
+<a class="shot" href="assets/explore/dear-sunday/ds-034.webp"><img src="assets/explore/dear-sunday/ds-034-s.webp" width="900" height="507" alt="Phòng khách" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-033.webp"><img src="assets/explore/dear-sunday/ds-033-s.webp" width="900" height="507" alt="Phòng khách" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-040.webp"><img src="assets/explore/dear-sunday/ds-040-s.webp" width="900" height="507" alt="Phòng khách" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-030.webp"><img src="assets/explore/dear-sunday/ds-030-s.webp" width="900" height="507" alt="Phòng khách" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-031.webp"><img src="assets/explore/dear-sunday/ds-031-s.webp" width="900" height="507" alt="Phòng khách" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Bức tường có mây</h2><p>Trời xanh, đồi cỏ, hoàng hôn. Những bức tranh treo phía trên giường để trước khi ngủ vẫn còn một nơi để nhìn đến.</p></div>
+<div class="mosaic flat">
+<a class="shot" href="assets/explore/dear-sunday/ds-068.webp"><img src="assets/explore/dear-sunday/ds-068-s.webp" width="900" height="507" alt="Phòng ngủ với tranh trên tường" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-062.webp"><img src="assets/explore/dear-sunday/ds-062-s.webp" width="900" height="507" alt="Phòng ngủ với tranh trên tường" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-070.webp"><img src="assets/explore/dear-sunday/ds-070-s.webp" width="900" height="507" alt="Phòng ngủ với tranh trên tường" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-069.webp"><img src="assets/explore/dear-sunday/ds-069-s.webp" width="900" height="507" alt="Phòng ngủ với tranh trên tường" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-056.webp"><img src="assets/explore/dear-sunday/ds-056-s.webp" width="900" height="507" alt="Phòng ngủ với tranh trên tường" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Những thứ nhỏ</h2><p>Nam châm trên cánh tủ, chiếc cốc treo ngược, con hổ nằm trên thảm cỏ. Mỗi món đồ như một câu mở lời.</p></div>
+<div class="mosaic tall">
+<a class="shot" href="assets/explore/dear-sunday/ds-037.webp"><img src="assets/explore/dear-sunday/ds-037-s.webp" width="507" height="900" alt="Đồ vật nhỏ trong nhà" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-032.webp"><img src="assets/explore/dear-sunday/ds-032-s.webp" width="507" height="900" alt="Đồ vật nhỏ trong nhà" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-026.webp"><img src="assets/explore/dear-sunday/ds-026-s.webp" width="507" height="900" alt="Đồ vật nhỏ trong nhà" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-042.webp"><img src="assets/explore/dear-sunday/ds-042-s.webp" width="507" height="900" alt="Đồ vật nhỏ trong nhà" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-072.webp"><img src="assets/explore/dear-sunday/ds-072-s.webp" width="507" height="900" alt="Đồ vật nhỏ trong nhà" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Trong gương</h2><p>Chiếc gương tròn giữ lại một góc phòng, ngọn đèn vàng và ngôi sao giấy màu xanh đêm.</p></div>
+<div class="mosaic tall">
+<a class="shot" href="assets/explore/dear-sunday/ds-053.webp"><img src="assets/explore/dear-sunday/ds-053-s.webp" width="507" height="900" alt="Gương tròn và ngôi sao giấy" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-057.webp"><img src="assets/explore/dear-sunday/ds-057-s.webp" width="507" height="900" alt="Gương tròn và ngôi sao giấy" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-055.webp"><img src="assets/explore/dear-sunday/ds-055-s.webp" width="507" height="900" alt="Gương tròn và ngôi sao giấy" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-076.webp"><img src="assets/explore/dear-sunday/ds-076-s.webp" width="507" height="900" alt="Gương tròn và ngôi sao giấy" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-075.webp"><img src="assets/explore/dear-sunday/ds-075-s.webp" width="507" height="900" alt="Gương tròn và ngôi sao giấy" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Khi trời tối</h2><p>Đèn vàng bật lên, gối quả chuối nằm sẵn trên giường. Một nén hương, một khoảng lặng, và chỗ cho câu chuyện của bạn.</p></div>
+<div class="mosaic tall">
+<a class="shot" href="assets/explore/dear-sunday/ds-074.webp"><img src="assets/explore/dear-sunday/ds-074-s.webp" width="507" height="900" alt="Dear Sunday buổi tối" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-077.webp"><img src="assets/explore/dear-sunday/ds-077-s.webp" width="507" height="900" alt="Dear Sunday buổi tối" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-041.webp"><img src="assets/explore/dear-sunday/ds-041-s.webp" width="507" height="900" alt="Dear Sunday buổi tối" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-079.webp"><img src="assets/explore/dear-sunday/ds-079-s.webp" width="507" height="900" alt="Dear Sunday buổi tối" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-043.webp"><img src="assets/explore/dear-sunday/ds-043-s.webp" width="900" height="507" alt="Dear Sunday buổi tối" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="idea">
+<div class="intro"><h2>Phòng tắm</h2></div>
+<div class="mosaic row3">
+<a class="shot" href="assets/explore/dear-sunday/ds-021.webp"><img src="assets/explore/dear-sunday/ds-021-s.webp" width="507" height="900" alt="Phòng tắm" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-022.webp"><img src="assets/explore/dear-sunday/ds-022-s.webp" width="507" height="900" alt="Phòng tắm" loading="lazy" decoding="async"></a>
+<a class="shot" href="assets/explore/dear-sunday/ds-023.webp"><img src="assets/explore/dear-sunday/ds-023-s.webp" width="507" height="900" alt="Phòng tắm" loading="lazy" decoding="async"></a>
+</div>
+</section>
 <a class="back" href="khampha.html#dich-vu">← Khám phá</a>
 </main>
 <footer>Me.Mori Class</footer>
 </div>
+<dialog aria-label="Xem ảnh"><img alt=""><button class="x" type="button" aria-label="Đóng">×</button><button class="prev" type="button" aria-label="Ảnh trước">‹</button><button class="next" type="button" aria-label="Ảnh sau">›</button></dialog>
+<script>
+(function(){
+ var shots=[].slice.call(document.querySelectorAll('.shot')),d=document.querySelector('dialog'),big=d.querySelector('img'),i=0,x=null;
+ function show(n){i=(n+shots.length)%shots.length;big.src=shots[i].href;big.alt=shots[i].querySelector('img').alt;}
+ shots.forEach(function(a,n){a.addEventListener('click',function(e){if(!d.showModal)return;e.preventDefault();show(n);d.showModal();});});
+ d.querySelector('.x').onclick=function(){d.close();};
+ d.querySelector('.prev').onclick=function(){show(i-1);};
+ d.querySelector('.next').onclick=function(){show(i+1);};
+ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+ d.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+ d.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;x=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));},{passive:true});
+})();
+</script>
 <script>
 /* Đến từ trang Khám phá thì quay về đúng chỗ đang xem. */
 document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEventListener('click',function(e){
