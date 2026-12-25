@@ -81,6 +81,8 @@ video{display:block;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border
 .shot.cmt{padding:18px;background:#fff;border-radius:18px}
 .tt{margin-right:28px}
 .row p.quote{font:400 clamp(1.15rem,2vw,1.4rem)/1.5 var(--serif);color:var(--ink)}
+.topback{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700}
+.topback+h1{padding-top:clamp(16px,4vw,44px)}
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@ video{display:block;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border
  <a class="cta" href="dangky.html">Đăng ký</a>
 </header>
 <main>
+<a class="topback" href="khampha.html#noi-dung">← Khám phá</a>
 <h1>@tra.an.g</h1>
 <a class="back tt" href="https://www.tiktok.com/@tra.an.g" target="_blank" rel="noopener">@tra.an.g trên TikTok &gt;</a>
 <section class="row"><video controls playsinline preload="metadata" poster="assets/explore/tra-an-g/2.webp" src="assets/explore/tra-an-g/video.mp4" aria-label="Video của @tra.an.g"></video><div><p>Trước khi là học viên của Me.Mori Class, Trang đã là một KOC có tiếng trên TikTok. Tuy nhiên lúc đó Trang có tâm sự với tôi kiểu:</p><p class="quote">“Em cũng muốn làm vlog mà nhiều lúc bí ý tưởng không biết kể gì.”</p><p>Thế mà bây giờ 2 ngày quay được 15 cái video, cái nào cũng hót hòn họt, lại còn chạm được vào cảm xúc khán giả.</p><p>Cảm xúc, tình yêu, sự chân thành là thứ khá khó thấy ở trên nền tảng TikTok.</p></div></section>
@@ -105,5 +108,11 @@ video{display:block;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border
 </main>
 <footer>Me.Mori Class</footer>
 </div>
+<script>
+/* Đến từ trang Khám phá thì quay về đúng chỗ đang xem. */
+document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEventListener('click',function(e){
+ if(history.length>1&&document.referrer.indexOf(location.origin+'/khampha')===0){e.preventDefault();history.back();}
+});});
+</script>
 </body>
 </html>

@@ -75,6 +75,8 @@ figure{margin:0}
 .row.tall.rev>.tile{order:2}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:56px;font-weight:700}
 @media (max-width:720px){h1 span+span{padding-left:0}.row,.row.rev,.row.tall{grid-template-columns:1fr}.row.rev>.tile,.row.tall.rev>.tile{order:0}}
+.topback{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700}
+.topback+h1{padding-top:clamp(16px,4vw,44px)}
 </style>
 </head>
 <body>
@@ -85,6 +87,7 @@ figure{margin:0}
  <a class="cta" href="dangky.html">Đăng ký</a>
 </header>
 <main>
+<a class="topback" href="khampha.html#san-pham">← Khám phá</a>
 <h1>Dear Sunday</h1>
 <p class="sub lead">Dear Sunday - Là một dự án Private Stay ở Hà Nội.</p>
 <figure class="tile wide"><img src="assets/explore/dear-sunday/phong-khach.webp" alt="Phòng khách của Dear Sunday"></figure>
@@ -101,5 +104,11 @@ figure{margin:0}
 </main>
 <footer>Me.Mori Class</footer>
 </div>
+<script>
+/* Đến từ trang Khám phá thì quay về đúng chỗ đang xem. */
+document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEventListener('click',function(e){
+ if(history.length>1&&document.referrer.indexOf(location.origin+'/khampha')===0){e.preventDefault();history.back();}
+});});
+</script>
 </body>
 </html>
