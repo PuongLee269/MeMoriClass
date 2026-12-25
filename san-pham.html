@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Làm sản phẩm – Nguyễn Đài Loan | Me.Mori Class</title>
+<meta name="description" content="Đèn và đồ trang trí của Nguyễn Đài Loan, bắt đầu từ câu chuyện muốn kể.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9e5de;--ink:#1a1815;--soft:#544e45;--line:rgba(26,24,21,.18);--serif:"Newsreader",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--sans)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font:500 24px/1 var(--serif)}
+nav{display:flex;gap:26px;font-size:13px;font-weight:500;text-transform:uppercase}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;font-size:13px;font-weight:700}
+h1,h2{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h1{padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,76px);font-size:clamp(3.6rem,13.5vw,10.5rem);line-height:.98;text-align:center}
+h1 span{display:block}
+h1 span+span{padding-left:14%}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08}
+.tile{position:relative;overflow:hidden;border-radius:clamp(26px,5vw,58px);background:#d8d2c7}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+a.tile:hover img{transform:scale(1.04)}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero .tile{aspect-ratio:5/6}
+.hero .t3{grid-column:2}
+.hero ul{grid-column:3;grid-row:1;align-self:center;margin:0;padding:0 0 0 28px;list-style:none;font-size:clamp(1rem,2vw,1.35rem)}
+.hero li a{display:flex;align-items:center;min-height:52px;color:var(--soft)}
+.hero li a:hover,.hero li a:focus-visible{color:var(--ink)}
+.hero li a::before{content:"→";width:30px;opacity:0}
+.hero li a:hover::before,.hero li a:focus-visible::before{opacity:1}
+section{padding-top:clamp(84px,11vw,150px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:34px}
+.split>.tile{aspect-ratio:4/3}
+.lead{font:400 clamp(1.25rem,2.4vw,1.7rem)/1.35 var(--serif)}
+.story{margin:0 0 6px;color:var(--soft)}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.side{border-left:1px solid var(--line);margin-left:clamp(10px,3vw,38px);padding-left:clamp(18px,3vw,34px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair .tile{aspect-ratio:4/3}
+.flip>.tile{order:2}
+.flip .side{border-left:0;border-right:1px solid var(--line);margin:0 clamp(10px,3vw,38px) 0 0;padding:0 clamp(18px,3vw,34px) 0 0}
+footer{margin-top:clamp(84px,11vw,150px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
+@media (max-width:720px){
+ nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ h1{text-align:left}h1 span+span{padding-left:10%}
+ .hero{grid-template-columns:1fr 1fr}
+ .hero .t3{grid-column:auto}
+ .hero ul{grid-column:1/-1;grid-row:auto;order:-1;padding:0 0 12px}
+ .split,.flip{grid-template-columns:1fr}
+ .flip>.tile{order:0}
+ .side,.flip .side{border:0;margin:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+h1{text-align:left;padding-bottom:18px}
+.sub{max-width:34em;margin:0 0 40px}
+figure{margin:0}
+.wide{aspect-ratio:16/9}
+.row{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,110px)}
+.row>.tile{aspect-ratio:4/3}
+.row h2{margin-bottom:16px;font-size:clamp(2rem,4vw,3rem)}
+.row p{margin:0 0 12px;color:var(--soft);font-size:16px}
+.row.rev{grid-template-columns:1fr 1.3fr}
+.row.rev>.tile{order:2}
+.row.tall{grid-template-columns:1fr 1fr}
+.row.tall>.tile{aspect-ratio:3/4}
+.row.tall.rev>.tile{order:2}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:56px;font-weight:700}
+@media (max-width:720px){h1 span+span{padding-left:0}.row,.row.rev,.row.tall{grid-template-columns:1fr}.row.rev>.tile,.row.tall.rev>.tile{order:0}}
+video{display:block;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:28px;background:#000}
+.shot{display:block;width:100%;height:auto;border-radius:28px}
+.proof{width:min(420px,100%);margin:0 auto}
+.shot.cmt{padding:18px;background:#fff;border-radius:18px}
+.tt{margin-right:28px}
+.row p.quote{font:400 clamp(1.15rem,2vw,1.4rem)/1.5 var(--serif);color:var(--ink)}
+.topback{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700}
+.topback+h1{padding-top:clamp(16px,4vw,44px)}
+h1.page{padding:clamp(12px,3vw,32px) 0 10px;font-size:clamp(2.8rem,9vw,7rem);text-align:left}
+.author{margin:0;font:400 clamp(1.15rem,2.2vw,1.5rem)/1.4 var(--serif);color:var(--soft)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;font-weight:700;font-size:14px}
+.cats a:hover{border-color:var(--ink)}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:14px 40px;align-items:end;margin-bottom:26px}
+.intro p{margin:0;color:var(--soft)}
+main section{padding-top:clamp(64px,8vw,110px);scroll-margin-top:0}
+.grid{display:grid;gap:8px}
+.shot{display:block;overflow:hidden;border-radius:clamp(14px,2vw,24px);background:#d8d2c7}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.04)}
+.g-land{grid-template-columns:repeat(5,1fr)}.g-land .shot{aspect-ratio:3/4}
+.g-doc{grid-template-columns:repeat(6,1fr)}.g-doc .shot{grid-column:span 2;aspect-ratio:16/9}.g-doc .shot:nth-child(-n+2){grid-column:span 3}
+.g-film{grid-template-columns:1fr 1fr;margin-top:8px}.g-film .shot{aspect-ratio:16/9}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;border-radius:clamp(18px,3vw,36px);background:#000;cursor:pointer}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video span{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.6)}
+.video span::after{content:"";position:absolute;left:29px;top:23px;border:13px solid transparent;border-left:20px solid #fff;border-right:0}
+.vname{margin:12px 0 0;font:400 1.25rem/1.4 var(--serif)}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,9,8,.96);color:#fff}
+dialog img{position:absolute;inset:60px 12px;width:calc(100% - 24px);height:calc(100% - 120px);object-fit:contain}
+dialog button{position:absolute;z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 24px/1 var(--sans);cursor:pointer}
+.x{top:max(8px,env(safe-area-inset-top,0px));right:10px}
+.prev,.next{bottom:max(8px,env(safe-area-inset-bottom,0px))}.prev{left:calc(50% - 60px)}.next{left:calc(50% + 12px)}
+@media (max-width:720px){
+ h1.page{font-size:clamp(2.6rem,12vw,4rem)}
+ .intro{grid-template-columns:1fr}
+ .g-land{grid-template-columns:1fr 1fr}.g-land .shot:first-child{grid-column:1/-1;aspect-ratio:4/5}
+ .g-doc{grid-template-columns:1fr 1fr}.g-doc .shot,.g-doc .shot:nth-child(-n+2){grid-column:auto;aspect-ratio:4/3}
+}
+figure{margin:0;min-width:0}
+figcaption{padding-top:8px;font:400 1.1rem/1.35 var(--serif);color:var(--soft)}
+.g-step{grid-template-columns:repeat(4,1fr);align-items:start}.g-step .shot{aspect-ratio:3/4}
+.g-step.one{grid-template-columns:minmax(0,420px);justify-content:center}
+.story-by{max-width:680px;margin:20px 0 0;color:var(--soft)}
+@media (max-width:720px){.g-step{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="brand">Me.Mori</span>
+ <nav aria-label="Trang"><a href="workshops/">Workshop</a><a href="community.html">Cộng đồng</a><a href="method.html">Phương pháp</a></nav>
+ <a class="cta" href="dangky.html">Đăng ký</a>
+</header>
+<main>
+<a class="topback" href="khampha.html#san-pham">← Khám phá</a>
+<h1 class="page">Làm sản phẩm</h1>
+<p class="author">Tác giả: Nguyễn Đài Loan</p>
+<p class="story-by">Câu chuyện của Loan: Mình đang là quản lý của Grand Plaza, mình mới tìm ra sở thích mới khi tham gia lớp học.</p>
+<div class="cats"><a href="#lau-dai">Lâu đài cát</a><a href="#yeu-tinh">Yêu tinh</a><a href="#mat-trang">Mặt trăng</a><a href="#trang-tri">Trang trí</a></div>
+<section id="lau-dai">
+<div class="intro"><h2>Đèn lâu đài cát</h2><p>Chiếc đèn bắt đầu từ một cái ống. Hình lâu đài đến từ những lâu đài đã từng nhìn thấy rồi vô thức đọng lại trong đầu: có thể là cảnh quan hành tinh Na-méc trong truyện tranh 7 viên ngọc rồng, hay lâu đài của cô công chúa tóc dài.</p></div>
+<div class="grid g-step ">
+<figure><a class="shot" href="assets/explore/san-pham/lau-dai-1.webp"><img src="assets/explore/san-pham/lau-dai-1-s.webp" width="405" height="900" alt="Ống nhựa đã khoét cửa sổ" loading="lazy" decoding="async"></a><figcaption>Cái ống</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/lau-dai-2.webp"><img src="assets/explore/san-pham/lau-dai-2-s.webp" width="405" height="900" alt="Thân đèn đắp đất" loading="lazy" decoding="async"></a><figcaption>Đắp đất</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/lau-dai-3.webp"><img src="assets/explore/san-pham/lau-dai-3-s.webp" width="405" height="900" alt="Thân đèn khi đất khô" loading="lazy" decoding="async"></a><figcaption>Đất khô</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/lau-dai-4.webp"><img src="assets/explore/san-pham/lau-dai-4-s.webp" width="405" height="900" alt="Thân đèn phủ trắng" loading="lazy" decoding="async"></a><figcaption>Phủ trắng</figcaption></figure>
+</div>
+</section>
+<section id="yeu-tinh">
+<div class="intro"><h2>Đèn yêu tinh</h2><p>Có một con yêu tinh tai thỏ vào rừng kiếm củi. Nó phải mặc áo len cho đỡ lạnh. Hoạ tiết trên áo vừa giống những con ong, vừa giống chiếc áo của bà nội.</p></div>
+<div class="grid g-step ">
+<figure><a class="shot" href="assets/explore/san-pham/yeu-tinh-1.webp"><img src="assets/explore/san-pham/yeu-tinh-1-s.webp" width="405" height="900" alt="Yêu tinh nặn thô" loading="lazy" decoding="async"></a><figcaption>Nặn hình</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/yeu-tinh-2.webp"><img src="assets/explore/san-pham/yeu-tinh-2-s.webp" width="405" height="900" alt="Yêu tinh đứng cạnh đèn lâu đài" loading="lazy" decoding="async"></a><figcaption>Bên lâu đài</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/yeu-tinh-3.webp"><img src="assets/explore/san-pham/yeu-tinh-3-s.webp" width="405" height="900" alt="Yêu tinh đã lên màu" loading="lazy" decoding="async"></a><figcaption>Lên màu</figcaption></figure>
+<figure><a class="shot" href="assets/explore/san-pham/yeu-tinh-4.webp"><img src="assets/explore/san-pham/yeu-tinh-4-s.webp" width="600" height="900" alt="Cận cảnh yêu tinh" loading="lazy" decoding="async"></a><figcaption>Yêu tinh tai thỏ</figcaption></figure>
+</div>
+</section>
+<section id="mat-trang">
+<div class="intro"><h2>Đèn mặt trăng</h2><p>Sản phẩm đầu tiên về đèn. Vì hâm mộ một mẫu có sẵn trên Pinterest nên làm theo, để có một chiếc cho riêng mình.</p></div>
+<div class="grid g-step one">
+<figure><a class="shot" href="assets/explore/san-pham/mat-trang-1.webp"><img src="assets/explore/san-pham/mat-trang-1-s.webp" width="405" height="900" alt="Đèn mặt trăng với bóng tròn" loading="lazy" decoding="async"></a></figure>
+</div>
+</section>
+<section id="trang-tri">
+<div class="intro"><h2>Đèn và đồ trang trí khác</h2></div>
+<div class="grid g-step ">
+<figure><a class="shot" href="assets/explore/san-pham/khac-1.webp"><img src="assets/explore/san-pham/khac-1-s.webp" width="405" height="900" alt="Đèn bếp củi đang sáng" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/khac-2.webp"><img src="assets/explore/san-pham/khac-2-s.webp" width="405" height="900" style="object-position:50% 0" alt="Đèn bọc vải hoa" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/khac-3.webp"><img src="assets/explore/san-pham/khac-3-s.webp" width="530" height="900" alt="Đèn vàng có chim gốm" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/tranh-1.webp"><img src="assets/explore/san-pham/tranh-1-s.webp" width="675" height="900" alt="Tranh đồi cỏ và mây" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/tranh-2.webp"><img src="assets/explore/san-pham/tranh-2-s.webp" width="675" height="900" alt="Tranh hoàng hôn trên biển" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/tranh-3.webp"><img src="assets/explore/san-pham/tranh-3-s.webp" width="675" height="900" alt="Tranh hải đăng dưới cực quang" loading="lazy" decoding="async"></a></figure>
+<figure><a class="shot" href="assets/explore/san-pham/tranh-4.webp"><img src="assets/explore/san-pham/tranh-4-s.webp" width="675" height="900" alt="Tranh núi" loading="lazy" decoding="async"></a></figure>
+</div>
+</section>
+</main>
+<footer>Me.Mori Class</footer>
+</div>
+<dialog aria-label="Xem ảnh"><img alt=""><button class="x" type="button" aria-label="Đóng">×</button><button class="prev" type="button" aria-label="Ảnh trước">‹</button><button class="next" type="button" aria-label="Ảnh sau">›</button></dialog>
+<script>
+(function(){
+ var shots=[].slice.call(document.querySelectorAll('.shot')),d=document.querySelector('dialog'),big=d.querySelector('img'),i=0,x=null;
+ function show(n){i=(n+shots.length)%shots.length;big.src=shots[i].href;big.alt=shots[i].querySelector('img').alt;}
+ shots.forEach(function(a,n){a.addEventListener('click',function(e){if(!d.showModal)return;e.preventDefault();show(n);d.showModal();});});
+ d.querySelector('.x').onclick=function(){d.close();};
+ d.querySelector('.prev').onclick=function(){show(i-1);};
+ d.querySelector('.next').onclick=function(){show(i+1);};
+ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+ d.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+ d.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;x=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));},{passive:true});
+})();
+/* Đến từ trang Khám phá thì quay về đúng chỗ đang xem. */
+document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEventListener('click',function(e){
+ if(history.length>1&&document.referrer.indexOf(location.origin+'/khampha')===0){e.preventDefault();history.back();}
+});});
+</script>
+<script src="assets/map-btn.js" defer data-corner="br"></script>
+</body>
+</html>
