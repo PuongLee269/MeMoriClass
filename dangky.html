@@ -162,6 +162,9 @@ body.mopen .map-btn{visibility:hidden}
 .mdl:not(.sent) .mx{position:absolute;float:none;right:8px;top:8px;margin:0}
 .mdl:not(.sent) .thx{display:none}
 }
+.mdl:not(.sent) .mcard.frame{display:block;width:min(588px,100%);height:100%;padding:0;overflow:hidden;background:#3a220f;border:1px solid rgba(255,214,150,.35);border-radius:6px 14px 8px 12px}
+.mcard.frame iframe{display:block;width:100%;height:100%;border:0}
+.mdl:not(.sent) .mcard.frame .mx{position:absolute;float:none;right:8px;top:8px;margin:0;background:rgba(34,18,8,.85);color:#ffe9c2}
 @media (max-width:480px){.mx{margin:-22px -12px 0 0}.mcard{padding:30px 18px 24px}.mcard h2{font-size:calc(var(--fts) - 6px)}.info{padding:12px;font-size:14.5px}.info dl{gap:5px 10px}.mf input{font-size:17px}}
 #back{position:fixed;z-index:30;left:max(16px,env(safe-area-inset-left,0px));top:max(12px,env(safe-area-inset-top,0px));min-height:44px;display:flex;align-items:center;padding:0 6px;color:var(--ink);font:500 16px/1 var(--sans);text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
 #back:hover,#back:focus-visible{color:#fff;text-shadow:0 1px 3px #000,0 0 14px rgba(255,205,120,.85)}
@@ -446,30 +449,19 @@ function stampBack(){
  else{parked=true;place(true)}
 }
 /* ===== form đăng ký riêng (mở sau khi đóng dấu) ===== */
-const FM=CONFIG.form,INFO=CONFIG.info;
-const mdl=document.createElement('div');mdl.className='mdl';mdl.setAttribute('role','dialog');mdl.setAttribute('aria-modal','true');mdl.setAttribute('aria-labelledby','mTitle');mdl.setAttribute('aria-hidden','true');
-mdl.innerHTML='<div class="mcard"><button type="button" class="mx" aria-label="'+E(FM.close)+'">×</button><h2 id="mTitle">'+E(FM.title)+'</h2><p class="lead">'+E(FM.lead)+'</p>'+
- '<section class="info" tabindex="0" aria-label="'+E(INFO.title)+'">'+
- [INFO.intro,INFO.audience].map(s=>'<h3>'+E(s.title)+'</h3><p>'+E(s.text)+'</p>').join('')+
- '<h3>'+E(INFO.sessions.title)+'</h3><ol>'+INFO.sessions.items.map(i=>'<li><b>'+E(i.label)+' · '+E(i.value)+'</b><span>'+E(i.text)+'</span></li>').join('')+'</ol>'+
- '<h3>'+E(INFO.method.title)+'</h3><ul>'+INFO.method.items.map(i=>'<li><b>'+E(i.label)+'</b><span>'+E(i.value)+'</span></li>').join('')+'</ul>'+
- '<h3>'+E(INFO.title)+'</h3><dl>'+INFO.items.map(i=>'<dt>'+E(i.label)+'</dt><dd>'+E(i.value)+'</dd>').join('')+'</dl></section><form class="mf" novalidate>'+
- FM.fields.map(f=>'<div><label for="m-'+f.id+'">'+E(f.label)+(f.req?' *':'')+'</label><input id="m-'+f.id+'" name="'+f.id+'" type="'+f.type+'" placeholder="'+E(f.ph)+'" autocomplete="'+f.ac+'"'+(f.value?' value="'+E(f.value)+'"':'')+(f.req?' required aria-required="true"':'')+' aria-describedby="e-'+f.id+'"><span class="err" id="e-'+f.id+'" aria-live="polite"></span></div>').join('')+
- '<div class="sr" aria-hidden="true"><label for="m-website">Website</label><input id="m-website" name="website" type="text" autocomplete="off" tabindex="-1"></div>'+
- '<p class="gerr" id="gerr" aria-live="polite"></p><button type="submit" class="go">'+E(FM.submit)+'</button></form>'+
- '<div class="thx" role="status"><h2>'+E(FM.thanksTitle)+'</h2><p>'+E(FM.thanksText)+'</p><button type="button" class="tclose">'+E(FM.close)+'</button></div></div>';
+const FM=CONFIG.form;
+const mdl=document.createElement('div');mdl.className='mdl';mdl.setAttribute('role','dialog');mdl.setAttribute('aria-modal','true');mdl.setAttribute('aria-label',FM.title);mdl.setAttribute('aria-hidden','true');
+/* Form là trang dangky-f2.html (mẫu form Workshop), chỉ tải khi mở. */
+mdl.innerHTML='<div class="mcard frame"><button type="button" class="mx" aria-label="'+E(FM.close)+'">×</button><iframe title="'+E(FM.title)+'"></iframe></div>';
 $('#root').appendChild(mdl);
 let lastFocus=null;
-const mcard=mdl.querySelector('.mcard'),mform=mdl.querySelector('form');
-mform.elements.ten.maxLength=100;mform.elements.email.maxLength=254;mform.elements.lop.readOnly=true;
-let submitting=false;
-const focusables=()=>[...mdl.querySelectorAll('button,input,.info')].filter(e=>e.offsetParent!==null&&!e.disabled);
+const frame=mdl.querySelector('iframe');
 function openModal(){
- mopen=true;lastFocus=zone;mdl.style.setProperty('--paperbg','url('+(mode==='port'?'assets/register/p/m_paper.webp':(small?'assets/register/m/paper.webp':'assets/register/d/paper.webp'))+'?v=9)');
- mdl.classList.remove('sent');mdl.classList.add('open');mdl.setAttribute('aria-hidden','false');document.body.classList.add('mopen');
+ mopen=true;lastFocus=zone;
+ if(!frame.getAttribute('src'))frame.src='dangky-f2.html';
+ mdl.classList.add('open');mdl.setAttribute('aria-hidden','false');document.body.classList.add('mopen');
  updateShow();
- mcard.scrollTop=0;mcard.querySelector('.info').scrollTop=0;
- setTimeout(()=>{const f=mdl.querySelector(fine?'input':'.mx');f&&f.focus({preventScroll:true})},RM?0:150);
+ setTimeout(()=>mdl.querySelector('.mx').focus({preventScroll:true}),RM?0:150);
 }
 function closeModal(){
  mopen=false;mdl.classList.remove('open');mdl.setAttribute('aria-hidden','true');document.body.classList.remove('mopen');
@@ -477,37 +469,16 @@ function closeModal(){
  setTimeout(()=>{if(lastFocus)lastFocus.focus({preventScroll:true})},50);
 }
 mdl.querySelector('.mx').addEventListener('click',closeModal);
-mdl.querySelector('.tclose').addEventListener('click',closeModal);
 mdl.addEventListener('pointerdown',e=>{if(e.target===mdl)closeModal()});
 mdl.addEventListener('keydown',e=>{
  if(e.key==='Escape'){e.preventDefault();closeModal();return}
- if(e.key==='Tab'){const f=focusables();if(!f.length)return;const a=f[0],z=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
-const PHONE=/^\d{9,11}$/,MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function validate(){
- let ok=true,first=null;const data={};
- for(const f of FM.fields){
-  const i=mform.elements[f.id],v=i.value.trim();data[f.id]=v;let m='';
-  if(f.req&&!v)m=FM.errReq;
-  else if(f.id==='ten'&&v.length>100)m='Họ tên tối đa 100 ký tự.';
-  else if(f.id==='sdt'&&v&&!PHONE.test(v.replace(/[\s()+.\-\u2010-\u2015]/g,'')))m=FM.errPhone;
-  else if(f.type==='email'&&v&&!MAIL.test(v))m=FM.errEmail;
-  document.getElementById('e-'+f.id).textContent=m;i.setAttribute('aria-invalid',m?'true':'false');
-  if(m){ok=false;if(!first)first=i}
- }
- if(first)first.focus();
- data.website=mform.elements.website.value.trim();
- return ok?data:null;
-}
-mform.addEventListener('input',e=>{const i=e.target;if(i.getAttribute('aria-invalid')==='true'){i.setAttribute('aria-invalid','false');document.getElementById('e-'+i.name).textContent=''}});
-mform.addEventListener('submit',async e=>{
- e.preventDefault();if(submitting)return;const data=validate();if(!data)return;submitting=true;
- const btn=mform.querySelector('.go');btn.disabled=true;btn.textContent=FM.sending;$('#gerr').textContent='';
- try{await submitRegistration(data);sent=true;document.body.classList.add('sent');$('#hint').textContent=CONFIG.hintDone;$('#live').textContent=CONFIG.hintDone;mdl.classList.add('sent');setTimeout(()=>mdl.querySelector('.tclose').focus(),30);refreshSeats()}
- catch(err){$('#gerr').textContent=err.code==='not-configured'?'Form đang chờ kết nối. Vui lòng quay lại sau.':FM.errSend+(err.fallbackEmail?' Liên hệ qua '+err.fallbackEmail+'.':'')}
- finally{submitting=false;btn.disabled=false;btn.textContent=FM.submit}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
+ if(e.data==='f2-close')closeModal();
+ if(e.data==='f2-sent'){sent=true;document.body.classList.add('sent');$('#hint').textContent=CONFIG.hintDone;$('#live').textContent=CONFIG.hintDone;refreshSeats()}
 });
+
 /* ===== gió: thỉnh thoảng một cơn gió nhẹ làm lá rung mạnh hơn một chút (cành gần như đứng yên) ===== */
 let raf=0;
 function gustLoop(){setTimeout(()=>{if(!document.hidden&&!RM){art.classList.add('gust');setTimeout(()=>art.classList.remove('gust'),2600)}gustLoop()},rnd(6000,12000))}

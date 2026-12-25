@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Đăng ký lớp F2 | Me.Mori Class</title>
+<style>
+:root{color-scheme:light;--ink:#231c16;--soft:#4d4035;--line:#dfd3c2;--paper:#ffffff;--accent:#783a22;--bg:#ffffff;--sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+header div{width:min(560px,calc(100% - 28px));min-height:60px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+header a,header .brand{min-height:44px;display:flex;align-items:center;color:inherit;font-weight:800;text-decoration:none}
+#back{color:var(--accent);font-weight:700}
+main{width:min(588px,100%);margin:0 auto;padding:24px 14px calc(32px + env(safe-area-inset-bottom,0px))}
+.card{padding:clamp(18px,4vw,27px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+h1{margin:0 0 12px;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+p{margin:0 0 8px}
+.price{font-size:24px;font-weight:700;color:var(--accent)}
+.desc{white-space:pre-line;color:var(--soft)}
+.list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.list a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none}
+.list span{display:block}
+.list strong{display:block;font-size:19px;line-height:1.4}
+.list b{color:var(--accent)}
+form{display:grid;gap:16px;margin-top:20px}
+label{display:block;margin-bottom:6px;font-weight:700}
+input,textarea{width:100%;font:400 17px/1.45 var(--sans);color:var(--ink);background:#fff;border:1px solid #c9b9a3;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical}
+[aria-invalid=true]{border-color:#b3261e}
+.err{display:block;margin-top:4px;font-size:14px;color:#b3261e}
+.err:empty,.msg:empty{display:none}
+.msg{margin:14px 0 0;color:#b3261e}
+.msg a{color:inherit}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+button{min-height:52px;border:1px solid #171513;border-radius:28px;padding:8px 16px;cursor:pointer;background:transparent;color:#171513;font:700 16px/1.2 var(--sans)}
+button.go{border-color:#efc45b;background:#efc45b;color:#171412}
+#advise,#consult{border-color:#171513;color:#171513}
+.second{margin-top:10px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #8a321a;outline-offset:3px}
+dl{margin:16px 0 18px}
+dl div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{grid-column:1;font-size:13px;color:#704020;font-weight:700}
+dd{grid-column:1;margin:0;font-size:19px;font-weight:600;line-height:1.35;user-select:all;-webkit-user-select:all}
+dd+button{grid-column:2;grid-row:1/3;min-height:44px;font-size:14px}
+.full{width:100%}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:4px;font-weight:700}
+label.slot{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400}
+.slot input{flex:none;width:22px;height:22px;accent-color:var(--accent)}
+.note{display:block;font-size:14px;color:var(--soft)}
+footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:var(--soft)}
+.support a{color:inherit;white-space:nowrap}
+.qr{display:block;width:min(260px,100%);height:auto;margin:16px auto 0;padding:10px;border:1px solid var(--line);background:#fff;border-radius:12px}
+.dl{display:flex;align-items:center;justify-content:center;width:min(260px,100%);min-height:48px;margin:10px auto 0;border:1px solid #171513;border-radius:28px;color:#171513;font-weight:700;text-decoration:none}
+.bill{width:100%;margin-bottom:10px;cursor:pointer}
+.bill:focus-within{outline:3px solid #efc45b}
+[hidden]{display:none!important}
+.help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.help a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit}
+/* Tông giấy cũ trong rừng đêm, khớp trang Đăng ký F2. */
+:root{color-scheme:dark;--ink:#ffe9c2;--soft:#f1d9ae;--line:rgba(255,214,150,.3);--accent:#ffcf7a}
+html{background:#3a220f}
+body{min-height:100vh;background:linear-gradient(rgba(34,18,8,.62),rgba(34,18,8,.78)),url(assets/register/d/paper.webp) center/auto 160vh fixed,#3a220f}
+h1{padding-right:40px}
+h1{color:#fff2d6;text-shadow:0 0 18px rgba(255,170,60,.45),0 2px 3px rgba(20,8,0,.6)}
+.card{border:0;border-radius:0;background:transparent}
+main{padding-top:6px}
+label,legend{color:#ffd98f}
+label.slot{color:var(--ink)}
+input,textarea{color:#fff2d6;background:rgba(20,8,0,.34);border:1px solid rgba(255,214,150,.45);caret-color:#ffcf7a}
+button,#advise,#consult,.dl{border-color:rgba(255,214,150,.7);color:#ffe9c2}
+button.go{border:0;background:linear-gradient(#ffe2a0,#ffbc52);color:#2a1606;box-shadow:0 0 18px rgba(255,180,70,.35)}
+.list a{background:rgba(20,8,0,.3)}
+dt{color:#ffd98f}
+.err,.msg{color:#ffb59a}
+[aria-invalid=true]{border-color:#ff9c7a}
+:focus-visible{outline-color:#ffcf7a}
+</style>
+</head>
+<body>
+<main>
+ <div class="card">
+  <h1 id="title">Đăng ký lớp F2</h1>
+  <div id="info" aria-live="polite"></div>
+  <form id="form" novalidate hidden>
+   <div><label for="name">Họ tên *</label><input id="name" name="name" autocomplete="name" maxlength="100" required><span class="err" id="e-name"></span></div>
+   <div><label for="phone">Số điện thoại (Zalo) *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-note" required><span class="note" id="phone-note">Bên mình sẽ gửi tài liệu học và thông tin xác nhận đăng ký qua Zalo</span><span class="err" id="e-phone"></span></div>
+   <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"><span class="err" id="e-email"></span></div>
+   <fieldset id="slots" aria-describedby="slot-note" hidden><legend>Ca tham dự *</legend><span class="note" id="slot-note">Có thể chọn nhiều ca để bên mình linh hoạt sắp xếp khi một ca đã đủ người.</span><div id="slot-list"></div><span class="err" id="e-ca"></span></fieldset>
+   <div><label for="message">Lời nhắn</label><textarea id="message" name="message" rows="3" maxlength="1000"></textarea><span class="err" id="e-message"></span></div>
+   <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+   <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
+  </form>
+  <div id="pay" hidden><img class="qr" src="assets/qr-chuyen-khoan.png" width="600" height="600" alt="Mã QR chuyển khoản"><a class="dl" href="assets/qr-chuyen-khoan.png" download="QR-chuyen-khoan-MeMori.png">Tải ảnh QR</a><dl id="bank"></dl><label class="dl bill">Gắn ảnh bill<input type="file" id="bill" accept="image/*" class="hp"></label><img id="bill-view" class="qr" alt="Ảnh bill đã gắn" hidden><p class="msg" id="e-bill" role="alert"></p><button type="button" class="go full" id="paid">Tôi đã chuyển khoản</button><button type="button" class="full second" id="advise">Cần tư vấn</button></div>
+  <div class="help" id="help" hidden><a href="https://www.facebook.com/phuonglhdp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.05V12h3.05V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.52c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg>Liên hệ hỗ trợ</a><span>SĐT: <a href="tel:0967947833">0967947833</a></span></div>
+  <p class="msg" id="msg" role="alert"></p>
+ </div>
+ <footer>CÔNG TY CỔ PHẦN TRUYỀN THÔNG KMMFILM<br>Số 41, ngách 14/31, ngõ 14, phố Pháo Đài Láng, Phường Láng, Hà Nội<br>MST 0108788996</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,code='F2';
+var $=function(id){return document.getElementById(id);},form=$('form'),info=$('info'),msg=$('msg');
+var config=null,current=null,bank=null,order=null,busy=false;
+var MESSAGE_MAX=1000;
+var INTRO='Lớp F2: khám phá bản thân và thế giới qua nghệ thuật kể chuyện. Bốn buổi, mỗi buổi ba giờ, tối đa sáu người, học trực tiếp.';
+/* Lịch gồm các mục ngăn bằng "; "; mục gộp nhiều buổi hoặc nhiều thứ được tách thành từng ca. */
+function slotsOf(schedule){
+ var out=[];
+ String(schedule||'').split('; ').forEach(function(item){
+  var m=/^(Chiều, tối|Chiều|Tối) ((?:Thứ [2-7]|Chủ nhật)(?:, (?:Thứ [2-7]|Chủ nhật))*)$/.exec(item);
+  var parts=!m?[item]:[].concat.apply([],m[2].split(', ').map(function(day){
+   return (m[1]==='Chiều, tối'?['Chiều','Tối']:[m[1]]).map(function(part){return part+' '+day;});
+  }));
+  parts.forEach(function(x){if(x&&out.indexOf(x)<0)out.push(x);});
+ });
+ return out;
+}
+function showSlots(w){
+ var list=slotsOf(w.schedule),box=$('slot-list');
+ box.textContent='';
+ $('slots').hidden=list.length<2;
+ if(list.length<2)return;
+ list.forEach(function(x){
+  var label=el('label',null,'slot'),input=el('input');input.type='checkbox';input.name='ca';input.value=x;
+  label.append(input,x);box.append(label);
+ });
+}
+function transferNote(o){
+ return [o.name,o.phone,o.workshop].join(' - ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D').replace(/\s+/g,' ').toUpperCase();
+}
+function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
+function money(n){return Number(n).toLocaleString('vi-VN')+'đ';}
+function hasPrice(w){return typeof w.price==='number'&&w.price>0;}
+function timedFetch(url,options){
+ var c=new AbortController(),t=setTimeout(function(){c.abort();},15000);
+ options.signal=c.signal;options.credentials='omit';options.referrerPolicy='no-referrer';
+ return fetch(url,options).finally(function(){clearTimeout(t);});
+}
+function loadConfig(){
+ if(config)return Promise.resolve(config);
+ return timedFetch('assets/content/registration.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(c){
+  if(!c||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(c.endpoint))throw new Error('config');
+  config=c;return c;
+ });
+}
+/* Thông tin lớp F2; số chỗ còn lại và tài khoản chuyển khoản đọc từ Apps Script. */
+var CLASS={code:'F2',title:'Đăng ký lớp F2',schedule:'4 buổi, mỗi buổi 3 giờ',price:800000,location:'44 Triều Khúc, Thanh Xuân, Hà Nội',contact:'SĐT tư vấn: 0365338353'};
+var CACHE='memori-f2';
+function cached(){
+ try{var c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.workshops)?c:null;}catch(e){return null;}
+}
+function getJson(url){return timedFetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http');return r.json();});}
+function loadData(){
+ return loadConfig().then(function(c){
+  return Promise.all([getJson(c.endpoint+'?view=f2-seats&capacity=6'),getJson(c.endpoint+'?view=workshops').catch(function(){return null;})]);
+ }).then(function(d){
+  if(!d[0]||d[0].ok!==true)throw new Error('data');
+  if(d[1]&&d[1].ok===true)bank=d[1].bank||null;
+  var list=[Object.assign({},CLASS,{remaining:d[0].remaining})];
+  try{localStorage.setItem(CACHE,JSON.stringify({workshops:list,bank:bank}));}catch(e){}
+  return list;
+ });
+}
+/* Apps Script replies cannot be read in no-cors mode: success means the request left without a network error. */
+function post(body){
+ return timedFetch(config.endpoint,{method:'POST',mode:'no-cors',redirect:'follow',keepalive:!body.bill,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+}
+function fail(text){
+ msg.textContent=text;
+ var mail=config&&config.fallbackEmail;
+ if(mail&&MAIL.test(mail)){var a=el('a',mail);a.href='mailto:'+mail;msg.append(' ',a);}
+}
+function showSeats(w){
+ var full=w.remaining===0,seats=$('seats');
+ $('register').disabled=full;
+ if(seats)seats.textContent=full?'Đã hết chỗ':w.remaining>0?'Còn '+w.remaining+' chỗ':'';
+}
+function render(list){
+ info.textContent='';msg.textContent='';
+ if(!code){
+  if(!list.length){info.append(el('p','Chưa có workshop đang mở.'));return;}
+  var ul=el('ul',null,'list');
+  list.forEach(function(w){
+   var li=el('li'),a=el('a');a.href='?w='+encodeURIComponent(w.code);
+   a.append(el('strong',w.title));
+   if(w.schedule)a.append(el('span',w.schedule));
+   if(w.location)a.append(el('span',w.location));
+   if(hasPrice(w))a.append(el('b',money(w.price)));
+   if(w.remaining===0)a.append(el('span','Đã hết chỗ'));
+   li.append(a);ul.append(li);
+  });
+  info.append(ul);return;
+ }
+ current=list.filter(function(w){return w.code===code;})[0]||null;
+ if(!current){
+  var a=el('a','Các workshop đang mở');a.href=location.pathname;a.style.color='inherit';
+  info.append(el('p','Workshop này hiện không mở đăng ký.'),a);return;
+ }
+ $('title').textContent=current.title;
+ info.append(el('p',INTRO,'desc'));
+ if(current.schedule&&slotsOf(current.schedule).length<2)info.append(el('p',current.schedule));
+ if(current.location)info.append(el('p',current.location));
+ if(hasPrice(current))info.append(el('p',money(current.price),'price'));
+ info.append(el('p',current.contact));
+ var seats=el('p');seats.id='seats';info.append(seats);
+ form.hidden=false;showSlots(current);showSeats(current);
+}
+/* Vẽ lại bằng dữ liệu mới mà không làm mất ca đã chọn; đang gửi hoặc đã gửi thì để yên. */
+function refresh(list){
+ if(busy||order)return;
+ var picked=[].map.call(document.querySelectorAll('#slot-list input:checked'),function(i){return i.value;});
+ form.hidden=true;render(list);
+ [].forEach.call(document.querySelectorAll('#slot-list input'),function(i){i.checked=picked.indexOf(i.value)>=0;});
+}
+function start(){
+ var old=cached()||{workshops:[CLASS],bank:null};
+ info.textContent='';msg.textContent='';
+ if(old){bank=old.bank;render(old.workshops);}else info.append(el('p','Đang tải…'));
+ loadData().then(old?refresh:render,function(){
+  if(old)return;
+  info.textContent='';
+  var b=el('button','Thử lại');b.type='button';b.onclick=start;info.append(b);
+  fail('Không tải được. Liên hệ:');
+ });
+}
+function check(intent){
+ var f=form.elements,v={name:f.name.value.trim(),phone:f.phone.value.trim().replace(/[\s()+.\-\u2010-\u2015]/g,''),email:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value.trim()};
+ var picked=Array.from(form.querySelectorAll('input[name=ca]:checked'),function(x){return x.value;});
+ var needSlot=!$('slots').hidden&&!picked.length;
+ if(picked.length)v.message='Ca tham dự: '+picked.join('; ')+(v.message?'\n'+v.message:'');
+ var errors={
+  name:v.name?'':'Vui lòng nhập thông tin này.',
+  phone:/^\d{9,11}$/.test(v.phone)?'':'Số điện thoại chưa đúng.',
+  email:!v.email?(intent==='register'?'Vui lòng nhập email.':''):MAIL.test(v.email)?'':'Email chưa đúng.',
+  message:v.message.length>MESSAGE_MAX?'Lời nhắn dài quá, bạn rút ngắn giúp nhé.':''
+ },first=null;
+ $('e-ca').textContent=needSlot?'Vui lòng chọn ít nhất một ca.':'';
+ Object.keys(errors).forEach(function(k){
+  $('e-'+k).textContent=errors[k];f[k].setAttribute('aria-invalid',errors[k]?'true':'false');
+  if(errors[k]&&!first)first=f[k];
+ });
+ if(needSlot&&(!first||first===f.message))first=form.querySelector('input[name=ca]');
+ if(first){first.focus();return null;}
+ v.workshop=code;v.intent=intent;v.preferredContact='zalo';
+ return v;
+}
+function lock(on){busy=on;$('consult').disabled=on;$('register').disabled=on||!!(current&&current.remaining===0);$('paid').disabled=on;}
+function done(text,thanks){
+ form.hidden=true;$('pay').hidden=true;msg.textContent='';
+ $('help').hidden=!thanks;
+ parent.postMessage('f2-sent',location.origin);
+ info.textContent='';var p=el('p',text);p.tabIndex=-1;info.append(p);
+ if(thanks){
+  info.append(el('p','Chúng mình sẽ chủ động liên hệ qua Zalo hoặc Mail để xác nhận đặt chỗ.'));
+ }
+ p.focus();
+}
+function copy(text,button){
+ function ok(){button.textContent='Đã chép';setTimeout(function(){button.textContent='Chép';},2000);}
+ function old(){
+  var t=el('textarea');t.value=text;t.readOnly=true;t.className='hp';document.body.append(t);t.select();t.setSelectionRange(0,text.length);
+  try{if(document.execCommand('copy'))ok();}finally{t.remove();}
+ }
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,old);else old();
+}
+function showPayment(){
+ if(!hasPrice(current)){done('Cảm ơn bạn!',true);return;}
+ $('title').textContent='Các bạn chuyển khoản qua STK này nhé:';$('help').hidden=false;
+ form.hidden=true;info.textContent='';msg.textContent='';
+ var dl=$('bank');dl.textContent='';
+ var account=bank&&bank.name&&bank.account&&bank.holder?[['Ngân hàng',bank.name],['Số tài khoản',bank.account,bank.account],['Chủ tài khoản',bank.holder]]:[];
+ [['Số tiền',money(current.price),String(current.price)]].concat(account,[['Nội dung chuyển khoản',transferNote(order),transferNote(order)]]).forEach(function(row){
+  var box=el('div'),dt=el('dt',row[0]);box.append(dt,el('dd',row[1]));
+  if(row[2]){var b=el('button','Chép');b.type='button';b.setAttribute('aria-label','Chép '+row[0].toLowerCase());b.onclick=function(){copy(row[2],b);};box.append(b);}
+  dl.append(box);
+ });
+ $('pay').hidden=false;window.scrollTo(0,0);
+}
+/* Hiện trang tiếp theo ngay, gửi phía sau. Gửi lỗi thì quay lại form, giữ nguyên thông tin đã điền. */
+var sent=null;
+function undo(text){
+ order=null;clearBill();$('pay').hidden=true;$('help').hidden=true;
+ refresh((cached()||{workshops:[CLASS]}).workshops);
+ fail(text);
+}
+form.addEventListener('submit',function(e){
+ e.preventDefault();if(order)return;
+ var intent=e.submitter&&e.submitter.value==='register'?'register':'consult',data=check(intent);
+ if(!data)return;
+ if(intent==='register'&&current.remaining===0){fail('Lớp đã hết chỗ.');return;}
+ order=data;
+ sent=post(data);
+ sent.catch(function(){if(order===data)undo('Chưa gửi được. Bạn thử lại hoặc liên hệ:');});
+ if(intent==='register')showPayment();else done('Cảm ơn bạn!',true);
+ /* Phản hồi của POST không đọc được, nên đọc lại để biết workshop còn mở và còn chỗ, và lấy tài khoản mới nhất. */
+ loadData().then(function(list){
+  if(order!==data)return;
+  var fresh=list.filter(function(w){return w.code===code;})[0];
+  if(!fresh){done('Lớp F2 hiện không mở đăng ký.');return;}
+  current=fresh;
+  if(intent==='register'&&!$('pay').hidden)showPayment();
+ },function(){});
+});
+form.addEventListener('input',function(e){
+ var note=$('e-'+e.target.name);if(note){note.textContent='';e.target.setAttribute('aria-invalid','false');}
+});
+function follow(body,thanks){
+ var data=order;
+ done(thanks.text,thanks.more);$('help').hidden=false;
+ sent.then(function(){return post(body);}).catch(function(){if(order===data)fail('Chưa gửi được. Bạn liên hệ giúp:');});
+}
+/* Thu nhỏ ảnh bill trước khi gửi: JPEG, cạnh dài tối đa 1280px. */
+var bill='';
+function clearBill(){bill='';$('bill').value='';$('bill-view').hidden=true;$('bill-view').removeAttribute('src');$('e-bill').textContent='';}
+$('bill').addEventListener('change',function(){
+ var file=this.files&&this.files[0];clearBill();if(!file)return;
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){
+  var k=Math.min(1,1280/Math.max(img.width,img.height)),c=el('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  var data=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);
+  bill=data.split(',')[1];$('bill-view').src=data;$('bill-view').hidden=false;
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);$('e-bill').textContent='Không đọc được ảnh, bạn chọn ảnh khác nhé.';};
+ img.src=url;
+});
+$('paid').addEventListener('click',function(){
+ if(!bill){$('e-bill').textContent='Bạn gắn ảnh bill chuyển khoản giúp nhé.';return;}
+ follow({action:'paid',phone:order.phone,workshop:order.workshop,website:'',bill:bill},{text:'Cảm ơn bạn!',more:true});
+});
+$('advise').addEventListener('click',function(){
+ var body={};Object.keys(order).forEach(function(k){body[k]=order[k];});
+ body.intent='consult';body.message='Cần tư vấn thêm';
+ follow(body,{text:'Cảm ơn bạn đã quan tâm tới lớp F2 bên mình, bên mình sẽ liên hệ qua Zalo hoặc gọi điện theo thông tin bạn gửi để tư vấn bạn nhé.'});
+});
+/* Số chỗ còn lại tự cập nhật khi trang đang mở; không đụng tới những gì khách đang điền. */
+function updateSeats(){
+ if(!code||order||busy||document.hidden||!current)return;
+ loadData().then(function(list){
+  var fresh=list.filter(function(w){return w.code===code;})[0];
+  if(fresh&&!order){current=fresh;showSeats(fresh);}
+ },function(){});
+}
+setInterval(updateSeats,30000);
+document.addEventListener('visibilitychange',updateSeats);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('f2-close',location.origin);});
+start();
+})();
+</script>
+</body>
+</html>
