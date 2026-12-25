@@ -31,7 +31,7 @@ Form hiện có họ tên, điện thoại, email tùy chọn và lớp F2 cố 
 
 ## Nhiều Workshop (`dangky-workshop.html`)
 
-`workshop.html` là trang giới thiệu đã xuất bản, nên form đăng ký nằm ở `dangky-workshop.html`: không tham số thì liệt kê workshop đang mở, `?w=<code>` mở đúng một workshop.
+`tinhyeu.html` là trang giới thiệu đã xuất bản, nên form đăng ký nằm ở `dangky-workshop.html`: không tham số thì liệt kê workshop đang mở, `?w=<code>` mở đúng một workshop.
 
 | Tab | Nội dung |
 | --- | --- |
