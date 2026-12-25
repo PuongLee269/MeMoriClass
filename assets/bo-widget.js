@@ -34,7 +34,7 @@
   var repliesById = Object.create(null);
   /* Thư viện nhỏ dự phòng khi không tải được bo-replies.json. */
   var DEFAULT_REPLIES = [
-    { id: 'w_price', keys: ['học phí', 'giá', 'bao nhiêu tiền', 'ưu đãi', 'ưu đãi 800.000đ', 'ưu đãi 800k', 'khuyến mãi'], reply: 'Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên.' },
+    { id: 'w_price', keys: ['học phí', 'giá', 'bao nhiêu tiền', 'ưu đãi', 'ưu đãi 800.000đ', 'ưu đãi 800k', 'khuyến mãi'], reply: 'Học phí của lớp F2 là 800.000đ.' },
     { id: 'w_trial', keys: ['học thử', 'hoc thu', 'buổi trải nghiệm', 'buoi trai nghiem', 'học miễn phí', 'hoc mien phi'], reply: 'Lớp F2 không có buổi học thử bạn nhé.' },
     { id: 'w_register', keys: ['đăng ký', 'dang ky', 'ghi danh'], reply: 'Bạn đăng ký lớp F2 ở trang Đăng ký nhé.', link: { href: 'dangky.html', label: 'Đăng ký lớp' } },
     { id: 'w_roadmap', keys: ['lộ trình', 'lo trinh', 'roadmap', 'chapter'], reply: 'Lộ trình lớp F2 có 4 chapter, mỗi chapter có video và kịch bản.', link: { href: 'roadmap.html', label: 'Xem lộ trình' } },

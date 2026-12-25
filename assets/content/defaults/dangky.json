@@ -3,7 +3,7 @@
   "loaderText": "Bọ đang trải tờ giấy đăng ký…",
   "srTitle": "Đăng ký lớp F2",
   "srText": "Học phí 800.000đ. Số lượng có hạn.",
-  "enrolledLabel": "Số chỗ đã xác nhận",
+  "enrolledLabel": "Số chỗ còn trống",
   "seatWord": "chỗ",
   "hint": "",
   "zoneLabelDesk": "",
@@ -138,7 +138,8 @@
   },
   "paper": {
     "lines": [
-      "4 buổi · mỗi buổi 3 giờ · tối đa 6 học viên",
+      "4 buổi · mỗi buổi 3 giờ",
+      "Tối đa 6 học viên",
       "44 Triều Khúc, Thanh Xuân, Hà Nội"
     ]
   }

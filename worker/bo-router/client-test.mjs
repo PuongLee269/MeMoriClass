@@ -116,9 +116,8 @@ test('FAQ ưu tiên hơn nhóm cũ ở dự phòng từ khóa; nhóm cũ không 
     assert.ok(!/^(?:(?:Bọ|Mình) )?chưa (thấy|có thông tin)/i.test(m.entry.reply) || ['refund', 'schedule', 'location'].includes(id), q);
   }
   const price = idx.find('học phí').entry.reply;
-  assert.match(price, /học phí gốc[^.]+1\.500\.000đ/i);
-  assert.match(price, /800\.000đ dành cho những bạn đăng ký đầu tiên/);
-  assert.doesNotMatch(price, /2\.400\.000đ/);
+  assert.match(price, /học phí[^.]+800\.000đ/i);
+  assert.doesNotMatch(price, /1\.500\.000đ|2\.400\.000đ|học phí gốc|đăng ký đầu tiên/i);
   assert.equal(idx.find('học phí bao nhiêu').entry.id, 'faq-23');   // câu hỏi cụ thể: FAQ thắng nhóm cũ
   assert.equal(idx.find('Ưu đãi 800.000đ dành cho ai?').entry.id, 'faq-24');
 });

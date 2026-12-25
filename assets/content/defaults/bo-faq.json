@@ -436,7 +436,7 @@
     {
       "id": "faq-23",
       "status": "XAC_NHAN",
-      "topic": "học phí gốc lớp F2 và ưu đãi đăng ký đầu tiên",
+      "topic": "học phí lớp F2",
       "needsConfirm": false,
       "questions": [
         "Học phí bao nhiêu?",
@@ -450,12 +450,12 @@
         "Phí cả khóa 4 buổi là bao nhiêu",
         "mắc không bạn, bao nhiêu một khóa vậy"
       ],
-      "answer": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên."
+      "answer": "Học phí của lớp F2 là 800.000đ."
     },
     {
       "id": "faq-24",
       "status": "CHUA_CHOT",
-      "topic": "ưu đãi 800.000đ dành cho người đăng ký đầu tiên",
+      "topic": "hỏi về ưu đãi, giảm giá cho học phí lớp F2",
       "needsConfirm": true,
       "questions": [
         "Ưu đãi 800.000đ dành cho ai?",
@@ -471,7 +471,7 @@
         "Mình đăng ký hôm nay thì được giá nào",
         "giữ chỗ sớm thì được giảm bao nhiêu"
       ],
-      "answer": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bọ chưa có thông tin về thời hạn ưu đãi."
+      "answer": "Học phí của lớp F2 là 800.000đ. Hiện Bọ chưa biết thêm mức giảm nào khác nhé."
     },
     {
       "id": "faq-25",
@@ -858,7 +858,7 @@
     {
       "id": "faq-45",
       "status": "CHUA_CO_THONG_TIN",
-      "topic": "còn chỗ hay còn suất ưu đãi không",
+      "topic": "lớp còn chỗ không",
       "needsConfirm": true,
       "questions": [
         "Còn mấy suất 1tr5?",
@@ -986,7 +986,7 @@
         "Đăng ký giá 1,5 triệu ngay bây giờ được không",
         "tôi quyết định học rồi, các bước tiếp theo là gì"
       ],
-      "answer": "Cảm ơn bạn đã quan tâm! Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bạn có thể liên hệ MoriClass để trao đổi cách đăng ký nhé."
+      "answer": "Cảm ơn bạn đã quan tâm! Học phí của lớp F2 là 800.000đ. Bạn có thể liên hệ MoriClass để trao đổi cách đăng ký nhé."
     },
     {
       "id": "faq-52",

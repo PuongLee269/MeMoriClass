@@ -517,16 +517,16 @@ var DOCS = [
     ] },
 
   { id: 'dangky', group: 'Các trang', tab: 'Đăng ký lớp F2', file: 'assets/content/dangky.json', page: 'dangky.html', preview: ['dangky', 'site'],
-    note: 'KHÔNG sửa được ở đây: tiêu đề lớn “Đăng ký lớp F2”, giá 1.500.000đ / 2.400.000đ, dòng “Số lượng có hạn”, hình con dấu và tờ giấy: những phần này nằm trong ẢNH. Ở đây chỉ sửa số chỗ, chữ gợi ý, chữ trong form và lời cảm ơn. Dòng đọc cho trình đọc màn hình (srText) nên khớp với giá trong ảnh.',
+    note: 'KHÔNG sửa được ở đây: tiêu đề lớn “Đăng ký lớp F2”, giá 800.000đ, dòng “Số lượng có hạn”, hình con dấu và tờ giấy: những phần này nằm trong ẢNH. Ở đây chỉ sửa số chỗ, chữ gợi ý, chữ trong form và lời cảm ơn. Dòng đọc cho trình đọc màn hình (srText) nên khớp với giá trong ảnh.',
     sections: [
       { title: 'Chung', fields: {
         pageTitle: T('Tiêu đề trang (tab)', { req: 1, max: 80 }), loaderText: T('Chữ ở màn hình tải', { req: 1, max: 80 }),
         srTitle: T('Tiêu đề cho trình đọc màn hình', { req: 1, max: 100 }),
-        srText: S.area('Mô tả giá/ưu đãi cho trình đọc màn hình', { req: 1, max: 300, help: 'Người xem thường không thấy dòng này; hãy giữ khớp với chữ trong ảnh.' })
+        srText: S.area('Mô tả giá cho trình đọc màn hình', { req: 1, max: 300, help: 'Người xem thường không thấy dòng này; hãy giữ khớp với chữ trong ảnh.' })
       } },
       { title: 'Số chỗ', fields: {
         seats: S.grp('Số liệu hiển thị', { capacity: S.num('Tổng số chỗ', { int: 1, min: 1, max: 100000, req: 1 }) }),
-        enrolledLabel: T('Nhãn “Số chỗ đã xác nhận”', { req: 1, max: 60 }), seatWord: T('Từ “chỗ”', { req: 1, max: 20 }), fullLabel: T('Chữ khi hết chỗ', { req: 1, max: 40 })
+        enrolledLabel: T('Nhãn “Số chỗ còn trống”', { req: 1, max: 60 }), seatWord: T('Từ “chỗ”', { req: 1, max: 20 }), fullLabel: T('Chữ khi hết chỗ', { req: 1, max: 40 })
       } },
       { title: 'Chữ gợi ý & vùng đóng dấu', fields: {
         zoneLabelDesk: T('Nhãn vùng đóng dấu (máy tính)', { max: 60 }), zoneLabelTouch: T('Nhãn vùng đóng dấu (điện thoại)', { max: 60 }),

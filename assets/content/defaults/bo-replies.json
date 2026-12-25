@@ -198,7 +198,7 @@
         "chi phi hoc",
         "phi tham gia"
       ],
-      "reply": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên."
+      "reply": "Học phí của lớp F2 là 800.000đ."
     },
     {
       "id": "schedule",
@@ -1236,7 +1236,7 @@
         "có học bổng không",
         "co hoc bong khong"
       ],
-      "reply": "Học phí gốc của lớp F2 là 1.500.000đ. Ưu đãi 800.000đ dành cho những bạn đăng ký đầu tiên. Bọ chưa có thông tin về thời hạn ưu đãi.",
+      "reply": "Học phí của lớp F2 là 800.000đ. Hiện Bọ chưa biết thêm mức giảm nào khác nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
