@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@tra.an.g | Me.Mori Class</title>
+<meta name="description" content="Học viên ứng dụng nghệ thuật kể chuyện vào sáng tạo nội dung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9e5de;--ink:#1a1815;--soft:#544e45;--line:rgba(26,24,21,.18);--serif:"Newsreader",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--sans)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font:500 24px/1 var(--serif)}
+nav{display:flex;gap:26px;font-size:13px;font-weight:500;text-transform:uppercase}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;font-size:13px;font-weight:700}
+h1,h2{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h1{padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,76px);font-size:clamp(3.6rem,13.5vw,10.5rem);line-height:.98;text-align:center}
+h1 span{display:block}
+h1 span+span{padding-left:14%}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08}
+.tile{position:relative;overflow:hidden;border-radius:clamp(26px,5vw,58px);background:#d8d2c7}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+a.tile:hover img{transform:scale(1.04)}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero .tile{aspect-ratio:5/6}
+.hero .t3{grid-column:2}
+.hero ul{grid-column:3;grid-row:1;align-self:center;margin:0;padding:0 0 0 28px;list-style:none;font-size:clamp(1rem,2vw,1.35rem)}
+.hero li a{display:flex;align-items:center;min-height:52px;color:var(--soft)}
+.hero li a:hover,.hero li a:focus-visible{color:var(--ink)}
+.hero li a::before{content:"→";width:30px;opacity:0}
+.hero li a:hover::before,.hero li a:focus-visible::before{opacity:1}
+section{padding-top:clamp(84px,11vw,150px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:34px}
+.split>.tile{aspect-ratio:4/3}
+.lead{font:400 clamp(1.25rem,2.4vw,1.7rem)/1.35 var(--serif)}
+.story{margin:0 0 6px;color:var(--soft)}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.side{border-left:1px solid var(--line);margin-left:clamp(10px,3vw,38px);padding-left:clamp(18px,3vw,34px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair .tile{aspect-ratio:4/3}
+.flip>.tile{order:2}
+.flip .side{border-left:0;border-right:1px solid var(--line);margin:0 clamp(10px,3vw,38px) 0 0;padding:0 clamp(18px,3vw,34px) 0 0}
+footer{margin-top:clamp(84px,11vw,150px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
+@media (max-width:720px){
+ nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ h1{text-align:left}h1 span+span{padding-left:10%}
+ .hero{grid-template-columns:1fr 1fr}
+ .hero .t3{grid-column:auto}
+ .hero ul{grid-column:1/-1;grid-row:auto;order:-1;padding:0 0 12px}
+ .split,.flip{grid-template-columns:1fr}
+ .flip>.tile{order:0}
+ .side,.flip .side{border:0;margin:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+h1{text-align:left;padding-bottom:18px}
+.sub{max-width:34em;margin:0 0 40px}
+figure{margin:0}
+.wide{aspect-ratio:16/9}
+.row{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,110px)}
+.row>.tile{aspect-ratio:4/3}
+.row h2{margin-bottom:16px;font-size:clamp(2rem,4vw,3rem)}
+.row p{margin:0 0 12px;color:var(--soft);font-size:16px}
+.row.rev{grid-template-columns:1fr 1.3fr}
+.row.rev>.tile{order:2}
+.row.tall{grid-template-columns:1fr 1fr}
+.row.tall>.tile{aspect-ratio:3/4}
+.row.tall.rev>.tile{order:2}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:56px;font-weight:700}
+@media (max-width:720px){h1 span+span{padding-left:0}.row,.row.rev,.row.tall{grid-template-columns:1fr}.row.rev>.tile,.row.tall.rev>.tile{order:0}}
+video{display:block;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:28px;background:#000}
+.shot{display:block;width:100%;height:auto;border-radius:28px}
+.proof{width:min(420px,100%);margin:0 auto}
+.shot.cmt{padding:18px;background:#fff;border-radius:18px}
+.tt{margin-right:28px}
+.row p.quote{font:400 clamp(1.15rem,2vw,1.4rem)/1.5 var(--serif);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="brand">Me.Mori</span>
+ <nav aria-label="Trang"><a href="workshops/">Workshop</a><a href="community.html">Cộng đồng</a><a href="method.html">Phương pháp</a></nav>
+ <a class="cta" href="dangky.html">Đăng ký</a>
+</header>
+<main>
+<h1>@tra.an.g</h1>
+<p class="sub lead">Trang ứng dụng nghệ thuật kể chuyện vào công việc sáng tạo nội dung của mình, những video mới của Trang có câu chuyện hơn, chạm đến người xem hơn.</p>
+<a class="back tt" href="https://www.tiktok.com/@tra.an.g" target="_blank" rel="noopener">@tra.an.g trên TikTok &gt;</a>
+<section class="row"><video controls playsinline preload="metadata" poster="assets/explore/tra-an-g/2.webp" src="assets/explore/tra-an-g/video.mp4" aria-label="Video của @tra.an.g"></video><div><p>Trước khi là học viên của Me.Mori Class, Trang đã là một KOC có tiếng trên TikTok. Tuy nhiên lúc đó Trang có tâm sự với tôi kiểu:</p><p class="quote">“Em cũng muốn làm vlog mà nhiều lúc bí ý tưởng không biết kể gì. Thế mà bây giờ 2 ngày quay được 15 cái video, cái nào cũng hót hòn họt, lại còn chạm được vào cảm xúc khán giả.”</p><p>Cảm xúc, tình yêu, sự chân thành là thứ khá khó thấy ở trên nền tảng TikTok.</p></div></section>
+<section class="row"><figure class="tile"><img src="assets/explore/tra-an-g/2.webp" alt="Trang ngồi bên bàn ăn ngoài vườn" loading="lazy"></figure><div><h2>Trang tâm sự</h2><p class="quote">“Trước đây để muốn làm những gì em thích có rất nhiều nỗi sợ, như là: sợ không làm được, sợ mọi người chê, sợ bị “chửi”, thế là trong một khoảng thời gian cứ nghĩ là mình không đủ khả năng.</p></div></section>
+<section class="row rev"><figure class="tile"><img src="assets/explore/tra-an-g/1.webp" alt="Hai người tựa trán dưới tán lá vàng" loading="lazy"></figure><div><p class="quote">Nhưng giờ thì khác rồi, tự tin có thừa, vẫn còn sợ chứ nhưng mà kệ nó đi, mình cứ làm thôi. Giờ em cũng chẳng quan tâm mấy đến những lời chê hay nói xấu, mặc dù đọc thì cũng bực đấy, nhưng kệ người ta, mỗi người có một thế giới riêng, mà chẳng cần em nói cũng có những người khác vào bênh mình.</p></div></section>
+<section class="row"><figure class="tile"><img src="assets/explore/tra-an-g/3.webp" alt="Nắm tay trước cửa hàng sáng đèn" loading="lazy"></figure><div><p class="quote">Những gì em đang làm cũng chưa hẳn là những gì em thực sự thích, nhưng nó đang hình thành, hiện tại đã tốt hơn những gì trước kia em làm rồi, và chắc cũng sớm thôi, em sẽ làm được những gì em mong muốn.”</p></div></section>
+<section class="row tall"><figure class="tile"><img src="assets/explore/tra-an-g/cong.webp" alt="Hai người chụp ảnh bên cổng sắt" loading="lazy"></figure><figure class="tile"><img src="assets/explore/tra-an-g/selfie.webp" alt="Ảnh tự chụp của hai người" loading="lazy"></figure></section>
+<section class="row rev"><div class="proof"><img class="shot cmt" src="assets/explore/tra-an-g/binh-luan.webp" alt="Bình luận: người xem nói mê cặp đôi này và thấy giống phim ngôn tình" loading="lazy"></div><div><h2>Người xem nói gì</h2><p>Người xem theo dõi liên tục nhiều ngày và nói về hai nhân vật như đang xem một bộ phim.</p></div></section>
+<section class="row"><div class="proof"><img class="shot" src="assets/explore/tra-an-g/so-lieu.webp" alt="Phân tích video trên TikTok Studio" loading="lazy"></div><div><h2>Một video, nhìn bằng số</h2><p>Video đăng ngày 21/12/2026: thời gian xem trung bình 93,6 giây, 44,79% người xem hết video.</p></div></section>
+<section class="row tall"><figure class="tile"><img src="assets/explore/tra-an-g/dem.webp" alt="Cái ôm trước tháp truyền hình về đêm" loading="lazy"></figure><figure class="tile"><img src="assets/explore/tra-an-g/pho.webp" alt="Hai người đứng trên phố đêm" loading="lazy"></figure></section>
+<p><a class="back tt" href="https://www.tiktok.com/@tra.an.g" target="_blank" rel="noopener">@tra.an.g trên TikTok &gt;</a><a class="back" href="khampha.html#noi-dung">← Khám phá</a></p>
+</main>
+<footer>Me.Mori Class</footer>
+</div>
+</body>
+</html>

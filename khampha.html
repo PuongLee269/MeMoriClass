@@ -46,6 +46,7 @@ section{padding-top:clamp(84px,11vw,150px)}
 .side{border-left:1px solid var(--line);margin-left:clamp(10px,3vw,38px);padding-left:clamp(18px,3vw,34px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pair .tile{aspect-ratio:4/3}
+.split.tall>.tile,.pair.tall .tile{aspect-ratio:4/5}
 .flip>.tile{order:2}
 .flip .side{border-left:0;border-right:1px solid var(--line);margin:0 clamp(10px,3vw,38px) 0 0;padding:0 clamp(18px,3vw,34px) 0 0}
 footer{margin-top:clamp(84px,11vw,150px);padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
@@ -81,7 +82,10 @@ footer{margin-top:clamp(84px,11vw,150px);padding:28px 0 40px;border-top:1px soli
 /* Ảnh tạm lấy từ kho; thay đường dẫn khi có ảnh mới trong assets/explore/. */
 var W='assets/workshop/cinema/',D='assets/explore/dear-sunday/';
 var CATS=[
- {id:'noi-dung',name:'Sáng tạo nội dung',desc:'Kể một câu chuyện bằng chữ, lời nói và nhân vật.',img:[W+'story-game.webp',W+'storyboard-bomb-01.webp',W+'detective-board.webp']},
+ {id:'noi-dung',name:'Sáng tạo nội dung',title:'@tra.an.g',tall:true,
+  desc:'Trang ứng dụng nghệ thuật kể chuyện vào công việc sáng tạo nội dung của mình, những video mới của Trang có câu chuyện hơn, chạm đến người xem hơn.',
+  more:'tra-an-g.html',tiktok:'https://www.tiktok.com/@tra.an.g',
+  img:['assets/explore/tra-an-g/1.webp','assets/explore/tra-an-g/2.webp','assets/explore/tra-an-g/3.webp']},
  {id:'hinh-anh',name:'Sáng tạo hình ảnh',desc:'Biến một ý niệm thành khung hình, ánh sáng và màu sắc.',img:[W+'film-still.webp',W+'fog-road.webp',W+'rocks-sea.webp']},
  {id:'san-pham',name:'Làm sản phẩm',title:'Dear Sunday',more:'dear-sunday.html',
   desc:'Dear Sunday - Là một dự án Private Stay ở Hà Nội.',
@@ -92,7 +96,7 @@ var CATS=[
 var root=document.getElementById('root');
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
 function img(src){var i=el('img');i.src=src;i.alt='';return i;}
-function tile(src){var d=el('div','tile');d.append(img(src));return d;}
+function tile(src,href){var d=el(href?'a':'div','tile');if(href){d.href=href;d.target='_blank';d.rel='noopener';d.setAttribute('aria-label','Xem video trên TikTok');}d.append(img(src));return d;}
 var hero=el('div','hero'),list=el('ul');
 CATS.forEach(function(c,n){
  var a=el('a','tile t'+(n+1));a.href='#'+c.id;a.setAttribute('aria-label',c.name);a.append(img(c.img[0]));hero.append(a);
@@ -102,9 +106,11 @@ hero.append(list);root.append(hero);
 CATS.forEach(function(c,n){
  var s=el('section'),row=el('div','split'+(n%2?' flip':'')),side=el('div','side'),pair=el('div','pair');
  s.id=c.id;side.append(el('p','lead',c.desc));
- if(c.more){var m=el('a','more','Xem tiếp >');m.href=c.more;m.setAttribute('aria-label','Xem tiếp câu chuyện của '+c.title);side.append(el('p','story',c.story),m);}
- row.append(tile(c.img[0]),side);
- pair.append(tile(c.img[1]),tile(c.img[2]));
+ if(c.more){var m=el('a','more','Xem tiếp >');m.href=c.more;m.setAttribute('aria-label','Xem tiếp câu chuyện của '+c.title);if(c.story)side.append(el('p','story',c.story));side.append(m);
+   if(c.tiktok){var k=el('a','more','@tra.an.g trên TikTok >');k.href=c.tiktok;k.target='_blank';k.rel='noopener';k.style.marginLeft='24px';side.append(k);}}
+ var links=c.links||[];if(c.tall){row.className+=' tall';pair.className+=' tall';}
+ row.append(tile(c.img[0],links[0]),side);
+ pair.append(tile(c.img[1],links[1]),tile(c.img[2],links[2]));
  s.append(el('h2','',c.name),row,pair);root.append(s);
 });
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
