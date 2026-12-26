@@ -850,6 +850,46 @@ a:focus-visible{outline-color:#f3cf8e}
 .method .steps>div:first-child .eyebrow{color:#7b5224}
 .method .steps>div:first-child h2,.journey-text-side h3{font-size:clamp(1.15rem,2.2vw,1.45rem);text-transform:uppercase;line-height:1.4;margin-bottom:10px}
 .card-icon,.step span,.journey-badge,.pill{text-shadow:none}
+
+.journey-editable-area{white-space:normal}
+#journey .journey-editable-area{white-space:normal}
+.journey-editable-area p{white-space:pre-line}
+@media (max-width:720px){
+ /* Điện thoại: mỗi ý là một khối liền (chữ + ảnh), 12px trong khối, khoảng 56px giữa các mục. */
+ .container{width:calc(100% - 32px)}
+ .topbar .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;min-height:0}
+ .topbar .nav-links{display:none}
+ .brand{font-size:17px}
+ section,.ticket,.cta,#journey,#hook,#audience{padding:28px 0}
+ .hero{padding:24px 0 28px;gap:16px}
+ .section-heading{gap:10px;margin-bottom:16px}
+ h2{font-size:1.7rem}
+ #hook .storyboard-layout{gap:0;margin:0}
+ #hook .storyboard-title{margin:0 0 14px;font-size:1.5rem}
+ #hook .storyboard-strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;border-radius:22px 22px 0 0;overflow:hidden}
+ #hook .storyboard-swipe-hint{display:none}
+ #hook .storyboard-script{border-radius:0 0 22px 22px;padding:20px}
+ .journey-container{gap:28px;margin-top:0}
+ .journey-row,.journey-row:nth-child(even){gap:0}
+ .journey-text-side{border-radius:22px 22px 0 0;padding:20px;gap:10px}
+ .journey-media-side{border-radius:0 0 22px 22px}
+ .journey-editable-area{margin:0}
+ .visual-note{display:none}
+ .method .steps{gap:0}
+ .method .steps>div:first-child{border-radius:22px 22px 0 0;padding:20px}
+ .step-list{gap:0}
+ .method .step{border-radius:0;box-shadow:none;border-top:1px solid rgba(29,26,22,.14);padding:16px 20px;gap:12px}
+ .method .step:last-child{border-radius:0 0 22px 22px}
+ .step span{width:28px;height:28px;flex-basis:28px;font-size:13px}
+ main{display:flex;flex-direction:column}
+ main>.container{margin-inline:auto}
+ #ticket{order:2;padding-top:0}
+ .cta{order:1;padding-bottom:16px}
+ .cta-row{background:none;box-shadow:none;border-radius:0;padding:0;text-align:center;align-items:center;color:#fbefd5}
+ .cta-row h2{font-size:1.35rem;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+ footer{padding:28px 0 40px}
+ .footer-grid{gap:18px}
+}
 </style>
   <script src="/assets/content-loader.js" data-root-content defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
