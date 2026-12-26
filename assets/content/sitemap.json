@@ -66,11 +66,11 @@
     },
     {
       "id": 8,
-      "name": "Cộng đồng",
+      "name": "Thư viện",
       "href": "community.html",
-      "tip": "Vào không gian Cộng đồng",
+      "tip": "Vào Thư viện",
       "lines": [
-        "Cộng đồng"
+        "Thư viện"
       ],
       "portraitLines": []
     },

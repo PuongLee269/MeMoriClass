@@ -13,7 +13,7 @@
     { id: 'khampha', name: 'Khám phá tác phẩm', short: 'Khám phá', href: 'khampha.html', next: ['gallery', 'dangky'] },
     { id: 'tacpham', name: 'Khám phá tác phẩm', short: 'Khám phá', href: 'khampha.html', next: ['khampha', 'gallery'] },
     { id: 'gallery', name: 'Workshop', short: 'Workshop', href: 'tinhyeu.html', next: ['community', 'dangky'] },
-    { id: 'community', name: 'Cộng đồng', href: 'community.html', next: ['dangky'] },
+    { id: 'community', name: 'Thư viện', href: 'community.html', next: ['dangky'] },
     { id: 'dangky', name: 'Đăng ký', href: 'dangky.html', next: ['community', 'gioithieu'] },
     { id: 'sitemap', name: 'Bản đồ trang', href: 'sitemap.html', next: ['gioithieu'] }
   ] };
