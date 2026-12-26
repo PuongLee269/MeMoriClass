@@ -6,17 +6,17 @@
       "id": "c1",
       "num": "Buổi 01",
       "title": "Những sợi dây vô hình",
-      "poster": "assets/roadmap/poster1.webp",
+      "poster": "assets/workshop/kh2-d.webp",
       "video": {
         "provider": "youtube",
-        "id": "qHEqQn2xOlM",
-        "title": "KMM FILM STUDIO | ĐỪNG CHỨNG KIẾN HÃY LÊN TIẾNG",
+        "id": "oUXfLvYvF2g",
+        "title": "Claude dựng video: Mình mất 5 tháng mới tìm ra điều quan trọng này",
         "aspect": 1.7777777777777777,
         "ui": "custom"
       },
       "script": {
-        "scene": "Buổi 1: Từ người xa lạ thành người đồng hành",
-        "vo": "Điều gì kết nối chúng ta, ngay cả khi chưa biết tên nhau? Từ người xa lạ thành người đồng hành qua kể chuyện nhập vai.",
+        "scene": "Buổi 1: Nền tảng kết nối vạn vật",
+        "vo": "Nội dung: Buổi này chúng ta sẽ học về bản chất của thực tại, để biết được nguồn gốc của câu chuyện trước khi kể bất cứ thứ gì. Lớp học thông qua thực hành và chơi game bằng phương pháp đào tạo tiên tiến gọi là \"Học qua trải nghiệm và trò chơi\".\n\nCác chủ đề của buổi 1 (tuỳ thuộc vào kiến thức của học viên sẽ chọn ra các chủ đề phù hợp)\n- Sự thật của sự thật không phải là sự thật?\n- Nguồn gốc của nghệ thuật kể chuyện\n- Sức mạnh của nghệ thuật kể chuyện\n- Tự do ý chí\n- Vòng lặp\n- Khuôn mẫu\n- Entropy\n- Năng lượng nội tại\n- Flow: Trạng thái dòng chảy\n\nNghe khô cứng khó quá?\nBạn đừng lo, những từ đó chỉ là định nghĩa đóng gói từ những công trình nghiên cứu, những học thuyết nổi tiếng. Nghe khó vì chúng ta có thể chưa từng đọc đến, nhưng nó lại rất gần gũi, thấy hằng ngày.\nVí dụ: Quả táo chín rồi mục rữa đó chính là quy tắc Entropy luôn tăng.\nHoặc là công trình về hố đen, Lý thuyết về mọi thứ của Stephen Hawking, cũng là một cách kể chuyện...\n\nVì sao quan trọng?\nHọc lý thuyết nghe có vẻ triết học, rất nhiều người sẽ cảm thấy chán, nhưng với những người yêu thích nghệ thuật, muốn làm một thứ gì đó khác biệt, muốn học không chỉ để giỏi hơn mà còn để khám phá những gì chưa biết thì nền tảng là rất quan trọng.\nNhất là thời buổi AI, chúng ta rất dễ bị lạc trôi vào những câu chuyện của người khác nếu như không có một nền tảng vững chắc của riêng mình.",
         "cues": [
           {
             "t": 0,
@@ -37,17 +37,17 @@
       "id": "c2",
       "num": "Buổi 02",
       "title": "Dáng hình của câu chuyện",
-      "poster": "assets/roadmap/poster2.webp",
+      "poster": "assets/workshop/kh3-d.webp",
       "video": {
         "provider": "youtube",
-        "id": "t861TZCuC_A",
-        "title": "KMM FILM STUDIO | UCAN - Bạn có thể!",
+        "id": "_f3Muw14LXE",
+        "title": "Góc máy điện ảnh | Phân tích nghệ thuật kể chuyện",
         "aspect": 1.7777777777777777,
         "ui": "custom"
       },
       "script": {
         "scene": "Buổi 2: Vẽ ra câu chuyện, kể bằng những bức ảnh",
-        "vo": "Nếu câu chuyện của bạn có hình dáng, nó sẽ trông như thế nào? Biến một ý niệm trừu tượng thành hình ảnh, sinh vật hoặc đồ vật có cá tính.",
+        "vo": "Buổi này học cách kể chuyện. Bạn có thể kể bằng cách vẽ tranh, nặn tượng, quay video, chụp ảnh, âm nhạc...\n[art]\nTất cả đều bắt đầu từ một cảm nhận thuần tuý về thế giới mà Mori hay gọi là Phẩm Chất.\n\nChủ đề buổi học:\n- Thế nào là phẩm chất\n- Liên hệ Phẩm chất và các tác phẩm nổi tiếng thế giới\n- Phẩm chất và Góc nhìn cái nào có trước?\n- Các công thức nổi tiếng cho câu chuyện của bạn\n- Phân tích bản chất của công thức để tuỳ biến cho bạn\n...\nCác chủ đề này đều sẽ được biến hoá thành một trò chơi nào đó, đủ thú vị để vừa học vừa chơi.\n\nTại sao không học kỹ thuật ngay?\nMori dạy bản chất nghệ thuật kể chuyện, kỹ thuật là cái đi sau đó. AI có thể làm kỹ thuật tốt hơn con người rất nhiều và nhanh, nhưng chúng không có nghệ thuật, không thể cảm nhận cuộc sống để biến thành kỹ thuật. Kỹ thuật là những công cụ biểu hiện câu chuyện của bạn.\nVí dụ: Một số bài hát được tạo chỉ với 1-2 hợp âm. Người mới tập chơi đàn cũng có thể đánh được những hợp âm này, nhưng sáng tác ra bài hát thì không dễ, bạn phải có cảm xúc và câu chuyện.\n[music]",
         "cues": [
           {
             "t": 0,
@@ -72,7 +72,7 @@
       "id": "c3",
       "num": "Buổi 03",
       "title": "Ý tưởng hình thành dòng sông",
-      "poster": "assets/roadmap/poster3.webp",
+      "poster": "assets/workshop/kh5-d.webp",
       "video": {
         "provider": "youtube",
         "id": "-si_3gkTv5o",
@@ -81,8 +81,8 @@
         "ui": "custom"
       },
       "script": {
-        "scene": "Buổi 3: Quay phim, dựng phim, kế hoạch video",
-        "vo": "Một câu chuyện sẽ trở nên sống động nhờ hình ảnh, âm thanh và nhịp điệu. Quay phim, ngôn ngữ hình ảnh, dựng phim và đăng tải.",
+        "scene": "Buổi 3: Từ ý tưởng đến dự án của riêng bạn",
+        "vo": "Buổi này tập trung biến một ý tưởng cụ thể của bạn thành dự án. Bạn có thể thử viết một bài hát, một câu chuyện, một blog, nặn một bức tượng, xây dựng một nhân vật hoạt hình, làm một đoạn phim hoạt hình ngắn, làm vlog, làm video... Rất nhiều thứ bạn có thể làm, tuỳ vào sở thích và kỹ năng chuyên môn bạn đang có.\n\nTrên lớp sẽ học gì?\nCả buổi dành để bàn về dự án của bạn:\n- Ý tưởng này còn có thể hay ho hơn ở đâu?\n- Nó đang sao chép ở đâu? Cái gì là của bạn?\n- Cảm xúc có đang bị nhầm lẫn giữa các trạng thái?\n- Điểm nhìn có đang lẫn lộn?\n- Ý tưởng đã đủ cô đọng chưa?\n- Kế hoạch nào để thực hiện nó?\n\nMori học cách làm từ đâu?\nVòng xoáy sáng tạo của nhóm Lifelong Kindergarten (MIT Media Lab): Tưởng tượng, Làm, Chơi, Chia sẻ, Suy ngẫm, rồi lại tưởng tượng tiếp. Ý tưởng không cần hoàn hảo ngay, nó lớn lên qua từng vòng.\nThang phản hồi của Project Zero (Đại học Harvard), góp ý theo 4 bậc:\n- Làm rõ: hỏi để hiểu đúng điều bạn muốn kể\n- Trân trọng: chỉ ra những chỗ làm tốt\n- Băn khoăn: đưa ra chỗ còn mơ hồ\n- Gợi ý: đề xuất hướng thử, còn quyết định là của bạn\n\nVì sao quan trọng?\nĐiểm khác biệt của Mori là học offline, trực tiếp: những người cùng tần số tương tác với nhau, để nảy sinh những thứ mới vượt ra khỏi tư duy giới hạn của mỗi người riêng lẻ.",
         "cues": [
           {
             "t": 0,
@@ -103,7 +103,7 @@
       "id": "c4",
       "num": "Buổi 04",
       "title": "Câu chuyện của riêng mình",
-      "poster": "assets/roadmap/poster4.webp",
+      "poster": "assets/workshop/ty1-d.webp",
       "video": {
         "provider": "youtube",
         "id": "hxE_3eXLBa0",
@@ -113,7 +113,7 @@
       },
       "script": {
         "scene": "Buổi 4: Xem tác phẩm, trao đổi, khép lớp",
-        "vo": "Không giới hạn cách kể. Mỗi người chọn hình thức sáng tạo phù hợp nhất.",
+        "vo": "Buổi này chúng ta xem lại tác phẩm của mọi người. Cùng ngắm, cùng cảm nhận, và phân tích theo góc nhìn cá nhân của bạn. Không phải để tác phẩm đó tốt hơn, mà để học hỏi: học cách quan sát, nhìn ngắm và cảm thụ thế giới của tác giả.\n\n- Từng người giới thiệu tác phẩm của mình, theo bất kỳ hình thức nào\n- Cả lớp xem, nghe, lặng một chút trước khi nói\n- Mỗi người chia sẻ điều mình cảm nhận được\n- Tác giả kể điều mình muốn gửi gắm\n- Cùng nhìn lại hành trình bốn buổi và giữ kết nối sau lớp.\n\nAi cũng nhìn thế giới bằng một lăng kính riêng. Khi học cách nhìn bằng mắt của người khác, bạn có thêm chất liệu cho câu chuyện của chính mình.",
         "cues": [
           {
             "t": 0,

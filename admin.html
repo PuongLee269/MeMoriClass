@@ -506,7 +506,7 @@ var DOCS = [
           video: S.vid('Video (dán link YouTube hoặc Vimeo)', { req: 1, aspect: 1 }),
           script: S.grp('Kịch bản', {
             scene: T('Dòng cảnh (vd. Cảnh 1: …)', { req: 1, max: 120 }),
-            vo: S.area('Lời kể (VO)', { req: 1, rows: 5, max: 700 }),
+            vo: S.area('Nội dung trang kịch bản', { req: 1, rows: 24, max: 6000 }),
             cues: S.list('Phụ đề theo thời gian', S.grp('', {
               t: S.num('Giây bắt đầu', { min: 0, max: 86400, req: 1 }),
               text: T('Dòng phụ đề', { req: 1, max: 200 })

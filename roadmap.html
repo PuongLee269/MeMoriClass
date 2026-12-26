@@ -7,40 +7,56 @@
 <meta name="description" content="Bốn buổi của lớp kể chuyện Me.Mori.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <script src="assets/content-loader.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#080504;--ink:#fbefd5;--soft:#d9cbb0;--gold:#f3cf8e;--line:rgba(251,239,213,.22);--serif:"Newsreader",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#050b1c;--ink:#fbefd5;--soft:#d9cbb0;--gold:#f3cf8e;--line:rgba(251,239,213,.22);--serif:"Newsreader",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 15px/1.65 var(--sans)}
-body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(6,4,3,.84),rgba(6,4,3,.9)),url(assets/roadmap/bg.webp) center/cover no-repeat}
+body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:url(assets/roadmap/bg-night.webp) center/cover no-repeat}
+@media (max-aspect-ratio:3/4){body::before{background-image:url(assets/roadmap/bg-night-m.webp)}}
+h1,h2,.scene,.vo,.steps button,header a,.brand,h1,footer{text-shadow:0 1px 3px rgba(0,0,0,.85)}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 12px;padding:18px 0;border-bottom:1px solid var(--line)}
 .brand{font:500 24px/1 var(--serif)}
-header nav{display:flex;gap:26px;font-size:13px;font-weight:500;text-transform:uppercase}
-header nav a{display:inline-flex;align-items:center;min-height:44px}
+.cta{justify-self:end}
+footer .site{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin-bottom:16px;color:var(--ink);font-size:13px;font-weight:500;text-transform:uppercase}
+footer .site a{display:inline-flex;align-items:center;min-height:44px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;font-size:13px;font-weight:700}
 h1,h2{margin:0;font-family:var(--sans);letter-spacing:-.03em}
-h1{padding:20px 0 2px;font-size:clamp(2.2rem,4vw,2.8rem);font-weight:700;line-height:1.05}
-.stage{width:min(100%,max(640px,calc((100vh - 310px)*1.7778)));margin:0 auto}
-.steps{display:flex;gap:clamp(4px,3vw,32px);margin-bottom:14px}
+h1{text-align:center;white-space:nowrap;font-size:clamp(1.7rem,4vw,2.8rem);font-weight:700;line-height:1.05}
+.stage{padding-top:18px;width:min(100%,max(640px,calc((100vh - 200px)*1.7778)));margin:0 auto}
+.steps{display:flex;gap:clamp(4px,3vw,32px);margin-top:10px}
 .steps button{min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font:500 15px var(--sans);cursor:pointer}
 .steps button[aria-selected="true"]{color:var(--gold);border-bottom-color:var(--gold);font-weight:700}
 .steps button:hover{color:var(--gold)}
 .video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#000}
+.video img{display:block;width:100%;height:100%;object-fit:cover}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.text{padding-top:16px;max-width:760px}
+.text{margin:28px auto 0;max-width:820px;padding:clamp(28px,6vw,64px) clamp(22px,7vw,80px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") #fbf9f2;color:#1d1a16;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:"Cousine","Courier New",Courier,monospace}
+.text h2,.text p{text-shadow:none;font-family:inherit;letter-spacing:0}
 .num{display:none}
-h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;line-height:1.2}
-.scene{margin:10px 0 0;font-size:1.1rem;font-weight:500;line-height:1.5}
-.vo{margin:10px 0 0;color:var(--soft);font-size:15px;line-height:1.75}
+h2{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;line-height:1.4;text-transform:uppercase}
+.scene{margin:20px 0 0;font-size:1rem;font-weight:700;line-height:1.6}
+.vo{margin:6px 0 0;font-size:16px;line-height:1.75}
+.gap{height:20px;margin:0}
+.art{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.art figure{width:calc(20% - 8px);max-width:150px;margin:0;text-align:center;font-size:12px}
+.art img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+@media (max-width:600px){.art figure{width:calc(33.33% - 8px)}}
+.music{margin:20px 0 0}
+.music figcaption{margin-bottom:8px;font-weight:700}
+.music a{display:block;position:relative;max-width:380px}
+.music img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.music a::after{content:"▶";position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:42px;border-radius:10px;background:rgba(0,0,0,.75);color:#fff;display:flex;align-items:center;justify-content:center}
+.next{display:block;margin:36px 0 0 auto;min-height:44px;padding:10px 0;border:0;border-bottom:2px solid currentColor;background:none;color:inherit;font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;text-transform:uppercase;text-align:right;cursor:pointer}
+.vo.head{font-weight:700;text-transform:uppercase}
 footer{margin-top:clamp(56px,8vw,96px);padding:20px 0 110px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
 .np{margin-bottom:16px}
 @media (max-width:820px){
- header nav{order:3;width:100%;justify-content:space-between;gap:8px}
  .steps{justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -50,37 +66,50 @@ footer{margin-top:clamp(56px,8vw,96px);padding:20px 0 110px;border-top:1px solid
 <div class="wrap">
 <header>
  <span class="brand">Me.Mori</span>
- <nav aria-label="Trang"><a href="workshops/">Workshop</a><a href="community.html">Thư viện</a><a href="method.html">Phương pháp</a></nav>
+ <h1>Lộ trình</h1>
  <a class="cta" href="dangky.html">Đăng ký</a>
 </header>
 <main>
 <div class="stage">
-<h1>Lộ trình</h1>
+<div id="media"></div>
 <div class="steps" role="tablist" aria-label="Các buổi"></div>
 <div id="panel" role="tabpanel"></div>
 </div>
 </main>
-<footer><nav class="np" data-next-pages data-page="roadmap" aria-label="Trang gợi ý"></nav>Me.Mori Class</footer>
+<footer><nav class="site" aria-label="Trang"><a href="workshops/">Workshop</a><a href="community.html">Thư viện</a><a href="method.html">Phương pháp</a></nav>
+<nav class="np" data-next-pages data-page="roadmap" aria-label="Trang gợi ý"></nav>Me.Mori Class</footer>
 </div>
 <script>
 (function(){
-var DEF={"pageTitle": "Lộ trình Me.Mori", "chapters": [{"id": "c1", "num": "Buổi 01", "title": "Những sợi dây vô hình", "poster": "assets/roadmap/poster1.webp", "video": {"provider": "youtube", "id": "qHEqQn2xOlM", "title": "KMM FILM STUDIO | ĐỪNG CHỨNG KIẾN HÃY LÊN TIẾNG", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 1: Từ người xa lạ thành người đồng hành", "vo": "Điều gì kết nối chúng ta, ngay cả khi chưa biết tên nhau? Từ người xa lạ thành người đồng hành qua kể chuyện nhập vai.", "cues": [{"t": 0, "text": "Điều gì kết nối chúng ta,"}, {"t": 10, "text": "ngay cả khi chưa biết tên nhau?"}, {"t": 22, "text": "Từ người xa lạ thành người đồng hành qua kể chuyện nhập vai."}]}}, {"id": "c2", "num": "Buổi 02", "title": "Dáng hình của câu chuyện", "poster": "assets/roadmap/poster2.webp", "video": {"provider": "youtube", "id": "t861TZCuC_A", "title": "KMM FILM STUDIO | UCAN - Bạn có thể!", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 2: Vẽ ra câu chuyện, kể bằng những bức ảnh", "vo": "Nếu câu chuyện của bạn có hình dáng, nó sẽ trông như thế nào? Biến một ý niệm trừu tượng thành hình ảnh, sinh vật hoặc đồ vật có cá tính.", "cues": [{"t": 0, "text": "Nếu câu chuyện của bạn có hình dáng,"}, {"t": 8, "text": "nó sẽ trông như thế nào?"}, {"t": 14, "text": "Biến một ý niệm trừu tượng thành hình ảnh, sinh vật hoặc đồ vật có cá tính."}, {"t": 30, "text": "Rồi tự chọn ảnh, xâu chuỗi thành chuyện."}]}}, {"id": "c3", "num": "Buổi 03", "title": "Ý tưởng hình thành dòng sông", "poster": "assets/roadmap/poster3.webp", "video": {"provider": "youtube", "id": "-si_3gkTv5o", "title": "KMM FILM STUDIO |", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 3: Quay phim, dựng phim, kế hoạch video", "vo": "Một câu chuyện sẽ trở nên sống động nhờ hình ảnh, âm thanh và nhịp điệu. Quay phim, ngôn ngữ hình ảnh, dựng phim và đăng tải.", "cues": [{"t": 0, "text": "Một câu chuyện sẽ trở nên sống động"}, {"t": 12, "text": "nhờ hình ảnh, âm thanh và nhịp điệu."}, {"t": 26, "text": "Mang về kịch bản, storyboard và kế hoạch sản xuất."}]}}, {"id": "c4", "num": "Buổi 04", "title": "Câu chuyện của riêng mình", "poster": "assets/roadmap/poster4.webp", "video": {"provider": "youtube", "id": "hxE_3eXLBa0", "title": "Trailer phim Kẻ Mộng Mơ", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 4: Xem tác phẩm, trao đổi, khép lớp", "vo": "Không giới hạn cách kể. Mỗi người chọn hình thức sáng tạo phù hợp nhất.", "cues": [{"t": 0, "text": "Không giới hạn cách kể."}, {"t": 7, "text": "Mỗi người chọn hình thức sáng tạo phù hợp nhất."}, {"t": 14, "text": "Khép lớp, mở cộng đồng: tổng kết hành trình và tiếp tục kết nối."}]}}]};
+var DEF={"pageTitle": "Lộ trình Me.Mori", "chapters": [{"id": "c1", "num": "Buổi 01", "title": "Những sợi dây vô hình", "poster": "assets/workshop/kh2-d.webp", "video": {"provider": "youtube", "id": "oUXfLvYvF2g", "title": "Claude dựng video: Mình mất 5 tháng mới tìm ra điều quan trọng này", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 1: Nền tảng kết nối vạn vật", "vo": "Nội dung: Buổi này chúng ta sẽ học về bản chất của thực tại, để biết được nguồn gốc của câu chuyện trước khi kể bất cứ thứ gì. Lớp học thông qua thực hành và chơi game bằng phương pháp đào tạo tiên tiến gọi là \"Học qua trải nghiệm và trò chơi\".\n\nCác chủ đề của buổi 1 (tuỳ thuộc vào kiến thức của học viên sẽ chọn ra các chủ đề phù hợp)\n- Sự thật của sự thật không phải là sự thật?\n- Nguồn gốc của nghệ thuật kể chuyện\n- Sức mạnh của nghệ thuật kể chuyện\n- Tự do ý chí\n- Vòng lặp\n- Khuôn mẫu\n- Entropy\n- Năng lượng nội tại\n- Flow: Trạng thái dòng chảy\n\nNghe khô cứng khó quá?\nBạn đừng lo, những từ đó chỉ là định nghĩa đóng gói từ những công trình nghiên cứu, những học thuyết nổi tiếng. Nghe khó vì chúng ta có thể chưa từng đọc đến, nhưng nó lại rất gần gũi, thấy hằng ngày.\nVí dụ: Quả táo chín rồi mục rữa đó chính là quy tắc Entropy luôn tăng.\nHoặc là công trình về hố đen, Lý thuyết về mọi thứ của Stephen Hawking, cũng là một cách kể chuyện...\n\nVì sao quan trọng?\nHọc lý thuyết nghe có vẻ triết học, rất nhiều người sẽ cảm thấy chán, nhưng với những người yêu thích nghệ thuật, muốn làm một thứ gì đó khác biệt, muốn học không chỉ để giỏi hơn mà còn để khám phá những gì chưa biết thì nền tảng là rất quan trọng.\nNhất là thời buổi AI, chúng ta rất dễ bị lạc trôi vào những câu chuyện của người khác nếu như không có một nền tảng vững chắc của riêng mình.", "cues": [{"t": 0, "text": "Điều gì kết nối chúng ta,"}, {"t": 10, "text": "ngay cả khi chưa biết tên nhau?"}, {"t": 22, "text": "Từ người xa lạ thành người đồng hành qua kể chuyện nhập vai."}]}}, {"id": "c2", "num": "Buổi 02", "title": "Dáng hình của câu chuyện", "poster": "assets/workshop/kh3-d.webp", "video": {"provider": "youtube", "id": "_f3Muw14LXE", "title": "Góc máy điện ảnh | Phân tích nghệ thuật kể chuyện", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 2: Vẽ ra câu chuyện, kể bằng những bức ảnh", "vo": "Buổi này học cách kể chuyện. Bạn có thể kể bằng cách vẽ tranh, nặn tượng, quay video, chụp ảnh, âm nhạc...\n[art]\nTất cả đều bắt đầu từ một cảm nhận thuần tuý về thế giới mà Mori hay gọi là Phẩm Chất.\n\nChủ đề buổi học:\n- Thế nào là phẩm chất\n- Liên hệ Phẩm chất và các tác phẩm nổi tiếng thế giới\n- Phẩm chất và Góc nhìn cái nào có trước?\n- Các công thức nổi tiếng cho câu chuyện của bạn\n- Phân tích bản chất của công thức để tuỳ biến cho bạn\n...\nCác chủ đề này đều sẽ được biến hoá thành một trò chơi nào đó, đủ thú vị để vừa học vừa chơi.\n\nTại sao không học kỹ thuật ngay?\nMori dạy bản chất nghệ thuật kể chuyện, kỹ thuật là cái đi sau đó. AI có thể làm kỹ thuật tốt hơn con người rất nhiều và nhanh, nhưng chúng không có nghệ thuật, không thể cảm nhận cuộc sống để biến thành kỹ thuật. Kỹ thuật là những công cụ biểu hiện câu chuyện của bạn.\nVí dụ: Một số bài hát được tạo chỉ với 1-2 hợp âm. Người mới tập chơi đàn cũng có thể đánh được những hợp âm này, nhưng sáng tác ra bài hát thì không dễ, bạn phải có cảm xúc và câu chuyện.\n[music]", "cues": [{"t": 0, "text": "Nếu câu chuyện của bạn có hình dáng,"}, {"t": 8, "text": "nó sẽ trông như thế nào?"}, {"t": 14, "text": "Biến một ý niệm trừu tượng thành hình ảnh, sinh vật hoặc đồ vật có cá tính."}, {"t": 30, "text": "Rồi tự chọn ảnh, xâu chuỗi thành chuyện."}]}}, {"id": "c3", "num": "Buổi 03", "title": "Ý tưởng hình thành dòng sông", "poster": "assets/workshop/kh5-d.webp", "video": {"provider": "youtube", "id": "-si_3gkTv5o", "title": "KMM FILM STUDIO |", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 3: Từ ý tưởng đến dự án của riêng bạn", "vo": "Buổi này tập trung biến một ý tưởng cụ thể của bạn thành dự án. Bạn có thể thử viết một bài hát, một câu chuyện, một blog, nặn một bức tượng, xây dựng một nhân vật hoạt hình, làm một đoạn phim hoạt hình ngắn, làm vlog, làm video... Rất nhiều thứ bạn có thể làm, tuỳ vào sở thích và kỹ năng chuyên môn bạn đang có.\n\nTrên lớp sẽ học gì?\nCả buổi dành để bàn về dự án của bạn:\n- Ý tưởng này còn có thể hay ho hơn ở đâu?\n- Nó đang sao chép ở đâu? Cái gì là của bạn?\n- Cảm xúc có đang bị nhầm lẫn giữa các trạng thái?\n- Điểm nhìn có đang lẫn lộn?\n- Ý tưởng đã đủ cô đọng chưa?\n- Kế hoạch nào để thực hiện nó?\n\nMori học cách làm từ đâu?\nVòng xoáy sáng tạo của nhóm Lifelong Kindergarten (MIT Media Lab): Tưởng tượng, Làm, Chơi, Chia sẻ, Suy ngẫm, rồi lại tưởng tượng tiếp. Ý tưởng không cần hoàn hảo ngay, nó lớn lên qua từng vòng.\nThang phản hồi của Project Zero (Đại học Harvard), góp ý theo 4 bậc:\n- Làm rõ: hỏi để hiểu đúng điều bạn muốn kể\n- Trân trọng: chỉ ra những chỗ làm tốt\n- Băn khoăn: đưa ra chỗ còn mơ hồ\n- Gợi ý: đề xuất hướng thử, còn quyết định là của bạn\n\nVì sao quan trọng?\nĐiểm khác biệt của Mori là học offline, trực tiếp: những người cùng tần số tương tác với nhau, để nảy sinh những thứ mới vượt ra khỏi tư duy giới hạn của mỗi người riêng lẻ.", "cues": [{"t": 0, "text": "Một câu chuyện sẽ trở nên sống động"}, {"t": 12, "text": "nhờ hình ảnh, âm thanh và nhịp điệu."}, {"t": 26, "text": "Mang về kịch bản, storyboard và kế hoạch sản xuất."}]}}, {"id": "c4", "num": "Buổi 04", "title": "Câu chuyện của riêng mình", "poster": "assets/workshop/ty1-d.webp", "video": {"provider": "youtube", "id": "hxE_3eXLBa0", "title": "Trailer phim Kẻ Mộng Mơ", "aspect": 1.7777777777777777, "ui": "custom"}, "script": {"scene": "Buổi 4: Xem tác phẩm, trao đổi, khép lớp", "vo": "Buổi này chúng ta xem lại tác phẩm của mọi người. Cùng ngắm, cùng cảm nhận, và phân tích theo góc nhìn cá nhân của bạn. Không phải để tác phẩm đó tốt hơn, mà để học hỏi: học cách quan sát, nhìn ngắm và cảm thụ thế giới của tác giả.\n\n- Từng người giới thiệu tác phẩm của mình, theo bất kỳ hình thức nào\n- Cả lớp xem, nghe, lặng một chút trước khi nói\n- Mỗi người chia sẻ điều mình cảm nhận được\n- Tác giả kể điều mình muốn gửi gắm\n- Cùng nhìn lại hành trình bốn buổi và giữ kết nối sau lớp.\n\nAi cũng nhìn thế giới bằng một lăng kính riêng. Khi học cách nhìn bằng mắt của người khác, bạn có thêm chất liệu cho câu chuyện của chính mình.", "cues": [{"t": 0, "text": "Không giới hạn cách kể."}, {"t": 7, "text": "Mỗi người chọn hình thức sáng tạo phù hợp nhất."}, {"t": 14, "text": "Khép lớp, mở cộng đồng: tổng kết hành trình và tiếp tục kết nối."}]}}]};
+var ART=[['assets/roadmap/art-ve.png','Vẽ tranh'],['assets/roadmap/art-tuong.png','Nặn tượng'],['assets/roadmap/art-quay.png','Quay video'],['assets/roadmap/art-anh.png','Chụp ảnh'],['assets/roadmap/art-nhac.png','Âm nhạc']];
+var SONG='EdEMKdDpN6o';
+function vline(l){
+ if(l==='[art]'){var g=el('div','art');ART.forEach(function(a){var f=el('figure'),m=el('img');m.src=a[0];m.alt='';m.width=m.height=360;f.append(m,el('figcaption','',a[1]));g.append(f);});return g;}
+ if(l==='[music]'){var b=el('figure','music'),k=el('a'),t=el('img');k.href='https://youtu.be/'+SONG;k.target='_blank';k.rel='noopener';t.src='https://i.ytimg.com/vi/'+SONG+'/hqdefault.jpg';t.alt='Giữa những tháng năm vội vã';t.loading='lazy';k.append(t);b.append(el('figcaption','','♪ Giữa những tháng năm vội vã · Hùng Quân cover'),k);return b;}
+ return el('p',!l?'gap':l.length<40&&/\?$/.test(l)&&l[0]!=='-'?'vo head':'vo',l);
+}
+// Đang hiện hình minh hoạ; đổi thành true khi có video mới.
+var VIDEO=false;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
 MemoriContent.load('roadmap',DEF).then(function(C){
- var M=MemoriContent,panel=document.getElementById('panel'),steps=document.querySelector('.steps'),tabs=[];
+ var M=MemoriContent,panel=document.getElementById('panel'),media=document.getElementById('media'),steps=document.querySelector('.steps'),tabs=[];
  document.title=C.pageTitle||document.title;
  function show(i){
   var c=C.chapters[i],v=c.video||{},s=c.script||{},vim=v.provider==='vimeo';
   var id=vim?M.vimeoId(String(v.id)):M.youtubeId(String(v.id));
   var box=el('div','video'),text=el('div','text');
-  if(id){
+  if(!VIDEO){var im=el('img');im.src=c.poster;im.alt=c.title;box.append(im);}
+  else if(id){
    var start=v.start>0?Math.floor(v.start):0,f=el('iframe');
    f.src=vim?'https://player.vimeo.com/video/'+id+(start?'#t='+start+'s':''):'https://www.youtube.com/embed/'+id+'?rel=0&playsinline=1'+(start?'&start='+start:'');
    f.title=v.title||c.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
    box.append(f);
   }
-  text.append(el('h2','',c.title),el('p','scene',String(s.scene||'').replace(/^Buổi\s*\d+\s*:\s*/,'')),el('p','vo',s.vo));
-  panel.replaceChildren(box,text);
+  text.append(el('h2','',c.title),el('p','scene',String(s.scene||'').replace(/^Buổi\s*\d+\s*:\s*/,'')),...String(s.vo||'').split('\n').map(vline));
+  var next=C.chapters[i+1];
+  if(next){var nb=el('button','next',next.num.replace(/ 0/,' ')+' - '+next.title+' →');nb.type='button';nb.onclick=function(){pick(i+1);media.scrollIntoView();tabs[i+1].focus({preventScroll:true});};text.append(nb);}
+  media.replaceChildren(box);panel.replaceChildren(text);
   tabs.forEach(function(t,n){t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;});
   panel.setAttribute('aria-labelledby',tabs[i].id);
  }
