@@ -183,6 +183,20 @@ body.mopen .map-btn{visibility:hidden}
 .loader-flies i:nth-child(1){left:10%;top:60%;animation-delay:-.4s}.loader-flies i:nth-child(2){left:32%;top:20%;animation-delay:-1.2s}.loader-flies i:nth-child(3){left:52%;top:70%;animation-delay:-2s}.loader-flies i:nth-child(4){left:72%;top:30%;animation-delay:-.8s}.loader-flies i:nth-child(5){left:88%;top:65%;animation-delay:-2.6s}
 @keyframes lf{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(6px,-9px);opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.glint,.sp{display:none}.ff,.ff b{animation:none!important}}
+/* cảnh sơn dầu: giấy sáng, chữ mực đậm */
+#art .sheet{filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.inf{color:#1d2a2c;text-shadow:none}
+#cnt{color:#17363d;text-shadow:none}
+#cnt .rem{color:#a4480c;text-shadow:none}
+#cnt .sl,#cnt .cap{color:#17363d;text-shadow:none}
+#cnt .sl::before{background:#17363d;box-shadow:none}
+.cap2{color:#17363d;filter:none;text-shadow:none}
+.cap2 .hint{color:#17363d}
+#zone .gh{mix-blend-mode:multiply;filter:none}
+#zone::before{border-color:rgba(31,82,88,.55);box-shadow:none}
+#zone::after{border-color:rgba(31,82,88,.6)}
+#zone:hover::before,#zone:focus-visible::before,body.zone-hot #zone::before{border-color:#1f5258;box-shadow:0 0 26px rgba(31,82,88,.35),inset 0 0 34px rgba(31,82,88,.18)}
+body.stamped #zone::before{border-color:rgba(31,82,88,.15)}
 </style>
 <div id="root">
  <img id="under" alt="" aria-hidden="true">
@@ -236,6 +250,7 @@ MemoriContent.applySite(SITE,'#back');document.title=CC.pageTitle||document.titl
 const META={"bug":[172,64,435,352],"paper":[264,104,1476,896],"m_bug":[55,350,343,678],"m_paper":[9,539,931,1411]};
 const FOLIAGE={"f_tl":{"base":"fb_f_tl.webp","box":[0,0,523,231],"clusters":[{"f":"fc_f_tl_0.webp","x":427,"y":0,"w":90,"h":69,"ox":81,"oy":62,"near":true},{"f":"fc_f_tl_1.webp","x":215,"y":0,"w":160,"h":91,"ox":15,"oy":0,"near":true},{"f":"fc_f_tl_2.webp","x":46,"y":0,"w":181,"h":156,"ox":104,"oy":0,"near":true},{"f":"fc_f_tl_3.webp","x":0,"y":58,"w":129,"h":165,"ox":66,"oy":6,"near":true}]},"f_rm":{"base":"fb_f_rm.webp","box":[1475,458,196,211],"clusters":[{"f":"fc_f_rm_0.webp","x":1510,"y":464,"w":138,"h":66,"ox":113,"oy":7,"near":true},{"f":"fc_f_rm_1.webp","x":1482,"y":546,"w":148,"h":115,"ox":113,"oy":6,"near":true}]},"f_br":{"base":"fb_f_br.webp","box":[1360,670,311,271],"clusters":[{"f":"fc_f_br_0.webp","x":1569,"y":677,"w":102,"h":101,"ox":101,"oy":6,"near":true},{"f":"fc_f_br_1.webp","x":1385,"y":753,"w":205,"h":161,"ox":195,"oy":19,"near":true}]},"f_bl":{"base":"fb_f_bl.webp","box":[0,673,318,268],"clusters":[{"f":"fc_f_bl_0.webp","x":110,"y":679,"w":112,"h":90,"ox":13,"oy":6,"near":true},{"f":"fc_f_bl_1.webp","x":0,"y":688,"w":122,"h":84,"ox":114,"oy":6,"near":true},{"f":"fc_f_bl_2.webp","x":47,"y":712,"w":104,"h":151,"ox":93,"oy":35,"near":true},{"f":"fc_f_bl_3.webp","x":0,"y":789,"w":203,"h":127,"ox":146,"oy":6,"near":true},{"f":"fc_f_bl_4.webp","x":155,"y":834,"w":127,"h":107,"ox":7,"oy":41,"near":true},{"f":"fc_f_bl_5.webp","x":226,"y":876,"w":85,"h":65,"ox":6,"oy":54,"near":true}]},"m_f_tl":{"base":"fb_m_f_tl.webp","box":[0,0,566,390],"clusters":[{"f":"fc_m_f_tl_0.webp","x":494,"y":0,"w":72,"h":65,"ox":20,"oy":0,"near":true},{"f":"fc_m_f_tl_1.webp","x":210,"y":0,"w":125,"h":120,"ox":25,"oy":0,"near":true},{"f":"fc_m_f_tl_2.webp","x":412,"y":0,"w":72,"h":90,"ox":16,"oy":0,"near":true},{"f":"fc_m_f_tl_3.webp","x":323,"y":0,"w":101,"h":90,"ox":50,"oy":0,"near":true},{"f":"fc_m_f_tl_4.webp","x":93,"y":0,"w":157,"h":143,"ox":43,"oy":6,"near":true},{"f":"fc_m_f_tl_5.webp","x":326,"y":93,"w":115,"h":97,"ox":10,"oy":16,"near":true},{"f":"fc_m_f_tl_6.webp","x":4,"y":85,"w":113,"h":108,"ox":94,"oy":6,"near":true},{"f":"fc_m_f_tl_7.webp","x":265,"y":95,"w":101,"h":150,"ox":55,"oy":10,"near":true},{"f":"fc_m_f_tl_8.webp","x":168,"y":108,"w":110,"h":133,"ox":100,"oy":6,"near":true},{"f":"fc_m_f_tl_9.webp","x":104,"y":131,"w":118,"h":118,"ox":42,"oy":6,"near":true},{"f":"fc_m_f_tl_10.webp","x":77,"y":195,"w":102,"h":131,"ox":32,"oy":6,"near":true},{"f":"fc_m_f_tl_11.webp","x":0,"y":227,"w":109,"h":163,"ox":82,"oy":6,"near":true}]},"m_f_bt":{"base":"fb_m_f_bt.webp","box":[0,1227,941,445],"clusters":[{"f":"fc_m_f_bt_0.webp","x":0,"y":1227,"w":75,"h":119,"ox":0,"oy":6,"near":true},{"f":"fc_m_f_bt_1.webp","x":748,"y":1277,"w":193,"h":86,"ox":145,"oy":17,"near":true},{"f":"fc_m_f_bt_2.webp","x":0,"y":1307,"w":90,"h":96,"ox":70,"oy":7,"near":true},{"f":"fc_m_f_bt_3.webp","x":132,"y":1353,"w":108,"h":84,"ox":66,"oy":22,"near":true},{"f":"fc_m_f_bt_4.webp","x":800,"y":1348,"w":141,"h":119,"ox":84,"oy":6,"near":true},{"f":"fc_m_f_bt_5.webp","x":0,"y":1364,"w":63,"h":87,"ox":13,"oy":6,"near":true},{"f":"fc_m_f_bt_6.webp","x":50,"y":1371,"w":104,"h":88,"ox":81,"oy":11,"near":true},{"f":"fc_m_f_bt_7.webp","x":42,"y":1421,"w":94,"h":114,"ox":21,"oy":6,"near":true},{"f":"fc_m_f_bt_8.webp","x":689,"y":1406,"w":134,"h":136,"ox":123,"oy":22,"near":true},{"f":"fc_m_f_bt_9.webp","x":0,"y":1438,"w":68,"h":144,"ox":8,"oy":7,"near":true},{"f":"fc_m_f_bt_10.webp","x":95,"y":1422,"w":126,"h":188,"ox":56,"oy":7,"near":true},{"f":"fc_m_f_bt_11.webp","x":770,"y":1451,"w":171,"h":117,"ox":133,"oy":6,"near":true},{"f":"fc_m_f_bt_12.webp","x":192,"y":1465,"w":150,"h":92,"ox":10,"oy":57,"near":true},{"f":"fc_m_f_bt_13.webp","x":600,"y":1456,"w":163,"h":121,"ox":19,"oy":44,"near":true},{"f":"fc_m_f_bt_14.webp","x":422,"y":1493,"w":241,"h":170,"ox":202,"oy":38,"near":true},{"f":"fc_m_f_bt_15.webp","x":107,"y":1542,"w":327,"h":130,"ox":78,"oy":20,"near":true},{"f":"fc_m_f_bt_16.webp","x":662,"y":1528,"w":131,"h":91,"ox":96,"oy":7,"near":true},{"f":"fc_m_f_bt_17.webp","x":569,"y":1599,"w":121,"h":73,"ox":78,"oy":6,"near":true}]}};
 const FOL_D=['f_tl','f_rm','f_br','f_bl'],FOL_P=['m_f_tl','m_f_bt'];
+const SPRIGS={"land":[{"f":"v2/d/f_tl.webp","box":[-45,-25,540,236],"o":[16,224],"a":0.9},{"f":"v2/d/f_rm.webp","box":[1509,450,190,170],"o":[180,162],"a":1.6},{"f":"v2/d/f_br.webp","box":[1401,714,310,265],"o":[264,257],"a":1.1},{"f":"v2/d/f_bl.webp","box":[-30,712,300,259],"o":[42,254],"a":1.1}],"port":[{"f":"v2/p/m_f_tl.webp","box":[-45,-20,540,376],"o":[16,361],"a":0.9},{"f":"v2/p/m_f_bt.webp","box":[-35,1276,1010,436],"o":[505,436],"a":0.35}]};
 const MODES={
  land:{W:1671,H:941,seal:[1224,674],zone:270,imp:254,glow:.85,ghost:245,cnt:{x:572,y:782,w:130,h:42,fs:38},cap:{x:720,y:800,w:620,fs:24},lab:{x:1224,y:808,w:380,fs:24},
   inf:{x:400,y:529,w:560,fs:30,lh:1.45},
@@ -282,22 +297,20 @@ function build(m){
  const P=m==='port',dir=P?'assets/register/p/':(small?'assets/register/m/':'assets/register/d/'),pf=P?'m_':'';
  art.style.width=ui.style.width=M.W+'px';art.style.height=ui.style.height=M.H+'px';
  art.classList.remove('lb','gust');
- const bg=mk('img','bg','',[0,0,M.W,M.H],dir+'bg.webp?v=4');under.src=dir+'bg.webp?v=4';
+ const v2=P?'assets/register/v2/p/':'assets/register/v2/d/';
+ const bg=mk('img','bg','',[0,0,M.W,M.H],v2+'bg.webp');under.src=v2+'bg.webp';
  fireflies(m);
- mk('img',null,'',wh(pf+'paper'),dir+pf+'paper.webp?v=9');
- M.txt.forEach(([n,x,y,w,h])=>mk('img',null,'txt',[x,y,w,h],dir+(P?'ms_':'s_')+n+'.webp?v=8'));
- const c0=M.seal,iw=M.imp;imp=mk('img','imprint','',[c0[0]-iw/2,c0[1]-iw/2,iw,iw],'assets/register/imprint.webp');
- {const w=453*(P?.715:.78)*M.glow,h=400*(P?.85:.92)*M.glow;glow=mk('img','glow','',[c0[0]-w/2,c0[1]-h/2,w,h],'assets/register/d/seal.webp')}
+ mk('img',null,'sheet',wh(pf+'paper'),v2+pf+'paper.webp');
+ M.txt.forEach(([n,x,y,w,h])=>mk('img',null,'txt',[x,y,w,h],v2+(P?'ms_':'s_')+n+'.webp'));
+ const c0=M.seal,iw=M.imp;imp=mk('img','imprint','',[c0[0]-iw/2,c0[1]-iw/2,iw,iw],'assets/register/v2/imprint.webp');
+ {const w=453*(P?.715:.78)*M.glow,h=400*(P?.85:.92)*M.glow;glow=mk('img','glow','',[c0[0]-w/2,c0[1]-h/2,w,h],'assets/register/v2/d/seal.webp')}
  const rs=M.zone*.85;mk('div','ripple','lay',[M.seal[0]-rs/2,M.seal[1]-rs/2,rs,rs*.92]);
  const gl=mk('div','glints','lay',[0,0,0,0]);
  M.glints.forEach((p,i)=>{const g=document.createElement('i');g.className='glint';g.style.left=p[0]+'px';g.style.top=p[1]+'px';g.style.setProperty('--d',(3.2+(i*1.13)%2.8).toFixed(2)+'s');g.style.setProperty('--dl',(-i*1.7).toFixed(1)+'s');gl.appendChild(g)});
  const bn=P?'m_bug':'bug',bb=META[bn];
  const bug=mk('img',null,'bug',[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]],dir+bn+'.webp');bug.style.transformOrigin=M.bugPivot;
- for(const id of (P?FOL_P:FOL_D)){const f=FOLIAGE[id],fd=P?'assets/register/p/':(small?'assets/register/m/':'assets/register/d/');
-  mk('img',null,'fb',f.box,fd+f.base);                       // cành và phần tối: đứng yên
-  f.clusters.forEach((c,i)=>{const e=mk('img',null,'leaf',[c.x,c.y,c.w,c.h],fd+c.f);               // mỗi lá có gốc xoay riêng
-   const big=Math.sqrt(c.w*c.h)/160,a=(rnd(.5,1.1)/Math.max(1,big*.8));
-   e.style.cssText+=';--ox:'+c.ox+'px;--oy:'+c.oy+'px;--a:'+a.toFixed(2)+';--k:'+(a*.45).toFixed(2)+';--p:'+rnd(2.2,4).toFixed(2)+'s;--dl:-'+rnd(0,4).toFixed(2)+'s'})}
+ SPRIGS[m].forEach(c=>{const e=mk('img',null,'leaf',c.box,'assets/register/'+c.f);     // mỗi cành đung đưa quanh gốc
+  e.style.cssText+=';--ox:'+c.o[0]+'px;--oy:'+c.o[1]+'px;--a:'+c.a+';--k:'+(c.a*.3).toFixed(2)+';--p:'+rnd(3,4.6).toFixed(2)+'s;--dl:-'+rnd(0,4).toFixed(2)+'s'});
  // UI: số đếm là chữ thật, dòng chữ phụ, vùng đóng dấu
  const c=M.cnt;
  const cnt=document.createElement('p');cnt.id='cnt';cnt.style.cssText='left:'+(c.x-c.w/2)+'px;top:'+(c.y-c.h/2)+'px;width:'+c.w+'px;height:'+c.h+'px;--cs:'+c.fs+'px';
@@ -308,11 +321,11 @@ function build(m){
  inf.innerHTML=CONFIG.paper.lines.map(t=>'<p>'+E(t)+'</p>').join('');ui.appendChild(inf);
  zone=document.createElement('button');zone.id='zone';zone.type='button';zone.setAttribute('aria-label','Đóng dấu để gửi đăng ký');
  const z=M.zone;zone.style.cssText='left:'+(M.seal[0]-z/2)+'px;top:'+(M.seal[1]-z/2)+'px;width:'+z+'px;height:'+z+'px';ui.appendChild(zone);
- const gw=M.ghost,gb=[M.seal[0]-gw/2,M.seal[1]-gw/2,gw,gw],g=document.createElement('img');g.className='gh';g.alt='';g.src='assets/register/imprint.webp';g.draggable=false;
+ const gw=M.ghost,gb=[M.seal[0]-gw/2,M.seal[1]-gw/2,gw,gw],g=document.createElement('img');g.className='gh';g.alt='';g.src='assets/register/v2/imprint.webp';g.draggable=false;
  g.style.cssText='left:'+(gb[0]-(M.seal[0]-z/2))+'px;top:'+(gb[1]-(M.seal[1]-z/2))+'px;width:'+gb[2]+'px;height:'+gb[3]+'px';zone.appendChild(g);
  const lb=document.createElement('p');lb.className='zl';lb.id='zlab';lb.textContent=fine?CONFIG.zoneLabelDesk:CONFIG.zoneLabelTouch;lb.setAttribute('aria-hidden','true');
  lb.style.cssText='left:'+(M.lab.x-M.lab.w/2)+'px;top:'+M.lab.y+'px;width:'+M.lab.w+'px;--zf:'+M.lab.fs+'px';if(!lb.textContent)lb.style.display='none';ui.appendChild(lb);
- const gsw=SS/K;const gs=document.createElement('div');gs.id='gs';gs.setAttribute('aria-hidden','true');gs.innerHTML='<img alt="" src="assets/register/stamp.webp">';
+ const gsw=SS/K;const gs=document.createElement('div');gs.id='gs';gs.setAttribute('aria-hidden','true');gs.innerHTML='<img alt="" src="assets/register/v2/stamp.webp">';
  gs.style.cssText='width:'+gsw+'px;height:'+gsw+'px;left:'+(M.seal[0]-HX*gsw)+'px;top:'+(M.seal[1]-HY*gsw)+'px';ui.appendChild(gs);
  gs.addEventListener('animationend',()=>gs.classList.remove('on'));
  zone.addEventListener('click',doStamp);
@@ -384,7 +397,7 @@ const HX=.558,HY=.717;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let mouse=null,parked=true,busy=false,overInput=false,ready=false,stamped=false,inZone=false,kb=false;
 if(fine)document.body.classList.add('stampcur');
-stampImg.src='assets/register/stamp.webp';stampImg.addEventListener('error',()=>{stampImg.style.visibility='hidden'});
+stampImg.src='assets/register/v2/stamp.webp';stampImg.addEventListener('error',()=>{stampImg.style.visibility='hidden'});
 let cur=null,tilt=0,rafS=0,mopen=false;
 function apply(x,y){stamp.style.transform='translate3d('+(x-HX*SS).toFixed(1)+'px,'+(y-HY*SS).toFixed(1)+'px,0)'}
 function updateShow(){ // chuột trong ô, đang đóng dấu, hoặc đang chọn ô bằng bàn phím

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đăng ký Workshop | Me.Mori Class</title>
+<link href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#231c16;--soft:#4d4035;--line:#dfd3c2;--paper:#ffffff;--accent:#783a22;--bg:#ffffff;--sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -61,6 +62,17 @@ footer{margin-top:18px;font-size:12px;line-height:1.6;text-align:center;color:va
 [hidden]{display:none!important}
 .help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
 .help a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit}
+/* Nền rừng đêm, khung giấy kịch bản */
+html{background:#050b1c}
+body{background:transparent}
+body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:url(assets/bg/nui-da-bac.webp) center/cover no-repeat}
+@media (max-aspect-ratio:3/4){body::before{background-image:url(assets/bg/nui-da-bac-m.webp)}}
+header{border-bottom-color:rgba(251,239,213,.22);color:#fbefd5;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+header #back{color:#f3cf8e}
+header a:focus-visible{outline-color:#f3cf8e}
+.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") #fbf9f2;border:0;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+h1,#info{font-family:"Cousine","Courier New",Courier,monospace;letter-spacing:0}
+h1{font-size:clamp(1.35rem,5vw,1.8rem);text-transform:uppercase;line-height:1.35}
 </style>
 </head>
 <body>
