@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <script src="assets/content-loader.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#050b1c;--ink:#fbefd5;--soft:#d9cbb0;--gold:#f3cf8e;--line:rgba(251,239,213,.22);--serif:"Newsreader",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#050b1c;--ink:#fbefd5;--soft:#d9cbb0;--gold:#f3cf8e;--line:rgba(251,239,213,.22);--serif:"Newsreader","Times New Roman",serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 15px/1.65 var(--sans)}
@@ -61,6 +61,8 @@ footer{margin-top:clamp(56px,8vw,96px);padding:20px 0 110px;border-top:1px solid
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 header{padding-right:84px!important}/* chừa chỗ nút bản đồ góc phải */
+header a{white-space:nowrap}
+@media(max-width:360px){header{gap:4px!important;padding-right:76px!important}header a{padding-left:10px!important;padding-right:10px!important}header h1{font-size:19px!important}}
 </style>
 </head>
 <body>

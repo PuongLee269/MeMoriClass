@@ -34,7 +34,7 @@
       --cursor-x: -1000px;
       --cursor-y: -1000px;
       --aura-size: clamp(150px, 18vw, 250px);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Times New Roman",serif;
     }
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; }
@@ -74,7 +74,7 @@
     .brand-mark { left:2.7%; top:2.8%; width:12%; height:9%; pointer-events:none; }
     .brand-mark:not([data-compact="true"]) { transform:translate(calc(28px * var(--art-scale)),calc(30px * var(--art-scale))); }
     .brand-label { display:flex; flex-direction:column; align-items:flex-start; gap:0; font-family:"Oooh Baby","Segoe Script","Brush Script MT",cursive; font-size:calc(46px * var(--art-scale)); font-weight:400; line-height:.78; color:#f8ebcb; white-space:nowrap; }
-    .brand-label small { align-self:center; margin-left:22%; font:normal calc(9px * var(--art-scale))/1.4 Georgia,serif; letter-spacing:.45em; }
+    .brand-label small { align-self:center; margin-left:22%; font:normal calc(9px * var(--art-scale))/1.4 "Times New Roman",serif; letter-spacing:.45em; }
     .brand-mark[data-compact="true"] { left:10px!important; top:16px!important; right:auto!important; width:110px!important; height:42px!important; }
     .brand-mark[data-compact="true"] .brand-label { font-size:34px; line-height:.78; padding-left:10px; }
     .brand-mark[data-compact="true"] .brand-label small { font-size:7px; margin-left:30%; }
@@ -91,7 +91,7 @@
       position:relative; z-index:2; border: 0; outline: 0; color: #fff2d2; background: transparent;
       margin-top:calc(-10px * var(--art-scale)); font:max(16px, calc(18px * var(--art-scale)))/1.35 "Segoe UI",Arial,sans-serif; letter-spacing:normal; caret-color: var(--gold); text-shadow:0 1px 5px #0b1715;
     }
-    .question-form input::placeholder { color:#e4ddc8d0; opacity:1; font:max(16px, calc(19px * var(--art-scale))) Georgia,"Times New Roman",serif; letter-spacing:normal; transition:color .25s ease,text-shadow .25s ease; }
+    .question-form input::placeholder { color:#e4ddc8d0; opacity:1; font:max(16px, calc(19px * var(--art-scale))) "Times New Roman",serif; letter-spacing:normal; transition:color .25s ease,text-shadow .25s ease; }
     .question-form:hover input::placeholder,.question-form:focus-within input::placeholder { color:#fff5db; text-shadow:0 0 8px #fff1c9,0 0 18px #f2cb776e; }
     .send { position:relative; z-index:2; display:grid; place-items:center; justify-self:end; width:42px; height:44px; padding:0; border:0; color:#f3d998; background:transparent; cursor:pointer; transition:transform .2s ease,color .2s ease,filter .2s ease; }
     .send svg { width:30px; height:30px; filter:drop-shadow(0 1px 3px #07120f); transition:filter .2s ease; }
@@ -152,7 +152,7 @@
     .loader.is-done { opacity:0; visibility:hidden; }
     .loader-inner { display:grid; justify-items:center; gap:14px; padding:0 24px; text-align:center; }
     .loader-logo { display:flex; flex-direction:column; align-items:center; font:400 clamp(44px,8vw,64px)/.8 "Oooh Baby","Segoe Script",cursive; color:#f8ebcb; text-shadow:0 0 18px #ffd98a40; }
-    .loader-logo small { margin-top:10px; font:400 10px/1 Georgia,serif; letter-spacing:.5em; }
+    .loader-logo small { margin-top:10px; font:400 10px/1 "Times New Roman",serif; letter-spacing:.5em; }
     .loader-text { margin:4px 0 0; font:400 14px/1.4 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif; color:#d9cfae; }
     .loader-track { width:min(220px,60vw); height:2px; border-radius:2px; background:#f4e7c41f; overflow:hidden; }
     .loader-track span { display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(.04); background:linear-gradient(90deg,#d9c27a,#fff3c8); box-shadow:0 0 8px #ffd98a; transition:transform .4s ease; }

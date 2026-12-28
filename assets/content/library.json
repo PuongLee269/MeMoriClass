@@ -2,6 +2,78 @@
  "pageTitle": "Thư viện | Me.Mori Class",
  "posts": [
   {
+   "id": "the-odyssey",
+   "title": "The Odyssey: tác phẩm điện ảnh hay nhất 2026",
+   "by": "Me.mori Class · 21/07/2026",
+   "text": "Tip xem phim dành cho người xem lần đầu: 1.Nếu bạn không biết về thần thoại Hy Lạp, chúc mừng bạn, bạn có thể thưởng…",
+   "image": "assets/library/the-odyssey.webp",
+   "href": "bai-viet.html?id=the-odyssey"
+  },
+  {
+   "id": "dong-song-ra-bien",
+   "title": "Khi mọi dòng sông đều đổ ra biển lớn",
+   "by": "Me.mori Class · 20/05/2026",
+   "text": "“Chỗ anh có một con sông, anh không biết tên nhưng nó gắn liền với những kỷ niệm đẹp của anh và bố.",
+   "image": "assets/library/dong-song-ra-bien.webp",
+   "href": "bai-viet.html?id=dong-song-ra-bien"
+  },
+  {
+   "id": "chu-vit-va-nhung-vien-da",
+   "title": "Chú vịt và những viên đá",
+   "by": "Me.mori Class · 18/05/2026",
+   "text": "Câu chuyện hay về hành trình của một chú Vịt thích tự do.",
+   "image": "assets/library/chu-vit-va-nhung-vien-da.webp",
+   "href": "bai-viet.html?id=chu-vit-va-nhung-vien-da"
+  },
+  {
+   "id": "ky-luat-cam-hung",
+   "title": "Cách kỷ luật cảm hứng",
+   "by": "Me.mori Class · 15/05/2026",
+   "text": "Cảm hứng khác với động lực, cảm xúc, nó đến từ bên ngoài, nó ngẫu nhiên xuất hiện bất cứ khi nào: có thể là lúc bạn…",
+   "image": "assets/library/ky-luat-cam-hung.webp",
+   "href": "bai-viet.html?id=ky-luat-cam-hung"
+  },
+  {
+   "id": "bay-gio-toi",
+   "title": "7h tối, câu chuyện vẫn còn",
+   "by": "Me.mori Class · 11/05/2026",
+   "text": "7h tối, câu chuyện vẫn còn nhưng buổi Workshop đã phải kết thúc.",
+   "image": "assets/library/bay-gio-toi.webp",
+   "href": "bai-viet.html?id=bay-gio-toi"
+  },
+  {
+   "id": "khoi-hinh-cau-chuyen",
+   "title": "Workshop: Khối hình của những câu chuyện",
+   "by": "Me.mori Class · 02/05/2026",
+   "text": "Workshop: KHỐI HÌNH CỦA NHỮNG CÂU CHUYỆN tiếp tục mở 2 buổi cuối cùng nhé -----",
+   "image": "assets/library/khoi-hinh-cau-chuyen.webp",
+   "href": "bai-viet.html?id=khoi-hinh-cau-chuyen"
+  },
+  {
+   "id": "bai-hoc-thanh-cong",
+   "title": "Bài học thành công bị lãng quên",
+   "by": "Me.mori Class · 13/04/2026",
+   "text": "Trời thu mát mẻ, ông bố dắt theo cậu con trai đi leo núi. Ông bố định rằng thông qua việc leo núi để dạy con về bài học…",
+   "image": "assets/library/bai-hoc-thanh-cong.webp",
+   "href": "bai-viet.html?id=bai-hoc-thanh-cong"
+  },
+  {
+   "id": "gia-tri-khong-do-bang-tap-de",
+   "title": "Giá Trị Không Đo Bằng Tạp Dề",
+   "by": "Me.mori Class · 06/04/2026",
+   "text": "Tiêu đề hay nhỉ, đó là tên một cuốn sách mình vô tình thấy khi đang tìm kiếm gì đó hay ho.",
+   "image": "assets/library/gia-tri-khong-do-bang-tap-de.webp",
+   "href": "bai-viet.html?id=gia-tri-khong-do-bang-tap-de"
+  },
+  {
+   "id": "chanh-niem",
+   "title": "Chánh niệm: Bộ lọc thông tin mạnh nhất của người làm sáng tạo",
+   "by": "Me.mori Class · 04/04/2026",
+   "text": "Vẽ cạnh bờ suối khác hẳn vẽ trong lớp học.",
+   "image": "assets/library/chanh-niem.webp",
+   "href": "bai-viet.html?id=chanh-niem"
+  },
+  {
    "id": "tra-an-g",
    "title": "@tra.an.g",
    "by": "Sáng tạo nội dung",
