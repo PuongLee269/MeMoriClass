@@ -95,6 +95,7 @@ dialog button{position:absolute;z-index:2;width:48px;height:48px;border:0;border
 .x{top:max(8px,env(safe-area-inset-top,0px));right:10px}
 .prev,.next{bottom:max(8px,env(safe-area-inset-bottom,0px))}.prev{left:calc(50% - 60px)}.next{left:calc(50% + 12px)}
 @media (max-width:720px){.intro{grid-template-columns:1fr}.n4,.n5,.n3{grid-template-columns:1fr 1fr}.n5 .shot:first-child,.n3 .shot:first-child{grid-row:auto;aspect-ratio:4/3}.tall.n5 .shot:first-child,.tall.n3 .shot:first-child{aspect-ratio:4/5}}
+header{padding-right:84px!important}/* chừa chỗ nút bản đồ góc phải */
 </style>
 </head>
 <body>
@@ -192,6 +193,6 @@ document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEv
  if(history.length>1&&document.referrer.indexOf(location.origin+'/khampha')===0){e.preventDefault();history.back();}
 });});
 </script>
-<script src="assets/map-btn.js" defer data-corner="br"></script>
+<script src="assets/map-btn.js" defer></script>
 </body>
 </html>

@@ -131,6 +131,7 @@ h3{margin:0;font:400 1.7rem/1.25 var(--serif)}
 .link .by{margin-top:0}
 @media (max-width:720px){.posts{grid-template-columns:1fr}h1.page{font-size:clamp(3rem,15vw,4.6rem)}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/bg/giay-la.webp) center/cover;pointer-events:none}
+header{padding-right:84px!important}/* chừa chỗ nút bản đồ góc phải */
 </style>
 </head>
 <body>
@@ -160,6 +161,6 @@ MemoriContent.load('library',DEF,{replace:['posts','links']}).then(function(C){
 });
 })();
 </script>
-<script src="assets/map-btn.js" defer data-corner="br"></script>
+<script src="assets/map-btn.js" defer></script>
 </body>
 </html>

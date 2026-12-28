@@ -122,6 +122,7 @@ figcaption{padding-top:8px;font:400 1.1rem/1.35 var(--serif);color:var(--soft)}
 @media (max-width:720px){.g-step{grid-template-columns:1fr 1fr}}
 .g-step.lit{grid-template-columns:repeat(5,1fr)}
 @media (max-width:720px){.g-step.lit{grid-template-columns:1fr 1fr}.g-step.lit figure:last-child{grid-column:1/-1}}
+header{padding-right:84px!important}/* chừa chỗ nút bản đồ góc phải */
 </style>
 </head>
 <body>
@@ -195,6 +196,6 @@ document.querySelectorAll('a[href^="khampha.html"]').forEach(function(a){a.addEv
  if(history.length>1&&document.referrer.indexOf(location.origin+'/khampha')===0){e.preventDefault();history.back();}
 });});
 </script>
-<script src="assets/map-btn.js" defer data-corner="br"></script>
+<script src="assets/map-btn.js" defer></script>
 </body>
 </html>

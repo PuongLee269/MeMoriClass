@@ -351,7 +351,7 @@
   </script>
   <noscript><style>.loader, .load-bar { display: none; }</style></noscript>
   <main class="scene" aria-label="Me.Mori Class — cuộc trò chuyện bên rừng">
-    <img class="artwork" src="assets/paper/forest2/composite.webp" alt="Bọ cánh cứng nhỏ bên hồ trong khu rừng đêm, dưới ánh trăng." fetchpriority="high">
+    <img class="artwork" src="assets/paper/v4/composite.webp" alt="Bọ cánh cứng nhỏ bên hồ trong khu rừng đêm, dưới ánh trăng." fetchpriority="high">
     <div class="forest-paper" aria-hidden="true"></div>
     <div class="load-bar" aria-hidden="true"></div>
     <div class="pointer-glow" aria-hidden="true"></div>
@@ -775,25 +775,20 @@
       const paper = window.PaperScene && !lightMode ? PaperScene.create(document.querySelector('.forest-paper'), {
         width: 1672, height: 941,
         layers: [
-          { src:'assets/paper/forest3/back.webp', x:0, y:0, w:1672, h:941, depth:0 },
-          { src:'assets/paper/forest3/front-trunks.webp', x:0, y:0, w:1672, h:941, depth:0.25 },
-          { src:'assets/paper/forest3/02-trees-left-twigs.webp', x:94, y:0, w:121, h:415, ox:120, oy:520, depth:0.25, sway:{ amp:0.45, period:6.2, bend:0.5, gust:1.1 } },
-          { src:'assets/paper/forest3/03-trees-right-twigs.webp', x:1334, y:0, w:239, h:416, ox:1560, oy:520, depth:0.25, sway:{ amp:0.45, period:6.6, bend:0.5, gust:1.1 } },
-          { src:'assets/paper/forest3/lake-water.webp', x:205, y:701, w:845, h:176, depth:.2, className:'lake-ripple' },
-          { src:'assets/paper/forest3/lake-still.webp', x:70, y:351, w:1151, h:526, depth:.2 },
-          { src:'assets/bo/bank-clean.webp', x:0, y:17, w:1672, h:924, depth:0.5 },
-          { src:'assets/paper/forest3/fg-shade.webp', x:0, y:310, w:1672, h:631, depth:.5 },
-          { src:'assets/paper/forest3/08-overhead-leaves.webp', x:495, y:0, w:704, h:211, ox:850, oy:-40, depth:0.45, shadow:true, sway:{ amp:0.45, period:8, bend:0.55 } },
-          { src:'assets/paper/forest3/09-foreground-left.webp', x:0, y:332, w:585, h:609, ox:150, oy:980, depth:1, sway:{ amp:0.5, period:7.5, bend:0.7 } },
-          { src:'assets/paper/forest3/10-foreground-bottom.webp', x:580, y:729, w:697, h:212, ox:930, oy:990, depth:0.9, sway:{ amp:0.45, period:5.6, bend:0.75 } },
-          { src:'assets/paper/forest3/11-foreground-right.webp', x:1217, y:728, w:455, h:213, ox:1500, oy:990, depth:0.9, sway:{ amp:0.5, period:6.4, bend:0.7 } }
+          { src:'assets/paper/v4/nen.webp', x:0, y:0, w:1672, h:941, depth:0 },
+          { src:'assets/paper/v4/cay-trai.webp', x:0, y:0, w:609, h:424, depth:0.3, ox:0, oy:900, sway:{ amp:0.3, period:9, bend:0.35 } },
+          { src:'assets/paper/v4/cay-phai.webp', x:1031, y:0, w:641, h:451, depth:0.3, ox:1672, oy:900, sway:{ amp:0.3, period:9.6, bend:0.35 } },
+          { src:'assets/paper/v4/la-tren.webp', x:290, y:0, w:778, h:222, depth:0.45, shadow:true, ox:850, oy:-40, sway:{ amp:0.45, period:8, bend:0.55 } },
+          { src:'assets/paper/v4/go.webp', x:472, y:406, w:1214, h:599, depth:0.5 },
+          { src:'assets/paper/v4/bui-duoi.webp', x:150, y:690, w:575, h:269, depth:0.9, ox:420, oy:990, sway:{ amp:0.45, period:5.6, bend:0.75 } },
+          { src:'assets/paper/v4/bui-trai.webp', x:0, y:390, w:572, h:565, depth:1, ox:0, oy:390, sway:{ amp:0.5, period:7.5, bend:0.7 } }
         ],
         onProgress: p => { loadBar.style.transform = `scaleX(${p})`; loaderBar.style.transform = `scaleX(${Math.max(.04, p)})`; },
         glows: [[317,297],[337,541],[342,617],[927,602],[831,662],[1255,393],[1417,589],[1527,278],[1574,757],[1473,815]]
       }) : null;
       if (paper) {
         paper.ready.then(() => { paperReady = true; }).catch(() => { paperFailed = true; });
-        paper.follow(document.querySelector('.beetle-head'), 'bank-clean'); // Bọ moves with the bank he stands on
+        paper.follow(document.querySelector('.beetle-head'), 'v4/go'); // Bọ moves with the bank he stands on
         PaperScene.linkTransitions(paper);
       } else {
         loadBar.remove();

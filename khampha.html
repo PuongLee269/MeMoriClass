@@ -80,6 +80,7 @@ footer{margin-top:clamp(84px,11vw,150px);padding:28px 0 40px;border-top:1px soli
  footer{margin-top:56px;padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+header{padding-right:84px!important}/* chừa chỗ nút bản đồ góc phải */
 </style>
 </head>
 <body>
@@ -137,6 +138,6 @@ CATS.forEach(function(c,n){
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
 })();
 </script>
-<script src="assets/map-btn.js" defer data-corner="br"></script>
+<script src="assets/map-btn.js" defer></script>
 </body>
 </html>
