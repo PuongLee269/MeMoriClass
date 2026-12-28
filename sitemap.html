@@ -92,14 +92,14 @@ const POLYS=[{"pts":[[1133,72],[1115,56],[1086,44],[1074,32],[1021,9],[955,14],[
 // pt: toạ độ thiết kế 1670x942. icon: [file, cx, cy, w, h]. lbl: [x,y,rot,size,lines]
 const D0=[
  {id:1,name:'Đăng ký',href:'dangky.html',tip:'Đăng ký tham gia lớp',ic:2,lb:[395,238,-12,62,['Đăng ký']]},
- {id:0,name:'Khám phá tác phẩm',href:'khampha.html',tip:'Khám phá tác phẩm',ic:-1,lb:[880,150,-7,58,['khám phá','tác phẩm']],pk:.82},
+ {id:0,name:'Khám phá tác phẩm',href:'khampha.html',tip:'Khám phá tác phẩm',ic:7,lb:[880,150,-7,58,['khám phá','tác phẩm']],pk:.82},
  {id:2,name:'Workshop',href:'https://moriclass.com/workshops/',tip:'Xem danh sách workshop',ic:6,lb:[1262,225,12,58,['Workshop']]},
  {id:5,name:'Lớp F1',href:'lopf1.html',tip:'Thông tin lớp F1',ic:0,lb:[335,425,-8,58,['Lớp F1']]},
  {id:3,name:'Giới thiệu',href:'gioithieu.html',tip:'Giới thiệu Me.Mori Class',ic:3,lb:[655,335,5,60,['Giới thiệu']]},
  {id:4,name:'Lộ trình Lớp F2',href:'roadmap.html',tip:'Xem lộ trình lớp F2',ic:5,lb:[1040,410,6,58,['Lộ trình','Lớp F2']]},
  {id:8,name:'Thư viện',href:'community.html',tip:'Vào Thư viện',ic:1,lb:[470,735,8,60,['Thư viện']]},
  {id:7,name:'Phương pháp',href:'method.html',tip:'Phương pháp học',ic:4,lb:[725,640,-6,50,['phương pháp']],pl:['phương','pháp']},
- {id:6,name:'Tôi có phù hợp không',href:'index.html',tip:'Tôi có phù hợp không',ic:-1,lb:[1378,650,-4,54,['“Tôi có','phù hợp','không”']]}
+ {id:6,name:'Tôi có phù hợp không',href:'index.html',tip:'Tôi có phù hợp không',ic:8,lb:[1378,645,-4,54,['“Tôi có','phù hợp','không”']]}
 ];
 /* Nội dung sửa được từ trang admin (assets/content/sitemap.json + site.json): tên, gợi ý, đường dẫn, dòng chữ của 9 viên đá. Toạ độ/hình giữ trong trang. */
 const SC=await MemoriContent.load('sitemap',{pageTitle:document.title,srTitle:'Bản đồ trang web Me.Mori Class',stones:D0.map(d=>({id:d.id,name:d.name,href:d.href,tip:d.tip,lines:d.lb[4],portraitLines:d.pl||[]}))}),SITE=await MemoriContent.load('site',MemoriContent.SITE_DEFAULT);
@@ -107,7 +107,7 @@ MemoriContent.applySite(SITE,'#back');document.title=SC.pageTitle||document.titl
 const D=D0.map(d=>{const c=SC.stones.find(x=>x&&x.id===d.id)||{};const ln=a=>Array.isArray(a)?a.filter(t=>typeof t==='string'&&t.trim()).slice(0,6).map(t=>t.slice(0,40)):[];
  const lines=ln(c.lines),pl=ln(c.portraitLines);
  return Object.assign({},d,{name:c.name||d.name,tip:c.tip||d.tip,href:MemoriContent.url(c.href,d.href,{hash:true})||d.href,lb:[d.lb[0],d.lb[1],d.lb[2],d.lb[3],lines.length?lines:d.lb[4]],pl:pl.length?pl:(d.pl&&!lines.length?d.pl:undefined)})});
-const ICONS=[{"cx":309.5,"cy":531.0,"w":187,"h":196},{"cx":358.0,"cy":817.5,"w":246,"h":151},{"cx":494.5,"cy":146.5,"w":139,"h":113},{"cx":661.0,"cy":457.5,"w":200,"h":181},{"cx":785.0,"cy":713.5,"w":196,"h":153},{"cx":1028.0,"cy":550.5,"w":284,"h":133},{"cx":1457.5,"cy":310.0,"w":185,"h":162}];
+const ICONS=[{"cx":309.5,"cy":531.0,"w":187,"h":196},{"cx":358.0,"cy":817.5,"w":246,"h":151},{"cx":494.5,"cy":146.5,"w":139,"h":113},{"cx":661.0,"cy":457.5,"w":200,"h":181},{"cx":785.0,"cy":713.5,"w":196,"h":153},{"cx":1028.0,"cy":550.5,"w":284,"h":133},{"cx":1457.5,"cy":310.0,"w":185,"h":162},{"cx":852.0,"cy":262.0,"w":104,"h":88},{"cx":1372.0,"cy":782.0,"w":108,"h":106}];
 // bộ tư thế TĨNH dùng chung assets/bo/pose-*.webp (232x276, chân (116,266)); không có dáng ngang: nghỉ chính diện, nhìn về viên đá nào thì quay 3/4 về phía đó, đá ở trên thì ngước mắt.
 const POSE={rest:116,turnL:116,turnR:116,back:116,blink:116,surprised:116,laugh:116,lookup:116};
 const LADY_RULES={sectors:['turnR','turnR','lookup','turnL','turnL','turnL','rest','turnR'],

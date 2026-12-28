@@ -45,8 +45,11 @@
       font-family: var(--body-font);
       -webkit-font-smoothing: antialiased;
       line-height: 1.65;
+      background: var(--color-light-bg);
       transition: background-color 0.3s ease, color 0.3s ease;
     }
+
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(assets/bg/giay-la.webp) center / cover; pointer-events: none; }
 
     a {
       color: inherit;
@@ -223,6 +226,7 @@
     .hero-media img, .hero-media video, .hero-media iframe {
       position: relative;
       z-index: 1;
+      width: 100%;
       height: 620px;
       border: 0;
       object-fit: cover;
