@@ -1,0 +1,22 @@
+{
+  "pageTitle": "Bọ đây — Me.Mori Class",
+  "greeting": "Chào bạn! Bọ đây. Bạn muốn tham quan một vòng không?",
+  "mapCardLabel": "Tham quan bản đồ",
+  "openLine": "Bọ nghe đây. Bạn muốn hỏi gì nào?",
+  "emptyPrompt": "Nhập câu hỏi rồi gửi cho Bọ nhé.",
+  "placeholder": "Hỏi Me.Mori…",
+  "fallback": "Bọ chưa hiểu ý bạn lắm. Thử hỏi Bọ nhé: \"Có những workshop nào?\", \"Học được gì?\" hoặc \"Đăng ký thế nào?\" hoặc \"Bản đồ trang đâu?\"",
+  "widgetLabel": "Trò chuyện với Bọ",
+  "widgetTitle": "Bọ",
+  "widgetGreeting": "Bọ đây! Bạn muốn hỏi về lớp, lộ trình hay cách đăng ký?",
+  "widgetSend": "Gửi",
+  "widgetClose": "Đóng khung chat",
+  "ai": {
+    "enabled": true,
+    "endpoint": "https://bo-router.phuongfilmmaker.workers.dev",
+    "maxPerDay": 50,
+    "maxQuestionWords": 49,
+    "maxAnswerWords": 60,
+    "timeoutMs": 8000
+  }
+}

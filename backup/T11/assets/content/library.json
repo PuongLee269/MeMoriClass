@@ -1,0 +1,60 @@
+{
+ "pageTitle": "Thư viện | Me.Mori Class",
+ "posts": [
+  {
+   "id": "tra-an-g",
+   "title": "@tra.an.g",
+   "by": "Sáng tạo nội dung",
+   "text": "“Em cũng muốn làm vlog mà nhiều lúc bí ý tưởng không biết kể gì.”",
+   "image": "assets/explore/tra-an-g/1.webp",
+   "href": "tra-an-g.html"
+  },
+  {
+   "id": "hinh-anh",
+   "title": "Lê Hồng Phương",
+   "by": "Sáng tạo hình ảnh",
+   "text": "Mỗi một khung hình giống như một lát cắt của thời gian.",
+   "image": "assets/explore/hinh-anh/tai-lieu-3.webp",
+   "href": "hinh-anh.html"
+  },
+  {
+   "id": "san-pham",
+   "title": "Nguyễn Đài Loan",
+   "by": "Làm sản phẩm",
+   "text": "Đèn và đồ trang trí, bắt đầu từ câu chuyện muốn kể.",
+   "image": "assets/explore/san-pham/lau-dai-5.webp",
+   "href": "san-pham.html"
+  },
+  {
+   "id": "dear-sunday",
+   "title": "Dear Sunday",
+   "by": "Làm dịch vụ",
+   "text": "Một dự án Private Stay ở Hà Nội.",
+   "image": "assets/explore/dear-sunday/phong-khach.webp",
+   "href": "dear-sunday.html"
+  }
+ ],
+ "links": [
+  {
+   "id": "pixar",
+   "title": "Pixar in a Box: The art of storytelling",
+   "by": "Khan Academy · Tiếng Anh",
+   "text": "Bài học miễn phí của người làm phim Pixar về nhân vật, cấu trúc và bảng phân cảnh.",
+   "href": "https://www.khanacademy.org/computing/pixar/storytelling"
+  },
+  {
+   "id": "moth",
+   "title": "Storytelling Tips & Tricks",
+   "by": "The Moth · Tiếng Anh",
+   "text": "Gợi ý kể một câu chuyện đời thật trước người nghe.",
+   "href": "https://themoth.org/share-your-story/storytelling-tips-tricks"
+  },
+  {
+   "id": "efap",
+   "title": "Every Frame a Painting",
+   "by": "YouTube · Tiếng Anh",
+   "text": "Video phân tích cách dựng phim và sắp đặt khung hình.",
+   "href": "https://www.youtube.com/@everyframeapainting"
+  }
+ ]
+}

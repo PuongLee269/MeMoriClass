@@ -1,0 +1,21 @@
+{
+  "pageTitle": "Giới thiệu Me.Mori",
+  "copy": {
+    "title": "Giới thiệu",
+    "sub": "Lớp F2: khám phá bản thân và thế giới qua nghệ thuật kể chuyện. Bốn buổi, mỗi buổi ba giờ, tối đa sáu người, học trực tiếp.",
+    "posterTitle": "Giới thiệu Me.Mori",
+    "posterSub": "",
+    "loading": "Bọ đang trải tấm nền rừng…"
+  },
+  "video": {
+    "provider": "youtube",
+    "id": "qHEqQn2xOlM",
+    "title": "KMM FILM STUDIO | ĐỪNG CHỨNG KIẾN HÃY LÊN TIẾNG",
+    "aspect": 1.7777777777777777,
+    "start": 0,
+    "poster": "assets/gioithieu/poster.webp"
+  },
+  "nextPage": "sitemap.html",
+  "nextText": "Đang chuyển về bản đồ",
+  "toastText": "Chuyển về trang bản đồ…"
+}

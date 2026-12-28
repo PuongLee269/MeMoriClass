@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Phương pháp",
+    "subtitle": "",
+    "hint": "",
+    "backLabel": "Về trang Bọ",
+    "backHref": "index.html",
+    "loaderText": "Bọ đang dọn bàn đá…",
+    "closeLabel": "Đóng",
+    "videoLabel": "Xem video",
+    "resetLabel": "Xếp lại",
+    "wrongText": "",
+    "keyboardHelp": "Dùng phím Tab để chọn khối đá, Enter để nhấc, mũi tên để đưa tới đĩa, Enter để thả, Esc để hủy."
+  },
+  "symbols": {
+    "spiral": {
+      "label": "Xoắn ốc"
+    },
+    "eye": {
+      "label": "Con mắt"
+    },
+    "mountain": {
+      "label": "Ngọn núi"
+    }
+  },
+  "methods": [
+    {
+      "id": "m-spiral",
+      "symbol": "spiral",
+      "title": "Học qua chơi và trải nghiệm",
+      "text": "Playful Learning: mỗi buổi bắt đầu bằng trò chơi, thử thách hoặc một tình huống bất ngờ. Học viên tự khám phá và thực hành trước, lý thuyết đến sau. Cách này kích thích sự sáng tạo, tò mò và giúp ghi nhớ qua trải nghiệm.",
+      "imageUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "m-eye",
+      "symbol": "eye",
+      "title": "Sáng tạo, thử nghiệm và phản hồi",
+      "text": "Studio-Based Learning: học viên liên tục tạo sản phẩm, cho người khác trải nghiệm và nhận phản hồi. Không đặt nặng đúng sai, khuyến khích thử nghiệm và sửa đổi. Cách này phát triển kỹ năng thực tế, tư duy phản biện và khả năng tự đánh giá.",
+      "imageUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "m-mountain",
+      "symbol": "mountain",
+      "title": "Tự do lựa chọn, học phi tuyến",
+      "text": "Self-Directed Learning: học viên tự chọn nội dung, cách thực hiện và tốc độ học. Giảng viên đóng vai trò hướng dẫn thay vì truyền đạt một chiều. Cách này tăng tính chủ động, động lực nội tại và giúp mỗi người phát triển phong cách riêng.",
+      "imageUrl": "",
+      "videoUrl": ""
+    }
+  ],
+  "rules": {
+    "required": 3,
+    "mixedDropReturns": true,
+    "allowParkOnTable": true,
+    "returnAfterReveal": true,
+    "wrongShake": true,
+    "cubeSymbols": {
+      "spiral-A": "spiral",
+      "spiral-B": "spiral",
+      "spiral-C": "spiral",
+      "eye-A": "eye",
+      "eye-B": "eye",
+      "eye-C": "eye",
+      "mountain-A": "mountain",
+      "mountain-B": "mountain",
+      "mountain-C": "mountain"
+    }
+  },
+  "pileOrder": [
+    "mountain-A",
+    "eye-B",
+    "spiral-C",
+    "mountain-B",
+    "eye-A",
+    "spiral-A",
+    "mountain-C",
+    "spiral-B",
+    "eye-C"
+  ],
+  "ghostHint": {
+    "enabled": false,
+    "delay": 6
+  },
+  "sound": {
+    "enabled": true,
+    "volume": 0.6,
+    "events": {
+      "pick": true,
+      "drop": true,
+      "snap": true,
+      "glow": true,
+      "wrong": true,
+      "reveal": true,
+      "whoosh": true
+    }
+  }
+}
