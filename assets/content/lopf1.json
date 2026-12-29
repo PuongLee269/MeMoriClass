@@ -18,23 +18,7 @@
  "items": [
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/01.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/02.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/03.webp",
+   "imageUrl": "assets/lopf1/lop/f01.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -42,15 +26,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/04.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/05.webp",
+   "imageUrl": "assets/lopf1/lop/f02.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -58,15 +34,15 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/06.webp",
+   "imageUrl": "assets/lopf1/lop/f03.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
+   "alt": "Lớp học tại Me.Mori"
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/07.webp",
+   "imageUrl": "assets/lopf1/lop/f04.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -74,39 +50,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/08.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/09.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/10.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/11.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/12.webp",
+   "imageUrl": "assets/lopf1/lop/f05.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -114,15 +58,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/13.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở bảo tàng"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/14.webp",
+   "imageUrl": "assets/lopf1/lop/f06.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -130,15 +66,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/15.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/16.webp",
+   "imageUrl": "assets/lopf1/lop/f08.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -146,15 +74,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/17.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/18.webp",
+   "imageUrl": "assets/lopf1/lop/f09.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -162,15 +82,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/19.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/20.webp",
+   "imageUrl": "assets/lopf1/lop/f10.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -178,7 +90,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/21.webp",
+   "imageUrl": "assets/lopf1/lop/f11.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -186,23 +98,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/22.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/23.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/24.webp",
+   "imageUrl": "assets/lopf1/lop/f12.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -210,7 +106,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/25.webp",
+   "imageUrl": "assets/lopf1/lop/f13.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -218,7 +114,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/26.webp",
+   "imageUrl": "assets/lopf1/lop/f14.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -226,15 +122,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/27.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/28.webp",
+   "imageUrl": "assets/lopf1/lop/f15.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -242,15 +130,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/29.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở bảo tàng"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/30.webp",
+   "imageUrl": "assets/lopf1/lop/f16.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -258,23 +138,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/31.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/32.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/33.webp",
+   "imageUrl": "assets/lopf1/lop/f17.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -282,23 +146,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/34.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/35.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/36.webp",
+   "imageUrl": "assets/lopf1/lop/f18.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -306,15 +154,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/37.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/38.webp",
+   "imageUrl": "assets/lopf1/lop/f19.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -322,7 +162,7 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/39.webp",
+   "imageUrl": "assets/lopf1/lop/f20.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
@@ -330,67 +170,27 @@
   },
   {
    "type": "image",
-   "imageUrl": "assets/lopf1/lop/40.webp",
+   "imageUrl": "assets/lopf1/lop/f21.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
+   "alt": "Lớp học tại Me.Mori"
   },
   {
    "type": "image",
-   "imageUrl": "assets/workshop/kh2-d.webp",
+   "imageUrl": "assets/lopf1/lop/f23.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
-   "alt": "Cả lớp ngồi quanh bàn, giữa bàn là các khối gỗ màu"
+   "alt": "Lớp học tại Me.Mori"
   },
   {
    "type": "image",
-   "imageUrl": "assets/workshop/kh1-d.webp",
+   "imageUrl": "assets/lopf1/lop/f24.webp",
    "videoId": "",
    "provider": "",
    "caption": "",
-   "alt": "Học viên làm bài quanh bàn"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/ty1-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Cả lớp xem phim trên màn hình"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh6-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Một học viên đang lắng nghe"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh5-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Đôi tay đang viết lên thẻ giấy"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh4-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Đôi tay cầm thẻ có hình vẽ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh3-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Các thẻ vẽ bên cốc trà"
+   "alt": "Lớp học tại Me.Mori"
   }
  ],
  "drag": {

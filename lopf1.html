@@ -16,8 +16,8 @@ html,body{margin:0;height:100%;overflow:hidden}
 body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:100dvh;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 14px);background:#a9c6dc url(assets/lopf1/v3/bg.webp) center bottom/cover;font:500 14px BVN,system-ui,sans-serif;color:#17384a}
 header{position:relative;min-height:64px}
 h1{margin:0;text-align:center;font:400 44px/64px Ooooh,cursive}
-.sk{display:flex;align-items:center;justify-content:center;gap:12px;min-height:0}
-.anh{position:relative;width:min(1060px,100%);height:100%;border:8px solid #f1e8d0;border-radius:18px 24px 16px 22px;box-shadow:0 14px 34px rgba(11,37,53,.35);overflow:hidden;background:#0b2535}
+.sk{display:flex;align-items:center;justify-content:center;gap:12px;min-height:0;container-type:size}
+.anh{position:relative;width:min(1060px,calc(100cqw - 128px),calc(100cqh * 16 / 9));aspect-ratio:16/9;border:8px solid #f1e8d0;border-radius:18px 24px 16px 22px;box-shadow:0 14px 34px rgba(11,37,53,.35);overflow:hidden;background:#0b2535}
 .anh img,.anh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 button{border:0;cursor:pointer;font:inherit;color:inherit}
 .mui{flex:none;width:52px;height:52px;border-radius:50%;background:#f1e8d0;font-size:24px}
@@ -31,8 +31,8 @@ button{border:0;cursor:pointer;font:inherit;color:inherit}
  body{background-image:url(assets/lopf1/v3/bg-m.webp);background-position:left bottom;grid-template-rows:auto auto auto;align-content:center;padding-left:10px;padding-right:10px}
  header{min-height:104px}
  h1{padding-top:44px;line-height:56px}
- .sk{position:relative}
- .anh{height:auto;aspect-ratio:4/3}
+ .sk{position:relative;container-type:normal}
+ .anh{width:100%}
  .mui{position:absolute;z-index:2;width:44px;height:44px;top:calc(50% - 22px)}
  #prev{left:12px}#next{right:12px}
  .dai{margin-left:0}
@@ -62,383 +62,183 @@ const CONFIG_DEFAULT={
   "playLabel": "Phát video"
  },
  "items": [
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/01.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/02.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/03.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/04.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/05.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/06.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/07.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/08.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/09.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/10.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/11.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/12.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/13.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở bảo tàng"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/14.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/15.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/16.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/17.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/18.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/19.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/20.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/21.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/22.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/23.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/24.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/25.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/26.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/27.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/28.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/29.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở bảo tàng"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/30.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/31.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/32.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/33.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/34.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/35.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ở quán cà phê"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/36.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/37.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học ngoài trời bên suối Mỡ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/38.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/39.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học tại Me.Mori"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/lopf1/lop/40.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Lớp học cắm trại ở Ba Vì"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh2-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Cả lớp ngồi quanh bàn, giữa bàn là các khối gỗ màu"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh1-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Học viên làm bài quanh bàn"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/ty1-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Cả lớp xem phim trên màn hình"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh6-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Một học viên đang lắng nghe"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh5-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Đôi tay đang viết lên thẻ giấy"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh4-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Đôi tay cầm thẻ có hình vẽ"
-  },
-  {
-   "type": "image",
-   "imageUrl": "assets/workshop/kh3-d.webp",
-   "videoId": "",
-   "provider": "",
-   "caption": "",
-   "alt": "Các thẻ vẽ bên cốc trà"
-  }
- ]
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f01.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f02.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f03.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f04.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f05.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f06.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f08.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f09.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f10.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f11.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f12.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f13.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f14.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f15.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f16.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f17.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f18.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f19.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học cắm trại ở Ba Vì"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f20.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f21.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f23.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ },
+ {
+  "type": "image",
+  "imageUrl": "assets/lopf1/lop/f24.webp",
+  "videoId": "",
+  "provider": "",
+  "caption": "",
+  "alt": "Lớp học tại Me.Mori"
+ }
+]
 };
 (async()=>{
 const C=await MemoriContent.load('lopf1',CONFIG_DEFAULT,{replace:['items']});
