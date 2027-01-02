@@ -20,6 +20,10 @@ h1{margin:0 0 12px;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;line-heigh
 p{margin:0 0 8px}
 .price{font-size:24px;font-weight:700;color:var(--accent)}
 .desc{white-space:pre-line;color:var(--soft)}
+.price s{margin-right:4px;font-size:18px;font-weight:400;opacity:.7}
+.price .tag{display:block;font-size:14px}
+.terms{margin:0 0 12px;padding-left:20px}
+.privacy{display:block;min-height:44px;line-height:44px;text-align:center;color:inherit}
 .list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .list a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none}
 .list span{display:block}
@@ -92,6 +96,7 @@ dt{color:#ffd98f}
    <div><label for="phone">Số điện thoại (Zalo) *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-note" required><span class="note" id="phone-note">Bên mình sẽ gửi tài liệu học và thông tin xác nhận đăng ký qua Zalo</span><span class="err" id="e-phone"></span></div>
    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"><span class="err" id="e-email"></span></div>
    <fieldset id="slots" aria-describedby="slot-note" hidden><legend>Ca tham dự *</legend><span class="note" id="slot-note">Có thể chọn nhiều ca để bên mình linh hoạt sắp xếp khi một ca đã đủ người.</span><div id="slot-list"></div><span class="err" id="e-ca"></span></fieldset>
+   <div><label for="free">Lịch rảnh (ngày, giờ) *</label><textarea id="free" name="free" rows="2" maxlength="300"></textarea><span class="err" id="e-free"></span></div>
    <div><label for="message">Lời nhắn</label><textarea id="message" name="message" rows="3" maxlength="1000"></textarea><span class="err" id="e-message"></span></div>
    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <div class="row"><button type="submit" value="consult" id="consult">Tư vấn</button><button type="submit" value="register" id="register" class="go">Đăng ký ngay</button></div>
@@ -100,6 +105,7 @@ dt{color:#ffd98f}
   <div class="help" id="help" hidden><a href="https://www.facebook.com/phuonglhdp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.05V12h3.05V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.52c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg>Liên hệ hỗ trợ</a><span>SĐT: <a href="tel:0967947833">0967947833</a></span></div>
   <p class="msg" id="msg" role="alert"></p>
  </div>
+ <a class="privacy" href="quyen-rieng-tu.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>
  <footer>CÔNG TY CỔ PHẦN TRUYỀN THÔNG KMMFILM<br>Số 41, ngách 14/31, ngõ 14, phố Pháo Đài Láng, Phường Láng, Hà Nội<br>MST 0108788996</footer>
 </main>
 <script>
@@ -138,6 +144,21 @@ function transferNote(o){
 function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
 function money(n){return Number(n).toLocaleString('vi-VN')+'đ';}
 function hasPrice(w){return typeof w.price==='number'&&w.price>0;}
+var OLD_PRICE=1500000;
+function deposit(price){return Math.round(price/2);}
+function priceLine(price){
+ var p=el('p',null,'price');
+ if(price<OLD_PRICE)p.append(el('span','Ưu đãi năm mới','tag'),el('s',money(OLD_PRICE)),' ');
+ p.append(money(price));return p;
+}
+function terms(){
+ var ul=el('ul',null,'terms');
+ ['Đặt cọc 50%: '+money(deposit(CLASS.price)),
+  'Không có ngày khai giảng cố định, lớp sắp xếp theo lịch rảnh của học viên',
+  'Không hoàn tiền khi nghỉ giữa chừng',
+  'Không có học thử, bạn có thể tham gia workshop'].forEach(function(t){ul.append(el('li',t));});
+ return ul;
+}
 function timedFetch(url,options){
  var c=new AbortController(),t=setTimeout(function(){c.abort();},15000);
  options.signal=c.signal;options.credentials='omit';options.referrerPolicy='no-referrer';
@@ -207,8 +228,8 @@ function render(list){
  info.append(el('p',INTRO,'desc'));
  if(current.schedule&&slotsOf(current.schedule).length<2)info.append(el('p',current.schedule));
  if(current.location)info.append(el('p',current.location));
- if(hasPrice(current))info.append(el('p',money(current.price),'price'));
- info.append(el('p',current.contact));
+ if(hasPrice(current))info.append(priceLine(current.price));
+ info.append(terms(),el('p',current.contact));
  var seats=el('p');seats.id='seats';info.append(seats);
  form.hidden=false;showSlots(current);showSeats(current);
 }
@@ -234,11 +255,14 @@ function check(intent){
  var f=form.elements,v={name:f.name.value.trim(),phone:f.phone.value.trim().replace(/[\s()+.\-\u2010-\u2015]/g,''),email:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value.trim()};
  var picked=Array.from(form.querySelectorAll('input[name=ca]:checked'),function(x){return x.value;});
  var needSlot=!$('slots').hidden&&!picked.length;
+ var free=f.free.value.trim();
  if(picked.length)v.message='Ca tham dự: '+picked.join('; ')+(v.message?'\n'+v.message:'');
+ if(free)v.message='Lịch rảnh: '+free+(v.message?'\n'+v.message:'');
  var errors={
   name:v.name?'':'Vui lòng nhập thông tin này.',
   phone:/^\d{9,11}$/.test(v.phone)?'':'Số điện thoại chưa đúng.',
   email:!v.email?(intent==='register'?'Vui lòng nhập email.':''):MAIL.test(v.email)?'':'Email chưa đúng.',
+  free:free||intent!=='register'?'':'Vui lòng nhập lịch rảnh của bạn.',
   message:v.message.length>MESSAGE_MAX?'Lời nhắn dài quá, bạn rút ngắn giúp nhé.':''
  },first=null;
  $('e-ca').textContent=needSlot?'Vui lòng chọn ít nhất một ca.':'';
@@ -276,7 +300,7 @@ function showPayment(){
  form.hidden=true;info.textContent='';msg.textContent='';
  var dl=$('bank');dl.textContent='';
  var account=bank&&bank.name&&bank.account&&bank.holder?[['Ngân hàng',bank.name],['Số tài khoản',bank.account,bank.account],['Chủ tài khoản',bank.holder]]:[];
- [['Số tiền',money(current.price),String(current.price)]].concat(account,[['Nội dung chuyển khoản',transferNote(order),transferNote(order)]]).forEach(function(row){
+ [['Số tiền cọc (50%)',money(deposit(current.price)),String(deposit(current.price))]].concat(account,[['Nội dung chuyển khoản',transferNote(order),transferNote(order)]]).forEach(function(row){
   var box=el('div'),dt=el('dt',row[0]);box.append(dt,el('dd',row[1]));
   if(row[2]){var b=el('button','Chép');b.type='button';b.setAttribute('aria-label','Chép '+row[0].toLowerCase());b.onclick=function(){copy(row[2],b);};box.append(b);}
   dl.append(box);

@@ -120,7 +120,7 @@
         "vao hoc",
         "bat dau hoc"
       ],
-      "reply": "Bạn có thể để lại lời nhắn cho MoriClass để người phụ trách trao đổi về lịch học, sự phù hợp và cách đăng ký của lớp sắp tới. Quy trình giữ chỗ và thanh toán sẽ được xác nhận rõ trước khi bạn quyết định nhé.",
+      "reply": "Bạn đăng ký qua form ở trang Đăng ký và điền lịch rảnh. Đặt cọc 50%, tức 400.000đ.",
       "link": {
         "href": "dangky.html",
         "label": "Đăng ký lớp F2"
@@ -198,7 +198,7 @@
         "chi phi hoc",
         "phi tham gia"
       ],
-      "reply": "Học phí của lớp F2 là 800.000đ."
+      "reply": "Ưu đãi năm mới: học phí lớp F2 là 800.000đ (giá gốc 1.500.000đ)."
     },
     {
       "id": "schedule",
@@ -221,7 +221,7 @@
         "thoi gian hoc",
         "ngay bat dau"
       ],
-      "reply": "Bọ chưa có lịch khai giảng chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé.",
+      "reply": "Lớp không có ngày khai giảng cố định. Bạn điền lịch rảnh vào form đăng ký, MoriClass sẽ sắp xếp lớp theo lịch của học viên.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Hỏi lịch"
@@ -728,7 +728,7 @@
         "hoan hoc phi",
         "chinh sach bao luu"
       ],
-      "reply": "Điều kiện hủy, hoàn phí, bảo lưu và học bù cần được xác nhận cho khóa này. MoriClass sẽ gửi bạn chính sách rõ ràng trước khi thanh toán nhé.",
+      "reply": "MoriClass không hoàn tiền khi bạn nghỉ giữa chừng. Về bảo lưu, học bù, bạn trao đổi trực tiếp với MoriClass nhé.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1014,7 +1014,7 @@
         "có buổi thử",
         "co buoi thu"
       ],
-      "reply": "Lớp F2 không có buổi học thử bạn nhé.",
+      "reply": "Lớp F2 không có buổi học thử, thay vào đó bạn có thể tham gia workshop.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1114,7 +1114,7 @@
         "chinh sach bao mat",
         "an toàn thông tin"
       ],
-      "reply": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên Bọ chưa thể hứa bảo mật tuyệt đối. MoriClass sẽ xác nhận rõ trước khi bạn quyết định nhé.",
+      "reply": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Cách MoriClass dùng thông tin của bạn có trong Chính sách quyền riêng tư ở form đăng ký.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1199,7 +1199,7 @@
         "học phí trả góp",
         "hoc phi tra gop"
       ],
-      "reply": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé.",
+      "reply": "Đặt cọc 50%, tức 400.000đ. MoriClass sẽ trao đổi với bạn về thời điểm đóng phần còn lại.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1236,7 +1236,7 @@
         "có học bổng không",
         "co hoc bong khong"
       ],
-      "reply": "Học phí của lớp F2 là 800.000đ. Hiện Bọ chưa biết thêm mức giảm nào khác nhé.",
+      "reply": "Ưu đãi năm mới: học phí lớp F2 là 800.000đ (giá gốc 1.500.000đ).",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1262,7 +1262,7 @@
         "nộp tiền",
         "nop tien"
       ],
-      "reply": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé.",
+      "reply": "Đặt cọc 50%, tức 400.000đ. MoriClass sẽ trao đổi với bạn về thời điểm đóng phần còn lại.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"
@@ -1287,7 +1287,7 @@
         "đăng ký rồi thì sao",
         "bước tiếp theo"
       ],
-      "reply": "Bạn có thể để lại lời nhắn cho MoriClass để người phụ trách trao đổi về lịch học, sự phù hợp và cách đăng ký của lớp sắp tới. Quy trình giữ chỗ và thanh toán sẽ được xác nhận rõ trước khi bạn quyết định nhé.",
+      "reply": "Bạn đăng ký qua form ở trang Đăng ký và điền lịch rảnh. Đặt cọc 50%, tức 400.000đ.",
       "link": {
         "href": "home-backup.html#contact",
         "label": "Liên hệ"

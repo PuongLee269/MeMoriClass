@@ -431,7 +431,7 @@
         "Khóa tới bắt đầu tháng mấy",
         "Cho mình hỏi lịch học cụ thể với"
       ],
-      "answer": "Bọ chưa có lịch khai giảng chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé."
+      "answer": "Lớp không có ngày khai giảng cố định. Bạn điền lịch rảnh vào form đăng ký, MoriClass sẽ sắp xếp lớp theo lịch của học viên."
     },
     {
       "id": "faq-23",
@@ -450,7 +450,7 @@
         "Phí cả khóa 4 buổi là bao nhiêu",
         "mắc không bạn, bao nhiêu một khóa vậy"
       ],
-      "answer": "Học phí của lớp F2 là 800.000đ."
+      "answer": "Ưu đãi năm mới: học phí lớp F2 là 800.000đ (giá gốc 1.500.000đ)."
     },
     {
       "id": "faq-24",
@@ -471,7 +471,7 @@
         "Mình đăng ký hôm nay thì được giá nào",
         "giữ chỗ sớm thì được giảm bao nhiêu"
       ],
-      "answer": "Học phí của lớp F2 là 800.000đ. Hiện Bọ chưa biết thêm mức giảm nào khác nhé."
+      "answer": "Ưu đãi năm mới: học phí lớp F2 là 800.000đ (giá gốc 1.500.000đ)."
     },
     {
       "id": "faq-25",
@@ -488,7 +488,7 @@
         "Có chính sách học buổi đầu rồi trả tiền sau không",
         "buoi trai nghiem dau tien co phai tra tien khong"
       ],
-      "answer": "Lớp F2 không có buổi học thử bạn nhé."
+      "answer": "Lớp F2 không có buổi học thử, thay vào đó bạn có thể tham gia workshop."
     },
     {
       "id": "faq-26",
@@ -507,7 +507,7 @@
         "coc giu cho la bao nhieu tien",
         "Có phải trả trước một khoản để giữ slot không"
       ],
-      "answer": "Quy trình giữ chỗ chưa chốt nên Bọ chưa thể xác nhận mức cọc hay điều kiện hoàn, trừ vào học phí. MoriClass sẽ xác nhận rõ trước khi bạn thanh toán nhé."
+      "answer": "Đặt cọc 50%, tức 400.000đ. MoriClass không hoàn tiền khi bạn nghỉ giữa chừng."
     },
     {
       "id": "faq-27",
@@ -526,7 +526,7 @@
         "Cho mình chia nhỏ học phí được không",
         "khi nào phải chuyển khoản học phí"
       ],
-      "answer": "Lịch thanh toán và việc chia đợt chưa được chốt. Bọ ghi nhận nhu cầu của bạn để MoriClass phản hồi chính xác nhé."
+      "answer": "Đặt cọc 50%, tức 400.000đ. MoriClass sẽ trao đổi với bạn về thời điểm đóng phần còn lại."
     },
     {
       "id": "faq-28",
@@ -545,7 +545,7 @@
         "Đổi lịch học sang đợt khác được không",
         "nếu mình có việc đột xuất không đi được thì sao"
       ],
-      "answer": "Điều kiện hủy, hoàn phí, bảo lưu và học bù cần được xác nhận cho khóa này. MoriClass sẽ gửi bạn chính sách rõ ràng trước khi thanh toán nhé."
+      "answer": "MoriClass không hoàn tiền khi bạn nghỉ giữa chừng. Về bảo lưu, học bù, bạn trao đổi trực tiếp với MoriClass nhé."
     },
     {
       "id": "faq-29",
@@ -735,7 +735,7 @@
         "Làm sao để vào học",
         "đăng kí khóa này bằng cách nào ạ"
       ],
-      "answer": "Bạn có thể để lại lời nhắn cho MoriClass để người phụ trách trao đổi về lịch học, sự phù hợp và cách đăng ký của lớp sắp tới. Quy trình giữ chỗ và thanh toán sẽ được xác nhận rõ trước khi bạn quyết định nhé.",
+      "answer": "Bạn đăng ký qua form ở trang Đăng ký và điền lịch rảnh. Đặt cọc 50%, tức 400.000đ.",
       "link": {
         "href": "dangky.html",
         "label": "Trang Đăng ký"
@@ -834,7 +834,7 @@
         "mất cọc nếu bỏ học đúng không",
         "Số tiền cọc có được hoàn nếu mình đổi ý không"
       ],
-      "answer": "Bọ chưa thể xác nhận mức giữ chỗ hay điều kiện hoàn, trừ vào học phí. MoriClass sẽ xác nhận rõ trước khi bạn chuyển tiền nhé."
+      "answer": "Đặt cọc 50%, tức 400.000đ. MoriClass không hoàn tiền khi bạn nghỉ giữa chừng."
     },
     {
       "id": "faq-44",
@@ -853,7 +853,7 @@
         "Đi buổi đầu rồi mới đóng tiền thì có được không",
         "buổi đầu có phải đóng học phí không"
       ],
-      "answer": "Lớp F2 không có buổi học thử bạn nhé."
+      "answer": "Lớp F2 không có buổi học thử, thay vào đó bạn có thể tham gia workshop."
     },
     {
       "id": "faq-45",
@@ -891,7 +891,7 @@
         "Có buổi nào vào thứ bảy tới không",
         "ngày mai có lớp không"
       ],
-      "answer": "Bọ chưa có lịch học chính thức. Bạn có thể để lại thời gian thuận tiện hoặc thông tin liên hệ để MoriClass cập nhật khi chốt nhé."
+      "answer": "Lớp không có ngày khai giảng cố định. Bạn điền lịch rảnh vào form đăng ký, MoriClass sẽ sắp xếp lớp theo lịch của học viên."
     },
     {
       "id": "faq-47",
@@ -967,7 +967,7 @@
         "Mình kể chuyện riêng có an toàn không",
         "quyền riêng tư của học viên được bảo vệ ra sao"
       ],
-      "answer": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Tuy nhiên quy định về quyền riêng tư và việc sử dụng hình ảnh trong nhóm đang được hoàn thiện, nên Bọ chưa thể hứa bảo mật tuyệt đối. MoriClass sẽ xác nhận rõ trước khi bạn quyết định nhé."
+      "answer": "Việc chia sẻ chuyện riêng trong lớp là hoàn toàn tự nguyện. Cách MoriClass dùng thông tin của bạn có trong Chính sách quyền riêng tư ở form đăng ký."
     },
     {
       "id": "faq-51",
@@ -986,7 +986,7 @@
         "Đăng ký giá 1,5 triệu ngay bây giờ được không",
         "tôi quyết định học rồi, các bước tiếp theo là gì"
       ],
-      "answer": "Cảm ơn bạn đã quan tâm! Học phí của lớp F2 là 800.000đ. Bạn có thể liên hệ MoriClass để trao đổi cách đăng ký nhé."
+      "answer": "Cảm ơn bạn đã quan tâm! Ưu đãi năm mới: học phí lớp F2 là 800.000đ (giá gốc 1.500.000đ). Bạn đăng ký qua form ở trang Đăng ký và điền lịch rảnh. Đặt cọc 50%, tức 400.000đ."
     },
     {
       "id": "faq-52",

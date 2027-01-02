@@ -102,7 +102,7 @@ const ANSWER_PROMPT = buildAnswerPrompt();
 const answerSchema = { type: 'object', properties: { kind: { type: 'string', enum: ['answer', 'unknown', 'offtopic'] }, answer: { type: 'string' } }, required: ['kind'] };
 
 // Kiểm đầu ra của AI tự trả lời (phòng thủ nhiều lớp, không tin mù): độ dài, URL/email/khóa/"system prompt", số tiền/ngày/giờ/địa chỉ không có trong dữ kiện đã xác nhận.
-const OK_MONEY = new Set(['800000']);
+const OK_MONEY = new Set(['800000', '1500000', '400000']);
 const NB = '(?<![\\p{L}\\p{N}])', NE = '(?![\\p{L}\\p{N}])';    // ranh giới từ cho chữ có dấu (\b của JS chỉ hiểu ASCII)
 const BAD_PATTERNS = [
   /https?:|www\.|(?<![\p{L}\p{N}-])[a-z0-9-]{2,}\.(?:com|vn|net|org|io|app|me|class|co|info|xyz|dev|ai|gg|ly)(?![\p{L}\p{N}])/iu,
@@ -119,7 +119,7 @@ export function checkAnswer(text) {
   let t = text.replace(/\s+/g, ' ').trim();
   if (!t || t.length > 700) return null;
   if (BAD_PATTERNS.some(re => re.test(t))) return null;
-  // Chỉ được nhắc học phí 800.000đ (hỗ trợ cách viết triệu/nghìn/k).
+  // Chỉ được nhắc 800.000đ, giá gốc 1.500.000đ, cọc 400.000đ (hỗ trợ cách viết triệu/nghìn/k).
   for (const m of t.matchAll(MONEY_RE)) {
     const raw = m[1];
     const multiplier = MONEY_MULTIPLIERS[m[2].toLowerCase()] ?? 1;

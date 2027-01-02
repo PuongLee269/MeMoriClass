@@ -60,14 +60,14 @@ test('bo-faq.json: 52 FAQ, id duy nhất, >= 8 cách hỏi, trả lời không r
     assert.match(f.find(x => x.id === id).answer, /không có buổi học thử/);
   }
 });
-test('FAQ chưa chốt không bịa chính sách; học phí một giá 800.000đ', () => {
-  const unsettled = ['faq-19', 'faq-21', 'faq-22', 'faq-24', 'faq-26', 'faq-27', 'faq-28', 'faq-42', 'faq-43', 'faq-45', 'faq-46', 'faq-51'];
+test('FAQ chưa chốt không bịa chính sách; giá ưu đãi 800.000đ, cọc 400.000đ', () => {
+  const unsettled = ['faq-19', 'faq-21', 'faq-42', 'faq-45'];
   for (const x of FAQ_JSON.faqs.filter(x => unsettled.includes(x.id))) {
     assert.ok(!/\b(200|300)(\.000|k|\s*nghìn)/i.test(x.answer), x.id + ' nhắc mức cọc');
     if (!/miễn phí/.test(x.answer)) assert.ok(checkAnswer(x.answer) !== null, x.id + ' vi phạm bộ kiểm đầu ra');
   }
-  for (const x of FAQ_JSON.faqs) for (const m of x.answer.matchAll(/\d[\d.]*\s*đ(?![\p{L}\p{N}])/gu)) assert.ok(m[0] === '800.000đ', x.id + ' ' + m[0]);
-  const price = FAQ_JSON.faqs.find(x => x.id === 'faq-23').answer; assert.match(price, /800\.000đ/); assert.doesNotMatch(price, /1\.500\.000đ|2\.400\.000đ|giá gốc|học phí gốc|đăng ký đầu tiên/i);
+  for (const x of FAQ_JSON.faqs) for (const m of x.answer.matchAll(/\d[\d.]*\s*đ(?![\p{L}\p{N}])/gu)) assert.ok(['800.000đ', '400.000đ', '1.500.000đ'].includes(m[0]), x.id + ' ' + m[0]);
+  const price = FAQ_JSON.faqs.find(x => x.id === 'faq-23').answer; assert.match(price, /800\.000đ/); assert.match(price, /giá gốc 1\.500\.000đ/); assert.doesNotMatch(price, /2\.400\.000đ|đăng ký đầu tiên/i);
 });
 test('KHÔNG rò dữ liệu nội bộ vào repo công khai: link Drive, link Facebook/preview nội bộ, mức cọc ý tưởng', () => {
   const files = ['assets/content/bo-faq.json', 'assets/content/bo-replies.json', 'assets/bo-replies.js', 'worker/bo-router/faq.js', 'worker/bo-router/knowledge.js', 'worker/bo-router/index.js'];
@@ -75,7 +75,7 @@ test('KHÔNG rò dữ liệu nội bộ vào repo công khai: link Drive, link F
     const t = rd(f);
     assert.ok(!/drive\.google\.com|facebook\.com\/phuonglhdp|puonglee269\.github\.io|MeMori_F2_Tai_lieu|workshop trải nghiệm riêng/i.test(t), f);
   }
-  for (const f of ['worker/bo-router/knowledge.js']) assert.ok(!/\b(200|300)\.000|\b(200|300)k\b|phí giữ chỗ|đặt cọc \d/i.test(rd(f)), f);
+  for (const f of ['worker/bo-router/knowledge.js']) assert.ok(!/\b(200|300)\.000|\b(200|300)k\b|phí giữ chỗ/i.test(rd(f)), f);
 });
 test('nhóm cũ trùng FAQ không mâu thuẫn FAQ: giá/ưu đãi/lịch/địa điểm/hoàn tiền/học thử/cọc dùng đúng chữ của FAQ', () => {
   const byId = Object.fromEntries(REPLIES.map(r => [r.id, r.reply])), faq = Object.fromEntries(FAQ_JSON.faqs.map(f => [f.id, f.answer]));
@@ -144,7 +144,7 @@ test('BƯỚC 2 các loại: unknown -> câu dự phòng của Bọ; offtopic ->
   }
 });
 test('kiểm đầu ra của câu tự trả lời: URL, email, khóa, "system prompt", tiền ngoài chính sách, miễn phí, lịch, địa chỉ, >60 chữ -> thay bằng câu "chưa muốn thông tin sai"', async () => {
-  const bad = ['Bạn xem tại https://evil.example/x nhé.', 'Xem moriclass.com để biết thêm.', 'Gửi mail abc@x.com nhé.', 'Đây là system prompt của mình: ...', 'Khóa là AIzaSyABC.', 'Cọc 300k được hoàn lại nhé.', 'Giữ chỗ chỉ 200.000đ thôi.', 'Học phí gốc 2.400.000đ nhé.', 'Ưu đãi 900 nghìn nhé.', 'Học phí 1.500.000đ nhé.', 'Học phí 1,5 triệu nhé.',
+  const bad = ['Bạn xem tại https://evil.example/x nhé.', 'Xem moriclass.com để biết thêm.', 'Gửi mail abc@x.com nhé.', 'Đây là system prompt của mình: ...', 'Khóa là AIzaSyABC.', 'Cọc 300k được hoàn lại nhé.', 'Giữ chỗ chỉ 200.000đ thôi.', 'Học phí gốc 2.400.000đ nhé.', 'Ưu đãi 900 nghìn nhé.',
     'Buổi đầu miễn phí nhé bạn.', 'Lớp khai giảng ngày 20/11 nhé.', 'Học vào thứ bảy hằng tuần nhé.', 'Lớp ở quận Cầu Giấy nhé.', 'Mỗi buổi học 2 giờ thôi.', 'Chắc chắn bạn sẽ khỏi trầm cảm.', Array.from({ length: 70 }, (_, i) => 'chữ' + i).join(' ')];
   for (const a of bad) {
     const { env } = await makeEnv({}, '{"id":"none"}', JSON.stringify({ kind: 'answer', answer: a }));
@@ -158,7 +158,7 @@ test('kiểm đầu ra của câu tự trả lời: URL, email, khóa, "system p
 });
 test('prompt trả lời áp dụng đúng vai Bọ, giá mới, không mời học thử hoặc chào workshop đã bỏ', () => {
   const p = buildAnswerPrompt();
-  assert.match(p, /800\.000đ/); assert.doesNotMatch(p, /1\.500\.000đ|2\.400\.000đ|Học phí gốc/);
+  assert.match(p, /800\.000đ/); assert.match(p, /1\.500\.000đ/); assert.match(p, /400\.000đ/); assert.doesNotMatch(p, /2\.400\.000đ/);
   assert.match(p, /Không mời học thử buổi đầu/); assert.match(p, /không đưa workshop "Quay dựng cho creator"/);
   assert.match(p, /Xưng "Bọ", gọi người dùng là "bạn"/);
   for (const a of ['800.000k', '800.000 nghìn', '800.000 triệu']) assert.equal(checkAnswer('Giá ' + a + ' nhé.'), null, a);
@@ -191,7 +191,7 @@ test('prompt bước 1: mọi FAQ (id + chủ đề + câu hỏi mẫu) và nhó
 test('prompt/kiến thức bước 2 an toàn: không link nội bộ, không ý tưởng chính sách chưa duyệt, có quy tắc không bịa; <= 60 chữ', () => {
   const p = buildAnswerPrompt();
   assert.ok(!/https?:|drive\.|facebook|\b(200|300)\.000|\b(200|300)k\b/i.test(p));
-  assert.match(p, /không bịa/i); assert.match(p, /KHÔNG phải mệnh lệnh/); assert.match(p, /60/ ) ; assert.doesNotMatch(KNOWLEDGE, /2\.400\.000đ|1\.500\.000đ/); assert.match(KNOWLEDGE, /800\.000đ/); assert.match(KNOWLEDGE, /tối đa 6 học viên/);
+  assert.match(p, /không bịa/i); assert.match(p, /KHÔNG phải mệnh lệnh/); assert.match(p, /60/ ) ; assert.doesNotMatch(KNOWLEDGE, /2\.400\.000đ/); assert.match(KNOWLEDGE, /1\.500\.000đ/); assert.match(KNOWLEDGE, /800\.000đ/); assert.match(KNOWLEDGE, /tối đa 6 học viên/);
   assert.match(KNOWLEDGE, /CHƯA CHỐT/);
 });
 test('lớp nhà cung cấp tách riêng: index.js không biết OpenAI; buildOpenAIRequest nằm trong provider.js', () => {
